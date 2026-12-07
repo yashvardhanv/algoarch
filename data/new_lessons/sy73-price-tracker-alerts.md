@@ -17,7 +17,7 @@ Users paste a product link and a target price; the service watches the page and 
 - **Spend polls where staleness costs most.** Cost grows with the number of watchers and with how often the price changes; the best interval shrinks only with the square root of that weight (section 5), so a product with 100 times the weight gets 10 times the polling, not 100 times.
 - **A scraped price is a claim to confirm, not a fact.** A single odd reading (a parse error, a "0", a coupon banner) should not page anyone (section 6).
 - **An alert is a state machine, not an event.** Fire once when the price crosses the target, re-arm only when it recovers by a margin (section 6).
-- **Index crossings, do not scan watchers.** A price drop affects the alerts whose thresholds lie in a narrow band, and a sorted structure finds that band without touching the rest (section 7).
+- **Index crossings, do not scan watchers.** A price drop affects the alerts whose thresholds lie in a narrow band; a sorted structure finds that band with two binary searches and moves it in one piece, instead of reading every watcher (section 7).
 - **Store changes, not polls.** A price history is a step function; keep its steps (section 8).
 
 ---
@@ -95,7 +95,8 @@ def intervals(weights, budget, lo, hi):
     """Polling interval per product (hours) that minimises sum(w * I / 2) when the total poll rate is `budget` per hour
     and each interval stays in [lo, hi]. The optimum is I = clamp(K / sqrt(w)); K is found by bisection."""
     n = len(weights)
-    assert n / hi <= budget <= n / lo, 'the budget cannot be spent within the interval bounds'
+    if not n / hi <= budget <= n / lo:
+        raise ValueError('the budget cannot be spent within the interval bounds')
     roots = [math.sqrt(w) for w in weights]
 
     def rate(k):
@@ -117,9 +118,9 @@ def stale_cost(weights, ivs):
     return sum(w * i / 2 for w, i in zip(weights, ivs))
 ```
 
-Worked example (budget one poll per hour in total, four products with weights 1, 4, 16 and 100): the intervals are 17, 8.5, 4.25 and 1.7 hours, the cost is 144.5, and polling all four equally every 4 hours (the same budget) costs 242, which is about 67 percent more (equivalently, the optimum is about 40 percent cheaper). The check pins those numbers, and then tests optimality on 120 random instances: 400 random feasible allocations per instance (same total rate, inside the bounds) never beat it, and moving a small amount of poll rate from any product to any other never helps. It also shows that equal intervals and intervals proportional to `1 / w` cost more on a five-product instance, so the square root matters: dividing by `w` over-polls the hot product and starves the rest.
+Worked example (budget one poll per hour in total, four products with weights 1, 4, 16 and 100): the intervals are 17, 8.5, 4.25 and 1.7 hours, the cost is 144.5, and polling all four equally every 4 hours (the same budget) costs 242, which is about 67 percent more (equivalently, the optimum is about 40 percent cheaper). The check pins those numbers, and then tests optimality on 120 random instances: up to 400 random allocations per instance with the same total rate (those that fall outside the bounds are skipped, and at least 100 are compared on every instance) never beat it, and moving a small amount of poll rate from any product to any other never helps. It also shows that equal intervals and intervals proportional to `1 / w` cost more on a five-product instance, so the square root matters: dividing by `w` over-polls the hot product and starves the rest.
 
-**Bounds.** Intervals are clamped to a minimum (do not hammer a site; one poll per 15 minutes at most) and a maximum (every product is looked at at least daily). With the clamps the optimum is still `clamp(K / sqrt(w))`, with K chosen so the total rate equals the budget, which is what the bisection does. The check includes an instance where both clamps bind: weights 1, 1,000 and 1,000,000, budget 3 polls per hour, bounds 0.5 and 24 hours gives intervals 24, 1.043 and 0.5 hours, the quietest product at the maximum and the hottest at the minimum. The function refuses a budget that cannot be spent inside the bounds.
+**Bounds.** Intervals are clamped to a minimum (do not hammer a site; one poll per 15 minutes at most) and a maximum (every product is looked at at least daily). With the clamps the optimum is still `clamp(K / sqrt(w))`, with K chosen so the total rate equals the budget, which is what the bisection does. The check includes an instance where both clamps bind: weights 1, 1,000 and 1,000,000, budget 3 polls per hour, bounds 0.5 and 24 hours gives intervals 24, 1.043 and 0.5 hours, the quietest product at the maximum and the hottest at the minimum. The function refuses a budget that cannot be spent inside the bounds with a `ValueError` (an explicit check, not an `assert`, which `python -O` would strip); a budget exactly at either bound is accepted.
 
 Visual (planned): intervals against the square root of the weight, with the two clamps flattening the ends.
 
@@ -131,20 +132,33 @@ Visual (planned): intervals against the square root of the weight, with the two 
 
 ## 6. Deep Dive 2: Believing a Price, Alerting Once
 
-A scrape produces a number or a failure. Failures (a parse that returns nothing, a zero) must be ignored. Successes can still be wrong: a mislabelled "was" price, a banner with a coupon, a page in the middle of an update. The filter below believes a changed price only when it has been observed several times in a row, and treats a return to the known price as evidence that the odd reading was noise. The alert is a two-state machine.
+A scrape produces a number or a failure. Failures (a parse that returns nothing, a zero) must be ignored. Successes can still be wrong: a mislabelled "was" price, a banner with a coupon, a page in the middle of an update. The filter below believes a price, the first one included, only when it has been observed several times in a row, and treats a return to the known price as evidence that the odd reading was noise. The alert is a two-state machine.
+
+Polls of one product can overlap: a slow fetch that started before a faster one may finish after it, and its older price would then look like the newest. Clock time taken when a result is stored does not help, because the stale result is stored last and gets the newest stamp. So `InOrder` sits in front of the filter: each poll is numbered per product when it is scheduled, and a result whose number is not above the last one applied is dropped before it can confirm anything or fire an alert.
 
 ```python
+class InOrder:
+    """Per product. Each poll gets a sequence number when it is scheduled; a result older than the last one applied is
+    dropped before it reaches the filter, so a slow fetch that started earlier cannot overwrite a faster, later one."""
+    def __init__(self):
+        self.last = None
+
+    def accept(self, seq):
+        if self.last is not None and seq <= self.last:
+            return False
+        self.last = seq
+        return True
+
+
 class Tracker:
-    """Turns raw scraped observations into confirmed prices. A new price must be seen `confirm` times in a row."""
+    """Turns raw scraped observations into confirmed prices. A new price, the first one included, must be seen
+    `confirm` times in a row."""
     def __init__(self, confirm=2):
         self.confirm, self.price, self.pending, self.count = confirm, None, None, 0
 
     def observe(self, p):
         if p is None or p <= 0:                      # a failed parse is not a price: it neither confirms nor resets
             return None
-        if self.price is None:
-            self.price = p
-            return p
         if p == self.price:
             self.pending, self.count = None, 0       # back to the known price: forget the suspicious one
             return None
@@ -163,7 +177,8 @@ def rearm_level(threshold, pct):
 class Alert:
     """The definition: fire once when the confirmed price is at or below the target; re-arm when it climbs back by `pct` percent."""
     def __init__(self, threshold, pct=5):
-        assert pct >= 1, 'with no margin a price sitting on the target would flap'
+        if pct < 1:
+            raise ValueError('with no margin a price sitting on the target would flap')
         self.thr = threshold
         self.rearm_at = rearm_level(threshold, pct)
         self.armed = True
@@ -177,13 +192,17 @@ class Alert:
         return False
 ```
 
-**The filter** is checked against a direct definition (after a first valid price, a new price is confirmed once the last `confirm` valid observations all agree on it) over 1,500 random observation sequences with `confirm` of 1, 2 and 3, including invalid readings. Hand cases pin the rest: a one-sample glitch (100, 1, 100) is ignored; a flapping one (100, 1, 100, 1, 100) is ignored; zeros and missing values neither confirm nor reset a pending change; going back to the known price clears a pending one.
+**The filter** is checked against a direct definition (a price, the first one included, is confirmed once the last `confirm` valid observations all agree on it and it differs from the confirmed price) over 1,500 random observation sequences with `confirm` of 1, 2 and 3, including invalid readings. Hand cases pin the rest: a one-sample glitch (100, 100, 1, 100) is ignored; a flapping one (100, 100, 1, 100, 1, 100) is ignored; a glitch on the very first reading (1, 100, 100) does not become the baseline; zeros and missing values neither confirm nor reset a pending change; going back to the known price clears a pending one.
 
-**The cost of confirming** is one extra poll of delay, and it has an honest limit. A price that changes at every poll never repeats, so it is never confirmed (the check pins 100, 90, 95, 85, 92, 88 giving only the baseline). That is the opposite of what you want for the hot, volatile products, which this section later says suffer least. A tolerance (prices within a small percentage count as the same, homework 3) or a confirm count of 1 for sources you trust is the usual answer.
+**The baseline is confirmed too.** If the first valid reading were believed at once, a glitch there would fire every alert on the product: with targets of 100.00, 90.00 and 50.00 and readings 0.01, 102.00, 102.00, 102.00, all three users would be told the price fell to 0.01. Requiring `confirm` readings for the first price as well makes that sequence fire nothing (the check pins it), at the cost of one extra poll before a new product shows any price.
+
+**`InOrder`** is checked on its own (sequence numbers 1, 2, 4, 3, 5, 5 are accepted, accepted, accepted, dropped, accepted, dropped) and in a pipeline: polls 3 and 4 started during a sale and saw 90.00, polls 5 and 6 started after it ended, saw 102.00 and came back first. Without the gate the two late 90.00 readings confirm and fire an alert at 100.00 for a price that no longer exists; with it they are dropped.
+
+**The cost of confirming** is one extra poll of delay, and it has an honest limit. A price that changes at every poll never repeats, so it is never confirmed (the check pins 100, 100, 90, 95, 85, 92, 88 giving only the baseline 100). That is the opposite of what you want for the hot, volatile products, which this section later says suffer least. A tolerance (prices within a small percentage count as the same, homework 3) or a confirm count of 1 for sources you trust is the usual answer.
 
 **The delay itself:** a real drop from 102.00 to 95.00 is confirmed at the second poll, so the alert is one poll interval later than a naive one. That is the trade, and it is why the interval allocation matters: heavily watched products have short intervals, so the delay is short where it hurts most.
 
-**The alert** fires when the confirmed price is at or below the target, then disarms until the price climbs back to the re-arm level, here 5 percent above the target (rounded up in whole cents). With a target of 100.00: prices 120.00, 99.00, 98.00, 101.00, 99.00 fire once (at 99.00); 101.00 does not re-arm because the level is 105.00. Prices 99.00, 106.00, 99.00 fire twice. A price of exactly 100.00 fires; 100.01 does not; exactly 105.00 re-arms; 104.99 does not. The check compares the machine with a second definition written as a scan (fire when at or below the target and, since the last firing, a price at or above the re-arm level has been seen) over 2,000 random sequences and four re-arm percentages (1, 3, 5 and 10). A margin of 0 is refused by the class: with the re-arm level equal to the target, a price sitting on the target would flap.
+**The alert** fires when the confirmed price is at or below the target, then disarms until the price climbs back to the re-arm level, here 5 percent above the target (rounded up in whole cents). With a target of 100.00: prices 120.00, 99.00, 98.00, 101.00, 99.00 fire once (at 99.00); 101.00 does not re-arm because the level is 105.00. Prices 99.00, 106.00, 99.00 fire twice. A price of exactly 100.00 fires; 100.01 does not; exactly 105.00 re-arms; 104.99 does not. The check compares the machine with a second definition written as a scan (fire when at or below the target and, since the last firing, a price at or above the re-arm level has been seen, with its own re-arm formula) over 2,000 random sequences, four re-arm percentages (1, 3, 5 and 10) and targets of 9.99, 10.01, 99.99 and 100.00. The odd targets are there because rounding matters for them: 10.01 at 5 percent re-arms at 10.52 (50.05 cents rounded up), where rounding to the nearest cent would give 10.51. A margin of 0 is refused with a `ValueError` by both `Alert` and `PriceBook`: with the re-arm level equal to the target, a price sitting on the target would flap.
 
 **Through the whole pipeline.** With the series 102.00, 102.00, 1.00, 102.00, 102.00, 95.00, 95.00, 95.00 and a target of 100.00, an alert fed the raw readings fires on the 1.00 glitch and then, never re-armed because the price stays below 105.00, stays silent for the real drop at 95.00. The filtered pipeline ignores the glitch and fires once, with 95.00, at the second reading of the real drop. That is two defects in one series, a false alert and a missed one, both from the unfiltered reading.
 
@@ -212,28 +231,47 @@ class ThresholdIndex:
         if i < len(self.t) and self.t[i] == (key, uid):
             del self.t[i]
 
+    def _span(self, lo, hi):
+        return bisect.bisect_left(self.t, (lo, -1)), bisect.bisect_left(self.t, (hi, -1))
+
     def band(self, lo, hi):
         if lo >= hi:
             return []
-        i = bisect.bisect_left(self.t, (lo, -1))
-        j = bisect.bisect_left(self.t, (hi, -1))
+        i, j = self._span(lo, hi)
         return [uid for _, uid in self.t[i:j]]
 
     def crossed(self, old, new):
         """A drop from old to new crosses exactly the targets t with new <= t < old: not met before, met now."""
         return self.band(new, old)
 
+    def take(self, lo, hi):
+        """Removes and returns the entries with lo <= key < hi in one slice: O(n) element moves at worst, done once."""
+        if lo >= hi:
+            return []
+        i, j = self._span(lo, hi)
+        out = self.t[i:j]
+        del self.t[i:j]
+        return out
+
+    def merge(self, entries):
+        """Adds entries that are already sorted. The list is now two sorted runs, which Python's sort merges in O(n + k)."""
+        self.t += entries
+        self.t.sort()
+
 
 class PriceBook:
     """All alerts of one product. An armed alert sits in `armed`, keyed by its target; a disarmed one sits in `disarmed`,
     keyed by its re-arm level. A drop fires the armed band it crosses; a rise re-arms the disarmed band it climbs through."""
     def __init__(self, pct=5):
+        if pct < 1:
+            raise ValueError('with no margin a price sitting on the target would flap')
         self.pct, self.price = pct, None
         self.armed, self.disarmed, self.alerts = ThresholdIndex(), ThresholdIndex(), {}   # alerts: uid -> (target, re-arm level)
 
     def add(self, uid, thr):
         """Returns True if the alert fires at once because the price is already at or below the target."""
-        assert uid not in self.alerts
+        if uid in self.alerts:
+            raise ValueError('this user already has an alert on this product; remove it first')
         rearm = rearm_level(thr, self.pct)
         self.alerts[uid] = (thr, rearm)
         if self.price is not None and self.price <= thr:
@@ -252,21 +290,18 @@ class PriceBook:
         """Called with each confirmed price change. Returns the users to notify."""
         old = float('inf') if self.price is None else self.price
         self.price = new
-        fired = self.armed.crossed(old, new)
-        for uid in fired:
-            thr, rearm = self.alerts[uid]
-            self.armed.remove(thr, uid)
-            self.disarmed.add(rearm, uid)
-        for uid in self.disarmed.band(old + 1, new + 1):             # rise: old < re-arm level <= new
-            thr, rearm = self.alerts[uid]
-            self.disarmed.remove(rearm, uid)
-            self.armed.add(thr, uid)
+        fired = [uid for _, uid in self.armed.take(new, old)]                # drop: new <= target < old
+        self.disarmed.merge([(self.alerts[u][1], u) for u in fired])        # re-arm levels rise with the target: still sorted
+        back = [uid for _, uid in self.disarmed.take(old + 1, new + 1)]      # rise: old < re-arm level <= new
+        self.armed.merge([(self.alerts[u][0], u) for u in back])
         return fired
 ```
 
-`Alert` stays as the definition of one alert's behaviour; `PriceBook` is the same behaviour for all of a product's alerts at once. The check holds them to each other end to end. It feeds 1,500 random scripts of raw observations (including failed parses and glitches) and alert creations and deletions through `Tracker` and `PriceBook`, and compares every firing, with its position, against one independent `Alert` per user fed the confirmed prices, so neither the index nor the filter can be wrong without the comparison noticing. The lesson's earlier draft, where the index passed only drops to the alert, is the failure this guards against: with a target of 100.00 and confirmed prices 120.00, 99.00, 110.00, 99.00, the machine alone fires twice but an index-driven pipeline that never sees the rise fires once. The check pins the two-alert answer. It also pins an alert created while the price is already below its target (fires at once), an alert created before any price is known, deletion from whichever index holds the alert, and that every live alert is in exactly one index.
+**Finding the band and moving it are different costs.** Finding it is two binary searches. Moving it is where a naive version goes wrong: removing each fired alert with `del` and inserting it into the other index with `bisect.insort` costs O(n) per alert on a Python list, O(k x n) for a band of k, and on the hot product of the sizing table that can be slower than simply scanning all 200,000 thresholds. `take` removes the band in one slice and `merge` appends the k entries (already sorted, because the re-arm level rises with the target) and lets Python's sort merge the two sorted runs, so a change costs O(n + k) element moves, done in C, plus O(k) Python work for the band itself. A balanced tree or a skip list would make it O(k log n). The check builds that hot product (200,000 targets from 500.00 to 999.99, four per cent, then a drop from 1,000.00 to 950.00), asserts 20,000 alerts fire and move, and asserts the drop and the following rise make no per-alert `insort` call.
 
-The index alone is compared with a scan of its rows over 300 random indexes of up to 40 entries with keys in a narrow range (80 to 120, so ties are everywhere), including random removals and 30 random `(old, new)` pairs each. Edge cases fixed by hand tests: `crossed(100, 90)` excludes the alert at 100 (met before) and includes 90; no drop returns nothing; removing twice is harmless; user ids 9 and 10 at one target come back in numeric order. In the sizing table the hot product with 200,000 targets spread evenly over half its price loses 5 percent: the band holds 20,000 alerts instead of the 200,000 a scan would touch, and the disarmed index is touched only by rises.
+`Alert` stays as the definition of one alert's behaviour; `PriceBook` is the same behaviour for all of a product's alerts at once. The check holds them to each other end to end. It feeds 1,500 random scripts of raw observations (including failed parses and glitches) and alert creations and deletions through `Tracker` and `PriceBook`, and compares every firing, with its position, against a reference that shares no code with the lesson: the scan definition above, with its own re-arm formula, run over each alert's confirmed prices. The targets include 10.01 and 99.99, where rounding the re-arm level matters, so neither the index, the filter nor the re-arm rounding can be wrong without the comparison noticing. The lesson's earlier draft, where the index passed only drops to the alert, is the failure this guards against: with a target of 100.00 and confirmed prices 120.00, 99.00, 110.00, 99.00, the machine alone fires twice but an index-driven pipeline that never sees the rise fires once. The check pins the two-alert answer. It also pins an alert created while the price is already below its target (fires at once), an alert created before any price is known (fires when the first price is confirmed), deletion from whichever index holds the alert, a second alert for the same user (refused with a `ValueError`), and that every live alert is in exactly one index, which stays sorted.
+
+The index alone is compared with a scan of its rows over 300 random indexes of up to 40 entries with keys in a narrow range (80 to 120, so ties are everywhere), including random removals, 30 random `(old, new)` pairs each, and a random `take` followed by a `merge` that must restore the index. Edge cases fixed by hand tests: `crossed(100, 90)` excludes the alert at 100 (met before) and includes 90; no drop returns nothing; removing twice is harmless; user ids 9 and 10 at one target come back in numeric order. In the sizing table the hot product with 200,000 targets spread evenly over half its price loses 5 percent: the band holds 20,000 alerts, found without reading the other 180,000. Re-arming is looked up only on rises; a drop only adds the fired alerts to the disarmed index.
 
 This is the same structure as a sorted set with a score-range query; see Real-Time Gaming Leaderboard for the Redis form of that. At the scale in the table it fits in memory per product, and products can be sharded by product id.
 
@@ -303,7 +338,7 @@ class History:
         return min(cands) if cands else None
 ```
 
-The `History` class records a change only when the price differs from the last one, raises an error for an observation older than the last one stored (an explicit check, which `python -O` does not strip; equal timestamps are accepted), and answers `at(t)` with a binary search for the last change at or before `t`. `lowest(t0, t1)` is where bugs live: the lowest price in a window must include the price **carried in** at `t0`, not just the changes inside the window. If a product dropped to 90 a month ago and has not changed since, the lowest price over the last week is 90 though there is no change row in that week. The check compares `at` and `lowest` against a full per-tick series on 400 random histories with 40 random windows each, including windows that contain no change.
+The `History` class records a change only when the price differs from the last one, raises an error for an observation older than the last one recorded, whether or not that one changed the price (an explicit check, which `python -O` does not strip; equal timestamps are accepted; the check pins that a reading at 20 is refused after an unchanged one at 50), and answers `at(t)` with a binary search for the last change at or before `t`. `lowest(t0, t1)` is where bugs live: the lowest price in a window must include the price **carried in** at `t0`, not just the changes inside the window. If a product dropped to 90 a month ago and has not changed since, the lowest price over the last week is 90 though there is no change row in that week. The check compares `at` and `lowest` against a full per-tick series on 400 random histories with 40 random windows each, including windows that contain no change.
 
 Chart downsampling (one point per day, or the minimum and maximum per bucket) belongs on top of this log, not in it; the log stays exact so alerts and statistics can be recomputed.
 
@@ -314,7 +349,7 @@ Chart downsampling (one point per day, or the minimum and maximum per bucket) be
 | What breaks | What happens | Mitigation |
 |---|---|---|
 | Parse failure returns 0 or nothing | false "price dropped to 0" | validity gate in the filter |
-| One-sample glitch | false alert | confirm count |
+| One-sample glitch, including on the very first reading | false alert, to every watcher if it is the first | confirm count, applied to the baseline too (tested) |
 | Site redesign | every parse fails or returns another number | adapter versioning, alarm on a spike in parse failures per site |
 | Price flaps around the target | alert storm | re-arm margin |
 | Target set above the current price | immediate alert or never | explicit product rule |
@@ -322,7 +357,7 @@ Chart downsampling (one point per day, or the minimum and maximum per bucket) be
 | Budget cut | intervals lengthen for everyone | the allocation preserves the order of importance; set the maximum interval |
 | Burst of changes in a hot product | notification spike | per-user rate limits, batching (see Notification System) |
 | History query ignores carried-in price | wrong lowest price | include `at(t0)` (tested) |
-| Clock skew between fetchers | out-of-order observations | stamp readings with the time the result is stored, on one clock per product; `History` raises on an older stamp and the caller logs it and re-queues the poll rather than silently dropping a real price (tested) |
+| Overlapping polls of one product, or clock skew between fetchers | a slow fetch that started earlier finishes last, and its older price confirms or fires an alert | number each poll per product when it is scheduled; `InOrder` drops a result older than the last one applied before it reaches `Tracker` (tested); `History` also refuses an older timestamp (tested) |
 | Index sees only drops | alerts fire once in their lives | second index for re-arming; end-to-end test (section 7) |
 | Every poll shows a new price | the filter never confirms | tolerance or confirm count 1 (section 6) |
 
@@ -367,7 +402,7 @@ No engineering source for a price-tracking product was read for this lesson, and
 1. Add a "percent off the 30-day high" alert type to `Alert` and `History`; decide what the 30-day high is when there are no changes in the window; test against a per-tick series.
 2. Extend `intervals` with a per-product forced minimum interval during a known sale window and check that the budget is still met by raising the other intervals.
 3. Make `Tracker` accept a tolerance (prices within 1 percent count as equal) and show a case where the strict version flaps.
-4. Replace `ThresholdIndex` with a sorted set kept in Redis (`ZADD`, `ZRANGEBYSCORE`) in pseudocode and say which of the lesson's tests you would port.
+4. Replace `ThresholdIndex` with an external sorted set (the structure Real-Time Gaming Leaderboard builds on, with its sources for the commands) in pseudocode and say which of the lesson's tests you would port.
 5. Simulate 1,000 products with weights drawn from a power law and compare equal polling, polling proportional to the weight and `intervals` on total weighted delay.
 
 ---
