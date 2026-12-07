@@ -1,0 +1,1033 @@
+{
+  "generated": "draft, not applied",
+  "alreadyRegistered": [],
+  "newBlocks": [
+    {
+      "k": "reliability",
+      "t": "Reliability Engineering",
+      "track": "system-design",
+      "after": "week 3"
+    },
+    {
+      "k": "scaling",
+      "t": "Scaling Patterns",
+      "track": "system-design",
+      "after": "reliability"
+    },
+    {
+      "k": "case-studies-2",
+      "t": "Case Study Library: Core and Real-Product Designs",
+      "track": "system-design",
+      "after": "creator-hld"
+    },
+    {
+      "k": "case-studies-3",
+      "t": "Case Study Library: Lower-Frequency Designs",
+      "track": "system-design",
+      "after": "case-studies-2"
+    },
+    {
+      "k": "staff",
+      "t": "Staff Scope",
+      "track": "behavioral",
+      "after": "block 4"
+    }
+  ],
+  "entries": [
+    {
+      "lesson": {
+        "n": "28",
+        "id": "ai28",
+        "title": "Autodiff and Gradient Descent, with Optimizers",
+        "stars": 5,
+        "desc": "every \"how does training actually work?\" question bottoms out here: what a gradient is, who computes it, and what an optimizer does with it.",
+        "duration": "75 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/ai28-autodiff-gradient-descent.md",
+        "level": "core",
+        "prereqs": []
+      },
+      "track": "ai-engineering",
+      "block": "block 0",
+      "after": "ai00",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "29",
+        "id": "ai29",
+        "title": "A Language Model from Scratch, and Training Hygiene",
+        "stars": 5,
+        "desc": "\"build a tiny language model\" and \"your validation loss went up, what now?\" are the two most common ways an ML interviewer tests whether you have actually trained something.",
+        "duration": "75 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/ai29-language-model-from-scratch.md",
+        "level": "core",
+        "prereqs": [
+          "ai28"
+        ]
+      },
+      "track": "ai-engineering",
+      "block": "block 0",
+      "after": "ai28",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "30",
+        "id": "ai30",
+        "title": "Attention and the Transformer Block",
+        "stars": 5,
+        "desc": "\"explain attention\" is asked in nearly every ML-engineering loop; the follow-ups (why divide by the square root, why a mask, why positions, what is in a block) are where answers separate.",
+        "duration": "90 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/ai30-attention-transformer-block.md",
+        "level": "core",
+        "prereqs": [
+          "ai29"
+        ]
+      },
+      "track": "ai-engineering",
+      "block": "block 0",
+      "after": "ai29",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "31",
+        "id": "ai31",
+        "title": "Pretraining Data and Scaling Laws",
+        "stars": 3,
+        "desc": "a depth round for model-training and research-engineering loops: \"what goes into the pretraining set?\" and \"given a compute budget, how big a model?\"",
+        "duration": "60 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/ai31-pretraining-scaling-laws.md",
+        "level": "extended",
+        "prereqs": [
+          "ai29",
+          "ai30"
+        ]
+      },
+      "track": "ai-engineering",
+      "block": "block 0",
+      "after": "ai30",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "09",
+        "id": "be09",
+        "title": "What Staff Engineers Do: Scope and Archetypes",
+        "stars": 3,
+        "desc": "Matters most if you are interviewing for a Staff-plus role, or if a senior-level story keeps being scored as \"strong, but not Staff\".",
+        "duration": "60 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/be09-staff-scope-archetypes.md",
+        "level": "advanced",
+        "prereqs": [
+          "be07",
+          "be02"
+        ]
+      },
+      "track": "behavioral",
+      "block": "staff",
+      "after": "",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "10",
+        "id": "be10",
+        "title": "Writing Engineering Strategy and Design Docs",
+        "stars": 3,
+        "desc": "The written decision is the clearest Staff-level artefact you can show, and the one interviewers probe when they ask \"how did you get agreement?\"",
+        "duration": "70 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/be10-engineering-strategy-design-docs.md",
+        "level": "advanced",
+        "prereqs": [
+          "be09",
+          "be07"
+        ]
+      },
+      "track": "behavioral",
+      "block": "staff",
+      "after": "be09",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "11",
+        "id": "be11",
+        "title": "Operating at Staff: Quality, Alignment and Presenting to Executives",
+        "stars": 3,
+        "desc": "These three skills decide whether Staff-level scope turns into results, and they are what \"influence without authority\" questions are really about.",
+        "duration": "75 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/be11-operating-at-staff.md",
+        "level": "advanced",
+        "prereqs": [
+          "be09",
+          "be10"
+        ]
+      },
+      "track": "behavioral",
+      "block": "staff",
+      "after": "be10",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "12",
+        "id": "be12",
+        "title": "Career Growth: Promotion Packets, Sponsors and Visibility",
+        "stars": 2,
+        "desc": "Not an interview topic in itself, but it shapes which stories you collect, how you answer \"where do you want to be in five years\", and whether you reach the level you are interviewing for.",
+        "duration": "60 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/be12-career-growth.md",
+        "level": "advanced",
+        "prereqs": [
+          "be09",
+          "be10",
+          "be11"
+        ]
+      },
+      "track": "behavioral",
+      "block": "staff",
+      "after": "be11",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "26",
+        "id": "ds26",
+        "title": "Sorting and Selection: Merge Sort, Quicksort, Quickselect and Linear Sorts",
+        "stars": 4,
+        "desc": "you will rarely be asked to write a sort, but half of all array problems are a sort plus one idea.",
+        "duration": "60 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/ds26-sorting-selection.md",
+        "level": "core",
+        "prereqs": [
+          "ds05"
+        ]
+      },
+      "track": "dsa",
+      "block": "block i",
+      "after": "ds05",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "27",
+        "id": "ds27",
+        "title": "Matrix and Grid Problems: Traversal, Transforms, In-Place Tricks and Grid DP",
+        "stars": 4,
+        "desc": "grids are the most common \"disguised\" input in a coding loop: the problem is a picture, and the work is index arithmetic you must not get wrong.",
+        "duration": "60 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/ds27-matrix-grid.md",
+        "level": "core",
+        "prereqs": [
+          "ds11",
+          "ds05"
+        ]
+      },
+      "track": "dsa",
+      "block": "block ii",
+      "after": "ds11",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "28",
+        "id": "ds28",
+        "title": "Recursion Fundamentals: Base Cases, the Recursion Tree, Stack Depth and the Explicit Stack",
+        "stars": 4,
+        "desc": "trees, backtracking and dynamic programming are all recursion with a rule added. If recursion is shaky, all three are.",
+        "duration": "40 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/ds28-recursion-fundamentals.md",
+        "level": "core",
+        "prereqs": [
+          "ds10"
+        ]
+      },
+      "track": "dsa",
+      "block": "block iii",
+      "after": "",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "45",
+        "id": "sy45",
+        "title": "Caching Patterns and Consistent Hashing",
+        "stars": 5,
+        "desc": "a cache appears in almost every design, and the standard follow-ups are \"how does a write reach it?\" and \"what happens to it when you add or lose a node?\".",
+        "duration": "60 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy45-caching-consistent-hashing.md",
+        "level": "core",
+        "prereqs": [
+          "sy01",
+          "sy06"
+        ]
+      },
+      "track": "system-design",
+      "block": "week 1",
+      "after": "sy06",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "46",
+        "id": "sy46",
+        "title": "Time, Clocks and Ordering",
+        "stars": 4,
+        "desc": "every \"who wins when two writes conflict?\" and \"is this read allowed to be stale?\" question is a question about ordering without a shared clock.",
+        "duration": "60 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy46-time-clocks-ordering.md",
+        "level": "core",
+        "prereqs": [
+          "sy07",
+          "sy08"
+        ]
+      },
+      "track": "system-design",
+      "block": "week 2",
+      "after": "sy08",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "48",
+        "id": "sy48",
+        "title": "SLOs, SLIs and Error Budgets",
+        "stars": 4,
+        "desc": "reliability prompts end with \"how would you know it's working, and when do you page someone?\", and the answer is an SLO with an alert you can defend.",
+        "duration": "60 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy48-slos-error-budgets.md",
+        "level": "core",
+        "prereqs": [
+          "sy19",
+          "sy18"
+        ]
+      },
+      "track": "system-design",
+      "block": "reliability",
+      "after": "",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "49",
+        "id": "sy49",
+        "title": "Overload, Load Shedding and Cascading Failures",
+        "stars": 5,
+        "desc": "\"what happens when this dependency gets slow?\" ends most reliability follow-ups, and the strong answer explains why the system does not recover on its own.",
+        "duration": "60 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy49-overload-load-shedding.md",
+        "level": "core",
+        "prereqs": [
+          "sy18",
+          "sy48"
+        ]
+      },
+      "track": "system-design",
+      "block": "reliability",
+      "after": "sy48",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "50",
+        "id": "sy50",
+        "title": "Incident Response and Blameless Postmortems",
+        "stars": 3,
+        "desc": "\"tell me about an outage you handled\" and \"how do you stop it happening again?\" are standard senior questions, and the strong answer is a process, not a story about heroics.",
+        "duration": "55 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy50-incident-response-postmortems.md",
+        "level": "extended",
+        "prereqs": [
+          "sy48",
+          "sy49"
+        ]
+      },
+      "track": "system-design",
+      "block": "reliability",
+      "after": "sy49",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "51",
+        "id": "sy51",
+        "title": "Scaling Patterns I: Reads, Writes and Contention",
+        "stars": 5,
+        "desc": "\"it works for 1,000 users; what breaks at 100 million?\" is answered by saying which of three different things is saturated, and each has a different cure.",
+        "duration": "70 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy51-scaling-patterns-reads-writes.md",
+        "level": "core",
+        "prereqs": [
+          "sy07",
+          "sy45"
+        ]
+      },
+      "track": "system-design",
+      "block": "scaling",
+      "after": "",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "52",
+        "id": "sy52",
+        "title": "Scaling Patterns II: Large Blobs, Long-Running Tasks and Real-Time Updates",
+        "stars": 5,
+        "desc": "video upload, report export and live notifications show up in half the case studies, and the follow-up is always \"what happens when the connection drops halfway?\".",
+        "duration": "75 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy52-scaling-patterns-blobs-tasks-realtime.md",
+        "level": "core",
+        "prereqs": [
+          "sy51",
+          "sy10"
+        ]
+      },
+      "track": "system-design",
+      "block": "scaling",
+      "after": "sy51",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "54",
+        "id": "sy54",
+        "title": "Case Study: Web Crawler",
+        "stars": 4,
+        "desc": "asked directly at search, data and AI-training teams, and a clean test of queues, hashing and being a good citizen at scale.",
+        "duration": "75 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy54-web-crawler.md",
+        "level": "core",
+        "prereqs": [
+          "sy45",
+          "sy36"
+        ]
+      },
+      "track": "system-design",
+      "block": "case-studies-2",
+      "after": "",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "55",
+        "id": "sy55",
+        "title": "Case Study: File Sync and Storage (Dropbox / Google Drive)",
+        "stars": 4,
+        "desc": "a favourite at product-infrastructure companies, and the best exercise in this course for content hashing, journals and conflict handling.",
+        "duration": "75 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy55-file-sync-storage.md",
+        "level": "core",
+        "prereqs": [
+          "sy35",
+          "sy52"
+        ]
+      },
+      "track": "system-design",
+      "block": "case-studies-2",
+      "after": "sy54",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "56",
+        "id": "sy56",
+        "title": "Case Study: Top-K and Trending (YouTube top videos, hashtags)",
+        "stars": 4,
+        "desc": "a very common prompt, and one where a precise statement of what you give up (exactness) and what you keep (a guarantee) separates strong answers from \"use Redis\".",
+        "duration": "70 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy56-top-k-trending.md",
+        "level": "core",
+        "prereqs": [
+          "sy39",
+          "sy27",
+          "sy51"
+        ]
+      },
+      "track": "system-design",
+      "block": "case-studies-2",
+      "after": "sy55",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "57",
+        "id": "sy57",
+        "title": "Case Study: Maps Routing and ETA (Google Maps)",
+        "stars": 4,
+        "desc": "\"design Google Maps\" is a standard prompt, and most answers say \"Dijkstra\" and stop at the first question about a continent, or about traffic.",
+        "duration": "80 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy57-maps-routing-eta.md",
+        "level": "extended",
+        "prereqs": [
+          "sy43",
+          "sy51"
+        ]
+      },
+      "track": "system-design",
+      "block": "case-studies-2",
+      "after": "sy56",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "58",
+        "id": "sy58",
+        "title": "Case Study: Hotel and Flight Booking (Airbnb / Booking.com)",
+        "stars": 4,
+        "desc": "a booking is the cleanest case of inventory that spans many rows (every night of a stay) with money moving outside your database, and interviewers probe the overlap, the retry and the crash.",
+        "duration": "80 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy58-hotel-flight-booking.md",
+        "level": "extended",
+        "prereqs": [
+          "sy42",
+          "sy10",
+          "sy51"
+        ]
+      },
+      "track": "system-design",
+      "block": "case-studies-2",
+      "after": "sy57",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "59",
+        "id": "sy59",
+        "title": "Case Study: Online Auction (eBay)",
+        "stars": 3,
+        "desc": "an auction looks like \"store the highest bid\", and the interview is in what that hides: bids are maximums, the last seconds are one hot row, and the end is a clock rule.",
+        "duration": "75 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy59-online-auction.md",
+        "level": "extended",
+        "prereqs": [
+          "sy42",
+          "sy46",
+          "sy52"
+        ]
+      },
+      "track": "system-design",
+      "block": "case-studies-2",
+      "after": "sy58",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "60",
+        "id": "sy60",
+        "title": "Case Study: Online Judge with Sandboxed Code Execution (LeetCode)",
+        "stars": 3,
+        "desc": "\"run strangers' code safely and fairly\" is a favourite twist on a queue-and-workers design, and most answers say \"put it in a Docker container\" and stop.",
+        "duration": "80 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy60-online-judge-sandboxed-execution.md",
+        "level": "extended",
+        "prereqs": [
+          "sy36",
+          "sy30",
+          "sy13",
+          "sy49",
+          "sy39"
+        ]
+      },
+      "track": "system-design",
+      "block": "case-studies-2",
+      "after": "sy59",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "61",
+        "id": "sy61",
+        "title": "Case Study: Video Conferencing (Zoom / Meet, WebRTC)",
+        "stars": 3,
+        "desc": "a call is the one design question where \"send it through a server\" is wrong at one size and right at the next, and the interesting answers are about packets, not storage.",
+        "duration": "85 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy61-video-conferencing-webrtc.md",
+        "level": "extended",
+        "prereqs": [
+          "sy23",
+          "sy16",
+          "sy52",
+          "sy49"
+        ]
+      },
+      "track": "system-design",
+      "block": "case-studies-2",
+      "after": "sy60",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "62",
+        "id": "sy62",
+        "title": "Case Study: Music Streaming (Spotify)",
+        "stars": 3,
+        "desc": "music streaming is the \"small files, huge repeat, instant start\" case, and it is a good place to show that capacity estimates can be dominated by latency and caching rather than bandwidth.",
+        "duration": "80 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy62-music-streaming.md",
+        "level": "extended",
+        "prereqs": [
+          "sy25",
+          "sy45",
+          "sy38",
+          "sy35"
+        ]
+      },
+      "track": "system-design",
+      "block": "case-studies-2",
+      "after": "sy61",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "63",
+        "id": "sy63",
+        "title": "Case Study: Email Service (Gmail)",
+        "stars": 3,
+        "desc": "email is the classic \"store and forward with no central owner\" system, and an answer that treats it as a single database with an inbox table misses delivery, trust and sync.",
+        "duration": "85 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy63-email-service.md",
+        "level": "extended",
+        "prereqs": [
+          "sy51",
+          "sy52",
+          "sy37",
+          "sy49"
+        ]
+      },
+      "track": "system-design",
+      "block": "case-studies-2",
+      "after": "sy62",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "64",
+        "id": "sy64",
+        "title": "Case Study: Food Delivery Dispatch (DoorDash / Swiggy)",
+        "stars": 3,
+        "desc": "\"assign the nearest driver\" is the answer everyone gives, and it is wrong in a way you can measure; the interesting part is matching in batches, timing against a kitchen and not double-booking a human who may say no.",
+        "duration": "85 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy64-food-delivery-dispatch.md",
+        "level": "extended",
+        "prereqs": [
+          "sy43",
+          "sy42",
+          "sy52"
+        ]
+      },
+      "track": "system-design",
+      "block": "case-studies-2",
+      "after": "sy63",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "65",
+        "id": "sy65",
+        "title": "Case Study: Live Streaming with Live Comments (Twitch)",
+        "stars": 3,
+        "desc": "a live stream with a chat is two different fan-out problems glued to one page: one that a cache solves and one that nothing but thinning solves.",
+        "duration": "85 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy65-live-streaming-comments.md",
+        "level": "extended",
+        "prereqs": [
+          "sy52",
+          "sy45",
+          "sy51",
+          "sy49",
+          "sy39"
+        ]
+      },
+      "track": "system-design",
+      "block": "case-studies-2",
+      "after": "sy64",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "66",
+        "id": "sy66",
+        "title": "Case Study: Log Aggregation and Search (ELK / Splunk)",
+        "stars": 3,
+        "desc": "\"collect logs from thousands of machines and search them\" tests whether you separate a write path that must never lose lines from a read path that can be slow and cheap.",
+        "duration": "75 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy66-log-aggregation-search.md",
+        "level": "extended",
+        "prereqs": [
+          "sy37",
+          "sy49",
+          "sy07"
+        ]
+      },
+      "track": "system-design",
+      "block": "case-studies-2",
+      "after": "sy65",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "67",
+        "id": "sy67",
+        "title": "Case Study: Content Delivery Network",
+        "stars": 4,
+        "desc": "a CDN appears in every \"serve images, video or a global site\" design, and the weak answers stop at \"put a cache near the user\" without saying how a request finds a cache, what is allowed into it.",
+        "duration": "85 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy67-content-delivery-network.md",
+        "level": "extended",
+        "prereqs": [
+          "sy45",
+          "sy16",
+          "sy34",
+          "sy49"
+        ]
+      },
+      "track": "system-design",
+      "block": "case-studies-2",
+      "after": "sy66",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "68",
+        "id": "sy68",
+        "title": "Case Study: Distributed Lock Service (Chubby, ZooKeeper)",
+        "stars": 3,
+        "desc": "\"only one instance may do this\" is the core of leader election, schedulers and failover, and most answers stop at an expiring key and never ask what the old holder does next.",
+        "duration": "80 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy68-distributed-lock-service.md",
+        "level": "extended",
+        "prereqs": [
+          "sy46",
+          "sy09",
+          "sy49",
+          "sy42",
+          "sy52"
+        ]
+      },
+      "track": "system-design",
+      "block": "case-studies-2",
+      "after": "sy67",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "69",
+        "id": "sy69",
+        "title": "Case Study: Dynamo-style Key-Value Store",
+        "stars": 4,
+        "desc": "\"design a key-value store that stays up\" is a standard prompt, and the follow-ups (what does R + W > N buy, what is a sloppy quorum, how do replicas heal) are where answers go vague.",
+        "duration": "85 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy69-dynamo-key-value-store.md",
+        "level": "extended",
+        "prereqs": [
+          "sy45",
+          "sy46",
+          "sy07",
+          "sy08"
+        ]
+      },
+      "track": "system-design",
+      "block": "case-studies-2",
+      "after": "sy68",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "70",
+        "id": "sy70",
+        "title": "Case Study: Dating App Matching and Swipe Feed (Tinder)",
+        "stars": 2,
+        "desc": "a lower-frequency prompt, but it packs three reusable ideas: a reciprocal write that must not lose a match, a \"have I shown this already\" set too big for exact storage.",
+        "duration": "60 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy70-dating-app-matching.md",
+        "level": "extended",
+        "prereqs": [
+          "sy43",
+          "sy51",
+          "sy42"
+        ]
+      },
+      "track": "system-design",
+      "block": "case-studies-3",
+      "after": "",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "71",
+        "id": "sy71",
+        "title": "Case Study: Fitness Activity Tracking (Strava)",
+        "stars": 2,
+        "desc": "it appears less often than the headline designs, but it exercises a pipeline problem every upload product has: noisy sensor data in, cheap summaries and a geographic match out.",
+        "duration": "65 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy71-fitness-activity-tracking.md",
+        "level": "extended",
+        "prereqs": [
+          "sy43",
+          "sy52",
+          "sy56"
+        ]
+      },
+      "track": "system-design",
+      "block": "case-studies-3",
+      "after": "sy70",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "72",
+        "id": "sy72",
+        "title": "Case Study: Multiplayer Game Backend and Matchmaking (online chess)",
+        "stars": 2,
+        "desc": "a recurring prompt in a gaming-flavoured loop, and a clean test of whether you can separate rating maths, queue design and a real-time server that must survive retries, lag and crashes.",
+        "duration": "70 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy72-multiplayer-game-matchmaking.md",
+        "level": "extended",
+        "prereqs": [
+          "sy39",
+          "sy52",
+          "sy45",
+          "sy46",
+          "sy68"
+        ]
+      },
+      "track": "system-design",
+      "block": "case-studies-3",
+      "after": "sy71",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "73",
+        "id": "sy73",
+        "title": "Case Study: Price Tracker and Alerts",
+        "stars": 2,
+        "desc": "it looks like a crawler question but is mostly about deciding how often to look, not mistaking a scraping glitch for a price drop, and telling the right people exactly once.",
+        "duration": "60 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy73-price-tracker-alerts.md",
+        "level": "extended",
+        "prereqs": [
+          "sy54",
+          "sy30",
+          "sy33",
+          "sy51"
+        ]
+      },
+      "track": "system-design",
+      "block": "case-studies-3",
+      "after": "sy72",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "74",
+        "id": "sy74",
+        "title": "Case Study: News Aggregator",
+        "stars": 3,
+        "desc": "a news aggregator is a crawler, a de-duplicator and a ranker in a trench coat, and the hard part is deciding that two articles are the same story without comparing every pair.",
+        "duration": "55 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy74-news-aggregator.md",
+        "level": "extended",
+        "prereqs": [
+          "sy54",
+          "sy56"
+        ]
+      },
+      "track": "system-design",
+      "block": "case-studies-3",
+      "after": "sy73",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "75",
+        "id": "sy75",
+        "title": "Case Study: Feature Flags and Config Service",
+        "stars": 3,
+        "desc": "flags are how every large service ships code without shipping risk, and the interview question is rarely \"build one\" but \"how does a flag turn off in seconds, and what if the flag service is down\".",
+        "duration": "55 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy75-feature-flags-config.md",
+        "level": "extended",
+        "prereqs": [
+          "sy45",
+          "sy49",
+          "sy51"
+        ]
+      },
+      "track": "system-design",
+      "block": "case-studies-3",
+      "after": "sy74",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "76",
+        "id": "sy76",
+        "title": "Case Study: Social Graph and \"People You May Know\"",
+        "stars": 3,
+        "desc": "\"friends of friends\" looks like a one-line join and is really a question about hubs, shards and what you are allowed to reveal.",
+        "duration": "55 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy76-social-graph-pymk.md",
+        "level": "extended",
+        "prereqs": [
+          "ds11",
+          "sy45",
+          "sy56"
+        ]
+      },
+      "track": "system-design",
+      "block": "case-studies-3",
+      "after": "sy75",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "77",
+        "id": "sy77",
+        "title": "Case Study: DNS at Scale",
+        "stars": 3,
+        "desc": "every request starts with a lookup, and the TTL is the one dial that trades how fast you can move traffic against how much load your name servers carry.",
+        "duration": "55 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/sy77-dns-at-scale.md",
+        "level": "extended",
+        "prereqs": [
+          "sy45",
+          "sy67",
+          "sy49"
+        ]
+      },
+      "track": "system-design",
+      "block": "case-studies-3",
+      "after": "sy76",
+      "unresolvedPrereqs": []
+    }
+  ],
+  "problems": []
+}
