@@ -1,6 +1,6 @@
 # Lesson 51 — Scaling Patterns I: Reads, Writes and Contention
 
-> **Priority:** ★★★★★ (proposed; the curriculum data holds the final rating) — "it works for 1,000 users; what breaks at 100 million?" is answered by saying which of three different things is saturated, and each has a different cure.
+> **Priority:** ★★★★★ — "it works for 1,000 users; what breaks at 100 million?" is answered by saying which of three different things is saturated, and each has a different cure.
 >
 > **Study time:** 70 minutes. **Do this after:** Replication & Sharding, and Caching Patterns and Consistent Hashing.
 >

@@ -1,6 +1,6 @@
 # Lesson 50 — Incident Response and Blameless Postmortems
 
-> **Priority:** ★★★☆☆ (proposed; the curriculum data holds the final rating) — "tell me about an outage you handled" and "how do you stop it happening again?" are standard senior questions, and the strong answer is a process, not a story about heroics.
+> **Priority:** ★★★☆☆ — "tell me about an outage you handled" and "how do you stop it happening again?" are standard senior questions, and the strong answer is a process, not a story about heroics.
 >
 > **Study time:** 55 minutes. **Do this after:** SLOs, SLIs and Error Budgets, and Overload, Load Shedding and Cascading Failures.
 >

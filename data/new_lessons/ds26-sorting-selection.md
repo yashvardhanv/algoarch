@@ -1,6 +1,6 @@
 # Lesson — Sorting and Selection: Merge Sort, Quicksort, Quickselect and Linear Sorts
 
-> **Priority:** ★★★★ (proposed; the curriculum data holds the final rating) — you will rarely be asked to *write* a sort, but half of all array problems are a sort plus one idea.
+> **Priority:** ★★★★ — you will rarely be asked to *write* a sort, but half of all array problems are a sort plus one idea.
 >
 > **Study time:** 60 minutes. **Do this after:** Lesson 5 (prefix sums). It is needed before binary search on a sorted array, intervals and the heap problems.
 > **Level:** core.

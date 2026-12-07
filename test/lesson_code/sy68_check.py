@@ -447,7 +447,7 @@ for stale in ('safe without a fencing token', 'no two clients can ever', 'Redloc
               'Chubby-style local lease', '294 years at the coarse-grained 0.23', 'sessions drop above', 'rotate to a new lock directory long before',
               'The herd is quadratic', '294 years for one lock', 'inside the 930 to 1,860 that', 'checks against Chubby or against the most recent one it has seen. The second form is `Store`'):
     assert stale not in src, stale
-need('Sources', 'Last reviewed: 27 November 2026', 'Level:** extended', '(proposed; the curriculum data holds the final rating)')
+need('Sources', 'Last reviewed: 27 November 2026', 'Level:** extended')
 need('not consulted', '45 s against 30 s', 'Flash Sale & Ticket Reservation (Ticketmaster)', 'Scaling Patterns II: Large Blobs, Long-Running Tasks and Real-Time Updates')
 need('numeric sequence', 'epoch')
 after = [l for l in src.splitlines() if l.startswith('> **Study time')][0]

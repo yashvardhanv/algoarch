@@ -1,6 +1,6 @@
 # Lesson 63 — Case Study: Email Service (Gmail)
 
-> **Priority:** ★★★☆☆ (proposed; the curriculum data holds the final rating) — email is the classic "store and forward with no central owner" system, and an answer that treats it as a single database with an inbox table misses delivery, trust and sync.
+> **Priority:** ★★★☆☆ — email is the classic "store and forward with no central owner" system, and an answer that treats it as a single database with an inbox table misses delivery, trust and sync.
 >
 > **Study time:** 85 minutes. **Do this after:** Scaling Patterns I: Reads, Writes and Contention; Scaling Patterns II: Large Blobs, Long-Running Tasks and Real-Time Updates; Distributed Search (for the search box); Overload, Load Shedding and Cascading Failures.
 >

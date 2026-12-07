@@ -1,6 +1,6 @@
 # Lesson 71 — Case Study: Fitness Activity Tracking (Strava)
 
-> **Priority:** ★★☆☆☆ (proposed; the curriculum data holds the final rating) — it appears less often than the headline designs, but it exercises a pipeline problem every upload product has: noisy sensor data in, cheap summaries and a geographic match out, with retries that must not duplicate anything.
+> **Priority:** ★★☆☆☆ — it appears less often than the headline designs, but it exercises a pipeline problem every upload product has: noisy sensor data in, cheap summaries and a geographic match out, with retries that must not duplicate anything.
 >
 > **Study time:** 65 minutes. **Do this after:** Proximity Service & Location-Based Systems; Scaling Patterns II: Large Blobs, Long-Running Tasks and Real-Time Updates; Top-K and Trending (YouTube top videos, hashtags).
 >

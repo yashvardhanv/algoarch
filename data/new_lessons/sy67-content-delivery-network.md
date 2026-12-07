@@ -1,6 +1,6 @@
 # Lesson 67 — Case Study: Content Delivery Network
 
-> **Priority:** ★★★★☆ (proposed; the curriculum data holds the final rating) — a CDN appears in every "serve images, video or a global site" design, and the weak answers stop at "put a cache near the user" without saying how a request finds a cache, what is allowed into it, or what protects the origin.
+> **Priority:** ★★★★☆ — a CDN appears in every "serve images, video or a global site" design, and the weak answers stop at "put a cache near the user" without saying how a request finds a cache, what is allowed into it, or what protects the origin.
 >
 > **Study time:** 85 minutes. **Do this after:** Caching Patterns and Consistent Hashing; Networking, TLS & Load Balancing; Distributed Cache (Memcached/Redis); Overload, Load Shedding and Cascading Failures.
 >

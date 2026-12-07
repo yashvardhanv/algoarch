@@ -1,6 +1,6 @@
 # Lesson 65 — Case Study: Live Streaming with Live Comments (Twitch)
 
-> **Priority:** ★★★☆☆ (proposed; the curriculum data holds the final rating) — a live stream with a chat is two different fan-out problems glued to one page: one that a cache solves and one that nothing but thinning solves.
+> **Priority:** ★★★☆☆ — a live stream with a chat is two different fan-out problems glued to one page: one that a cache solves and one that nothing but thinning solves.
 >
 > **Study time:** 85 minutes. **Do this after:** Scaling Patterns II: Large Blobs, Long-Running Tasks and Real-Time Updates; Caching Patterns and Consistent Hashing; Scaling Patterns I: Reads, Writes and Contention; Overload, Load Shedding and Cascading Failures; Real-Time Gaming Leaderboard at 10M QPS.
 >

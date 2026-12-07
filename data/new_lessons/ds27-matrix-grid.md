@@ -1,6 +1,6 @@
 # Lesson — Matrix and Grid Problems: Traversal, Transforms, In-Place Tricks and Grid DP
 
-> **Priority:** ★★★★ (proposed; the curriculum data holds the final rating) — grids are the most common "disguised" input in a coding loop: the problem is a picture, and the work is index arithmetic you must not get wrong.
+> **Priority:** ★★★★ — grids are the most common "disguised" input in a coding loop: the problem is a picture, and the work is index arithmetic you must not get wrong.
 >
 > **Study time:** 60 minutes. **Do this after:** Lesson 11 (graphs, BFS and DFS) and Lesson 5 (prefix sums). It is used again by dynamic programming on grids (Lesson 15).
 >

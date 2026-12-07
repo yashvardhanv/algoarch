@@ -1,6 +1,6 @@
 # Lesson 49 — Overload, Load Shedding and Cascading Failures
 
-> **Priority:** ★★★★★ (proposed; the curriculum data holds the final rating) — "what happens when this dependency gets slow?" ends most reliability follow-ups, and the strong answer explains why the system does not recover on its own.
+> **Priority:** ★★★★★ — "what happens when this dependency gets slow?" ends most reliability follow-ups, and the strong answer explains why the system does not recover on its own.
 >
 > **Study time:** 60 minutes. **Do this after:** Resilience: Rate Limiting & Circuit Breakers, and SLOs, SLIs and Error Budgets.
 >

@@ -1,6 +1,6 @@
 # Lesson 46 — Time, Clocks and Ordering
 
-> **Priority:** ★★★★☆ (proposed; the curriculum data holds the final rating) — every "who wins when two writes conflict?" and "is this read allowed to be stale?" question is a question about ordering without a shared clock.
+> **Priority:** ★★★★☆ — every "who wins when two writes conflict?" and "is this read allowed to be stale?" question is a question about ordering without a shared clock.
 >
 > **Study time:** 60 minutes. **Do this after:** Replication & Sharding, and CAP Theorem to PACELC. Distributed Consensus & Raft is the natural next step.
 >

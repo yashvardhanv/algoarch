@@ -1,6 +1,6 @@
 # Lesson 59 — Case Study: Online Auction (eBay)
 
-> **Priority:** ★★★☆☆ (proposed; the curriculum data holds the final rating) — an auction looks like "store the highest bid", and the interview is in what that hides: bids are maximums, the last seconds are one hot row, and the end is a clock rule.
+> **Priority:** ★★★☆☆ — an auction looks like "store the highest bid", and the interview is in what that hides: bids are maximums, the last seconds are one hot row, and the end is a clock rule.
 >
 > **Study time:** 75 minutes. **Do this after:** Flash Sale & Ticket Reservation (Ticketmaster); Time, Clocks and Ordering; Scaling Patterns II: Large Blobs, Long-Running Tasks and Real-Time Updates.
 >

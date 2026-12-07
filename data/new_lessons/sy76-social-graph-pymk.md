@@ -1,6 +1,6 @@
 # Lesson 76 — Case Study: Social Graph and "People You May Know"
 
-> **Priority:** ★★★☆☆ (proposed; the curriculum data holds the final rating) — "friends of friends" looks like a one-line join and is really a question about hubs, shards and what you are allowed to reveal.
+> **Priority:** ★★★☆☆ — "friends of friends" looks like a one-line join and is really a question about hubs, shards and what you are allowed to reveal.
 >
 > **Study time:** 55 minutes. **Do this after:** Graphs: BFS, DFS & Modelling; Caching Patterns and Consistent Hashing; Top-K and Trending.
 >

@@ -1,6 +1,6 @@
 # Lesson 72 — Case Study: Multiplayer Game Backend and Matchmaking (online chess)
 
-> **Priority:** ★★☆☆☆ (proposed; the curriculum data holds the final rating) — a recurring prompt in a gaming-flavoured loop, and a clean test of whether you can separate rating maths, queue design and a real-time server that must survive retries, lag and crashes.
+> **Priority:** ★★☆☆☆ — a recurring prompt in a gaming-flavoured loop, and a clean test of whether you can separate rating maths, queue design and a real-time server that must survive retries, lag and crashes.
 >
 > **Study time:** 70 minutes. **Do this after:** Real-Time Gaming Leaderboard; Scaling Patterns II: Large Blobs, Long-Running Tasks and Real-Time Updates; Caching Patterns and Consistent Hashing; Time, Clocks and Ordering; Distributed Lock Service (Chubby / ZooKeeper).
 >

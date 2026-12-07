@@ -1,6 +1,6 @@
 # Lesson 52 — Scaling Patterns II: Large Blobs, Long-Running Tasks and Real-Time Updates
 
-> **Priority:** ★★★★★ (proposed; the curriculum data holds the final rating) — video upload, report export and live notifications show up in half the case studies, and the follow-up is always "what happens when the connection drops halfway?".
+> **Priority:** ★★★★★ — video upload, report export and live notifications show up in half the case studies, and the follow-up is always "what happens when the connection drops halfway?".
 >
 > **Study time:** 75 minutes. **Do this after:** Scaling Patterns I: Reads, Writes and Contention, and Idempotency, Outbox & Sagas.
 >

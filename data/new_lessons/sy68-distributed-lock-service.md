@@ -1,6 +1,6 @@
 # Lesson 68 — Case Study: Distributed Lock Service (Chubby, ZooKeeper)
 
-> **Priority:** ★★★☆☆ (proposed; the curriculum data holds the final rating) — "only one instance may do this" is the core of leader election, schedulers and failover, and most answers stop at an expiring key and never ask what the old holder does next.
+> **Priority:** ★★★☆☆ — "only one instance may do this" is the core of leader election, schedulers and failover, and most answers stop at an expiring key and never ask what the old holder does next.
 >
 > **Study time:** 80 minutes. **Do this after:** Time, Clocks and Ordering; Distributed Consensus & Raft; Overload, Load Shedding and Cascading Failures; Flash Sale & Ticket Reservation (Ticketmaster); Scaling Patterns II: Large Blobs, Long-Running Tasks and Real-Time Updates.
 >

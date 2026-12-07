@@ -1,6 +1,6 @@
 # Lesson — Recursion Fundamentals: Base Cases, the Recursion Tree, Stack Depth and the Explicit Stack
 
-> **Priority:** ★★★★ (proposed; the curriculum data holds the final rating) — trees, backtracking and dynamic programming are all recursion with a rule added. If recursion is shaky, all three are.
+> **Priority:** ★★★★ — trees, backtracking and dynamic programming are all recursion with a rule added. If recursion is shaky, all three are.
 >
 > **Study time:** 40 minutes. **Do this after:** Lesson 10 (trees and DFS), before Lesson 13 (backtracking).
 >

@@ -1,6 +1,6 @@
 # Lesson 45 — Caching Patterns and Consistent Hashing
 
-> **Priority:** ★★★★★ (proposed; the curriculum data holds the final rating) — a cache appears in almost every design, and the standard follow-ups are "how does a write reach it?" and "what happens to it when you add or lose a node?".
+> **Priority:** ★★★★★ — a cache appears in almost every design, and the standard follow-ups are "how does a write reach it?" and "what happens to it when you add or lose a node?".
 >
 > **Study time:** 60 minutes. **Do this after:** Redis Internals & Eviction, and Latency Numbers & Capacity Estimation.
 >

@@ -1,6 +1,6 @@
 # Lesson 77 — Case Study: DNS at Scale
 
-> **Priority:** ★★★☆☆ (proposed; the curriculum data holds the final rating) — every request starts with a lookup, and the TTL is the one dial that trades how fast you can move traffic against how much load your name servers carry.
+> **Priority:** ★★★☆☆ — every request starts with a lookup, and the TTL is the one dial that trades how fast you can move traffic against how much load your name servers carry.
 >
 > **Study time:** 55 minutes. **Do this after:** Caching Patterns and Consistent Hashing; Content Delivery Network; Overload, Load Shedding and Cascading Failures.
 >

@@ -1,6 +1,6 @@
 # Lesson 73 — Case Study: Price Tracker and Alerts
 
-> **Priority:** ★★☆☆☆ (proposed; the curriculum data holds the final rating) — it looks like a crawler question but is mostly about deciding how often to look, not mistaking a scraping glitch for a price drop, and telling the right people exactly once.
+> **Priority:** ★★☆☆☆ — it looks like a crawler question but is mostly about deciding how often to look, not mistaking a scraping glitch for a price drop, and telling the right people exactly once.
 >
 > **Study time:** 60 minutes. **Do this after:** Web Crawler; Distributed Task Scheduler; Notification System; Scaling Patterns I: Reads, Writes and Contention.
 >

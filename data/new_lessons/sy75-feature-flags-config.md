@@ -1,6 +1,6 @@
 # Lesson 75 — Case Study: Feature Flags and Config Service
 
-> **Priority:** ★★★☆☆ (proposed; the curriculum data holds the final rating) — flags are how every large service ships code without shipping risk, and the interview question is rarely "build one" but "how does a flag turn off in seconds, and what if the flag service is down".
+> **Priority:** ★★★☆☆ — flags are how every large service ships code without shipping risk, and the interview question is rarely "build one" but "how does a flag turn off in seconds, and what if the flag service is down".
 >
 > **Study time:** 55 minutes. **Do this after:** Caching Patterns and Consistent Hashing; Overload, Load Shedding and Cascading Failures; Scaling Patterns I: Reads, Writes and Contention.
 >

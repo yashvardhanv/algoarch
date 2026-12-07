@@ -1,6 +1,6 @@
 # Lesson 48 — SLOs, SLIs and Error Budgets
 
-> **Priority:** ★★★★☆ (proposed; the curriculum data holds the final rating) — reliability prompts end with "how would you know it's working, and when do you page someone?", and the answer is an SLO with an alert you can defend.
+> **Priority:** ★★★★☆ — reliability prompts end with "how would you know it's working, and when do you page someone?", and the answer is an SLO with an alert you can defend.
 >
 > **Study time:** 60 minutes. **Do this after:** Observability: Metrics, Tracing & Alerting, and Resilience: Rate Limiting & Circuit Breakers.
 >

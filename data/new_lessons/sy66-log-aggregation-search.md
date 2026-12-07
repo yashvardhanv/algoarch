@@ -1,6 +1,6 @@
 # Lesson 66 — Case Study: Log Aggregation and Search (ELK / Splunk)
 
-> **Priority:** ★★★☆☆ (proposed; the curriculum data holds the final rating) — "collect logs from thousands of machines and search them" tests whether you separate a write path that must never lose lines from a read path that can be slow and cheap.
+> **Priority:** ★★★☆☆ — "collect logs from thousands of machines and search them" tests whether you separate a write path that must never lose lines from a read path that can be slow and cheap.
 >
 > **Study time:** 75 minutes. **Do this after:** Distributed Search Engine (Elasticsearch at Scale); Overload, Load Shedding and Cascading Failures; Replication & Sharding.
 >

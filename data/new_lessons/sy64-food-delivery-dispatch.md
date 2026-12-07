@@ -1,6 +1,6 @@
 # Lesson 64 — Case Study: Food Delivery Dispatch (DoorDash / Swiggy)
 
-> **Priority:** ★★★☆☆ (proposed; the curriculum data holds the final rating) — "assign the nearest driver" is the answer everyone gives, and it is wrong in a way you can measure; the interesting part is matching in batches, timing against a kitchen and not double-booking a human who may say no.
+> **Priority:** ★★★☆☆ — "assign the nearest driver" is the answer everyone gives, and it is wrong in a way you can measure; the interesting part is matching in batches, timing against a kitchen and not double-booking a human who may say no.
 >
 > **Study time:** 85 minutes. **Do this after:** Proximity Service & Location-Based Systems; Flash Sale & Ticket Reservation (Ticketmaster); Scaling Patterns II: Large Blobs, Long-Running Tasks and Real-Time Updates.
 >

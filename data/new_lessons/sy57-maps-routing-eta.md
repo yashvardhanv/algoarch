@@ -1,6 +1,6 @@
 # Lesson 57 — Case Study: Maps Routing and ETA (Google Maps)
 
-> **Priority:** ★★★★☆ (proposed; the curriculum data holds the final rating) — "design Google Maps" is a standard prompt, and most answers say "Dijkstra" and stop at the first question about a continent, or about traffic.
+> **Priority:** ★★★★☆ — "design Google Maps" is a standard prompt, and most answers say "Dijkstra" and stop at the first question about a continent, or about traffic.
 >
 > **Study time:** 80 minutes. **Do this after:** Proximity Service & Location-Based Systems; Scaling Patterns I: Reads, Writes and Contention.
 >

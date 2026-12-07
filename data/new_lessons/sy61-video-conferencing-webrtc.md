@@ -1,6 +1,6 @@
 # Lesson 61 — Case Study: Video Conferencing (Zoom / Meet, WebRTC)
 
-> **Priority:** ★★★☆☆ (proposed; the curriculum data holds the final rating) — a call is the one design question where "send it through a server" is wrong at one size and right at the next, and the interesting answers are about packets, not storage.
+> **Priority:** ★★★☆☆ — a call is the one design question where "send it through a server" is wrong at one size and right at the next, and the interesting answers are about packets, not storage.
 >
 > **Study time:** 85 minutes. **Do this after:** WhatsApp / Real-Time Chat; Networking, TLS & Load Balancing; Scaling Patterns II: Large Blobs, Long-Running Tasks and Real-Time Updates; Overload, Load Shedding and Cascading Failures.
 >

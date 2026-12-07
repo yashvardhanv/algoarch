@@ -291,7 +291,7 @@ GREEDY_STATS = (worse, round(100 * worst))
 # ---- 6. wording the lesson must keep, and stale wordings it must not ------------------------------------------------------------
 for stale in ('Zoom uses', 'Google Meet uses', 'Zoom runs', 'Meet runs', 'mesh scales', 'the SFU decodes', 'sequence numbers are copied unchanged'):
     assert stale not in src, stale
-need('Sources', 'Last reviewed: 27 November 2026', 'Level:** extended', '(proposed; the curriculum data holds the final rating)')
+need('Sources', 'Last reviewed: 27 November 2026', 'Level:** extended')
 need('not consulted', 'RFC 7667', 'RFC 8445', 'RFC 8656', 'RFC 4585', 'RFC 3550', 'Discord', '2130706431', '2^63', '17 packets')
 need('%d of %d random calls' % (GREEDY_STATS[0], T), 'worst %d%%' % GREEDY_STATS[1])
 after = [l for l in src.splitlines() if l.startswith('> **Study time')][0]

@@ -1,6 +1,6 @@
 # Lesson 70 — Case Study: Dating App Matching and Swipe Feed (Tinder)
 
-> **Priority:** ★★☆☆☆ (proposed; the curriculum data holds the final rating) — a lower-frequency prompt, but it packs three reusable ideas: a reciprocal write that must not lose a match, a "have I shown this already" set too big for exact storage, and a feed that must not show everyone the same people.
+> **Priority:** ★★☆☆☆ — a lower-frequency prompt, but it packs three reusable ideas: a reciprocal write that must not lose a match, a "have I shown this already" set too big for exact storage, and a feed that must not show everyone the same people.
 >
 > **Study time:** 60 minutes. **Do this after:** Proximity Service & Location-Based Systems; Scaling Patterns I: Reads, Writes and Contention; Flash Sale & Ticket Reservation (Ticketmaster).
 >

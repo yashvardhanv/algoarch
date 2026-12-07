@@ -1,6 +1,6 @@
 # Lesson 58 — Case Study: Hotel and Flight Booking (Airbnb / Booking.com)
 
-> **Priority:** ★★★★☆ (proposed; the curriculum data holds the final rating) — a booking is the cleanest case of inventory that spans many rows (every night of a stay) with money moving outside your database, and interviewers probe the overlap, the retry and the crash.
+> **Priority:** ★★★★☆ — a booking is the cleanest case of inventory that spans many rows (every night of a stay) with money moving outside your database, and interviewers probe the overlap, the retry and the crash.
 >
 > **Study time:** 80 minutes. **Do this after:** Flash Sale & Ticket Reservation (Ticketmaster); Idempotency, Outbox & Sagas; Scaling Patterns I: Reads, Writes and Contention.
 >

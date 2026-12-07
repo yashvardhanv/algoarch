@@ -1,6 +1,6 @@
 # Lesson 62 — Case Study: Music Streaming (Spotify)
 
-> **Priority:** ★★★☆☆ (proposed; the curriculum data holds the final rating) — music streaming is the "small files, huge repeat, instant start" case, and it is a good place to show that capacity estimates can be dominated by latency and caching rather than bandwidth.
+> **Priority:** ★★★☆☆ — music streaming is the "small files, huge repeat, instant start" case, and it is a good place to show that capacity estimates can be dominated by latency and caching rather than bandwidth.
 >
 > **Study time:** 80 minutes. **Do this after:** YouTube / Netflix Video Streaming; Caching Patterns and Consistent Hashing; Real-Time Collaborative Docs & Whiteboard; Distributed Object Storage (S3).
 >

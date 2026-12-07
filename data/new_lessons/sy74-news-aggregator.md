@@ -1,6 +1,6 @@
 # Lesson 74 — Case Study: News Aggregator
 
-> **Priority:** ★★★☆☆ (proposed; the curriculum data holds the final rating) — a news aggregator is a crawler, a de-duplicator and a ranker in a trench coat, and the hard part is deciding that two articles are the same story without comparing every pair.
+> **Priority:** ★★★☆☆ — a news aggregator is a crawler, a de-duplicator and a ranker in a trench coat, and the hard part is deciding that two articles are the same story without comparing every pair.
 >
 > **Study time:** 55 minutes. **Do this after:** Web Crawler; Top-K and Trending; Pretraining Data and Scaling Laws (for MinHash).
 >

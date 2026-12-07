@@ -1,6 +1,6 @@
 # Lesson 69 — Case Study: Dynamo-style Key-Value Store
 
-> **Priority:** ★★★★☆ (proposed; the curriculum data holds the final rating) — "design a key-value store that stays up" is a standard prompt, and the follow-ups (what does R + W > N buy, what is a sloppy quorum, how do replicas heal) are where answers go vague.
+> **Priority:** ★★★★☆ — "design a key-value store that stays up" is a standard prompt, and the follow-ups (what does R + W > N buy, what is a sloppy quorum, how do replicas heal) are where answers go vague.
 >
 > **Study time:** 85 minutes. **Do this after:** Caching Patterns and Consistent Hashing; Time, Clocks and Ordering; Replication & Sharding; CAP Theorem to PACELC.
 >

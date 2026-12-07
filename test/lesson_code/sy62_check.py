@@ -211,7 +211,7 @@ FIG = (front_len, end_len, mid_len)
 # ---- 7. wording the lesson must keep, and stale wordings it must not --------------------------------------------------------------------------------------
 for stale in ('Spotify uses peer-to-peer today', 'Spotify today', 'Spotify still uses', 'Spotify serves', 'Spotify stores', 'the paper says Spotify uses a CDN'):
     assert stale not in src, stale
-need('Sources', 'Last reviewed: 27 November 2026', 'Level:** extended', '(proposed; the curriculum data holds the final rating)')
+need('Sources', 'Last reviewed: 27 November 2026', 'Level:** extended')
 need('not consulted', '2010', '265 ms', '8.8%', '35.8%', '55.4%', '39%', '88%', 'Ogg Vorbis', '16 kB', 'RFC 8216')
 need('%d characters after 1,000 inserts at the front' % FIG[0], '%d at the end' % FIG[1], '%d just after one fixed key' % FIG[2])
 assert 4.5 < 1000 / front_len < 6.5 and 4.5 < 1000 / end_len < 6.5          # the prose says one character per five or six inserts

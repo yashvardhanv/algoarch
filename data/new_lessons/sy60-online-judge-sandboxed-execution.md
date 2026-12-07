@@ -1,6 +1,6 @@
 # Lesson 60 — Case Study: Online Judge with Sandboxed Code Execution (LeetCode)
 
-> **Priority:** ★★★☆☆ (proposed; the curriculum data holds the final rating) — "run strangers' code safely and fairly" is a favourite twist on a queue-and-workers design, and most answers say "put it in a Docker container" and stop.
+> **Priority:** ★★★☆☆ — "run strangers' code safely and fairly" is a favourite twist on a queue-and-workers design, and most answers say "put it in a Docker container" and stop.
 >
 > **Study time:** 80 minutes. **Do this after:** Distributed Message Queue (SQS / RabbitMQ); Distributed Task Scheduler; Docker & Container Internals; Overload, Load Shedding and Cascading Failures; Real-Time Gaming Leaderboard at 10M QPS.
 >

@@ -234,7 +234,7 @@ assert max(res[i][1] for i in range(40)) == 60 and max(simulate(burst, 4, 'fifo'
 for stale in ('LeetCode runs', 'LeetCode uses', 'Codeforces uses', 'gVisor is a seccomp', 'a sandbox makes untrusted code safe',
               'CPU time and wall time are the same', 'seccomp alone'):
     assert stale not in src, stale
-need('Sources', 'Last reviewed: 27 November 2026', 'Level:** extended', '(proposed; the curriculum data holds the final rating)')
+need('Sources', 'Last reviewed: 27 November 2026', 'Level:** extended')
 need('not consulted', 'isolate', 'gVisor', 'Firecracker', 'cgroup', 'seccomp', 'extra-time', 'wall-time')
 need('49 seconds', '54 seconds', '4 seconds', '9 seconds', '**8.2%**', '**0.055%**', '**8.9%**', '0.7% a third', 'lifetime starts', 'as an expected count')
 after = [l for l in src.splitlines() if l.startswith('> **Study time')][0]
