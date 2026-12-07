@@ -14,9 +14,9 @@ A feature flag is a function from a request to a value, decided by configuration
 
 > **Evaluation is local and fast; distribution is where the engineering is. The flag service never sees a request; it only publishes a versioned snapshot, and every server decides for itself with a pure function of that snapshot and the request.**
 
-- **A flag evaluation must never fail the request.** If the snapshot is missing, stale or malformed, the caller's own default is the answer.
+- **A flag evaluation must never fail the request.** If the snapshot or the flag is missing or malformed, the caller's own default is the answer; if the snapshot is only stale, the last good value is served, labelled `STALE`.
 - **A percentage rollout is a hash, not a coin.** The same user must land in the same bucket every time, on every server, and growing from 5% to 25% must add users, never swap them.
-- **The hashed string is salt, flag key and user id.** Two different flags split independently because their keys differ, even under one salt; if a design hashed only the salt and the user id, flags sharing a salt would expose identical sets and the same unlucky 5% of users would see every experiment. The salt's own job is to re-randomise one flag: keep it fixed while ramping, change it to reshuffle.
+- **The hashed string is salt, flag key and user id,** joined by `:` (so a salt or key containing `:` is refused: `f:1` with user `2` would otherwise hash the same string as `f` with user `1:2`). Two different flags split independently because their keys differ, even under one salt; if a design hashed only the salt and the user id, flags sharing a salt would expose identical sets and the same unlucky 5% of users would see every experiment. The salt's own job is to re-randomise one flag: keep it fixed while ramping, change it to reshuffle.
 - **The time to turn something off is the time to distribute a snapshot,** which is set by the polling interval, not by how fast the operator clicks.
 - **The service's load is polls, not evaluations:** thousands per second against millions.
 
@@ -28,7 +28,7 @@ A feature flag is a function from a request to a value, decided by configuration
 
 | If the prompt says... | Reach for |
 |---|---|
-| "roll out to 5%, then 25%, then everyone" | hash the flag key, a salt and the user id into 10,000 buckets; serve if the bucket is below the percentage (section 5) |
+| "roll out to 5%, then 25%, then everyone" | hash the flag key, a salt and the user id into 10,000 buckets; serve if the bucket is below the percentage in whole basis points (section 5) |
 | "turn it off immediately if errors spike" | a kill switch checked before everything else; time to take effect is the propagation interval (section 7) |
 | "the flag service is down" | clients keep the last good snapshot and fall back to a default compiled into the caller; never let evaluation throw (section 6) |
 | "a million flag checks per second" | evaluate in-process from a local snapshot; the service sees polls |
@@ -77,11 +77,11 @@ This is the lesson's own design, not any product's, and it matches the code belo
 
 ```
 get(flag_key, ctx, default) -> (value, reason)        in-process, never raises, no network (section 6)
-GET /snapshot  If-None-Match: <version>   -> 304 | 200 {version, flags}                 ConfigServer.fetch
+GET /snapshot  If-None-Match: "<version>" -> 304 | 200 {version, flags}                 ConfigServer.fetch
 PUT /snapshot  {flags}                    -> new version                                 ConfigServer.publish (the operator's side)
 
 ctx      {id, attribute: value, ...}      id is the unit that is bucketed; a missing id means no rollout
-flag     {key, salt, enabled, default, rules[{when{attribute: [allowed]}, serve}], rollout{percent, serve}}
+flag     {key, salt, enabled, default, rules[{when{attribute: [allowed]}, serve}], rollout{percent, serve}}   no ':' in key or salt
 snapshot {version, flags{key -> flag}}    the version doubles as the entity tag
 ```
 
@@ -96,6 +96,8 @@ import hashlib
 
 def bucket(flag_key, salt, unit_id, buckets=10000):
     """A stable bucket in [0, buckets) for this unit and flag: the same on every server, every time."""
+    if ':' in str(salt) or ':' in str(flag_key):
+        raise ValueError("':' separates the hashed fields, so a salt or flag key may not contain it")
     digest = hashlib.sha256(f"{salt}:{flag_key}:{unit_id}".encode()).digest()
     return int.from_bytes(digest[:8], 'big') % buckets
 
@@ -108,25 +110,38 @@ def evaluate(flag, ctx):
             return (rule['serve'], 'TARGETING_MATCH')
     rollout = flag.get('rollout')
     if rollout and ctx.get('id') is not None:
-        if bucket(flag['key'], flag['salt'], ctx['id']) < rollout['percent'] * 100:
+        if bucket(flag['key'], flag['salt'], ctx['id']) < round(rollout['percent'] * 100):    # whole basis points
             return (rollout['serve'], 'SPLIT')
     return (flag['default'], 'DEFAULT')
 ```
 
 The reason strings (`DISABLED`, `TARGETING_MATCH`, `SPLIT`, `DEFAULT`) are among the reason values the OpenFeature specification lists, chosen here so the model's output reads like a real client's; the bucketing, the 10,000 buckets and the order of checks are this lesson's design, not a standard.
 
+The rollout compares the bucket with the percentage in basis points, `round(percent * 100)`, so it is a whole number of buckets. Without the rounding, `0.07 * 100` is `7.000000000000001` in floating point, and a 0.07% rollout would expose 8 buckets (0.08%).
+
 What the check proves, with a deterministic hash so it can use exact tests:
+
+- **The hash is pinned.** `bucket('f', 's', 'u1')` is 2895: the first 8 bytes of SHA-256 of `s:f:u1`, big-endian, modulo 10,000. A different hash, field order or byte order gives a different number, so the check catches it here, and an SDK in another language can be tested against the same value; that is what "the same on every server" needs. A salt or key containing `:` is refused.
+- **Fractional percentages are whole buckets.** At 0.07% bucket 6 is served and bucket 7 is not; at 0.14%, 13 and 14.
 
 - **A ramp only adds users.** For 0, 1, 5, 25, 50 and 100 percent over 60,000 ids, each exposed set contains the previous one, and each size is within five binomial standard deviations of the target. 0% exposes nobody and 100% everybody. Swapping `<` for `<=` would put bucket 0 into a 0% rollout.
 - **The hash is uniform enough.** 200,000 ids fall into 100 groups of buckets, none further than five standard deviations from 2,000.
-- **Independence comes from the flag key; the salt re-randomises one flag.** Two different flags at 50% overlap in about 25% of users (within 1%), whether their salts differ or are shared. The same key and the same salt give identical sets (it is the same flag). The same key with a new salt gives a fresh 50%, overlapping the old one in about 25%. Dropping the salt or the flag key from the hash string is caught.
-- **The order is the contract.** A matching rule beats the rollout; a rule needs every one of its attributes; a missing user id cannot be bucketed and falls to the default; the kill switch beats every rule, including a targeted VIP; a rule with no conditions matches everyone (a trap, listed in the pitfalls).
+- **Independence comes from the flag key; the salt re-randomises one flag.** Two different flags at 50% overlap in about 25% of users (within 1%), whether their salts differ or are shared. The same key and the same salt give identical sets (it is the same flag), even when the two definitions serve different values and have different defaults and rules. The same key with a new salt gives a fresh 50%, overlapping the old one in about 25%. Dropping the salt or the flag key from the hash string is caught.
+- **The order is the contract.** A matching rule beats the rollout; a rule needs every one of its attributes, and a user who lacks an attribute a rule names simply does not match it (no error) and falls through to the rollout; a missing user id cannot be bucketed and falls to the default; the kill switch beats every rule, including a targeted VIP; a rule with no conditions matches everyone (a trap, listed in the pitfalls).
 
 ---
 
 ## 6. Distribution: Conditional Polling and a Client That Never Throws
 
 ```python
+def valid_snapshot(flags):
+    """Structure only: a dict of flags, each a dict naming its own key and carrying a default, with no ':' in key or salt."""
+    return isinstance(flags, dict) and all(
+        isinstance(f, dict) and f.get('key') == k and 'default' in f
+        and ':' not in str(k) and ':' not in str(f.get('salt', ''))
+        for k, f in flags.items())
+
+
 class ConfigServer:
     """Holds one versioned snapshot. The version doubles as the entity tag."""
     def __init__(self, snapshot, outages=()):
@@ -153,14 +168,18 @@ class FlagClient:
         self.etag, self.flags, self.failed = None, {}, False
 
     def tick(self, now):
-        """Call from a timer. Polls when due; on failure keeps the last good snapshot."""
+        """Call from a timer. Polls when due; never raises. On any failure, or a body that fails validation, it keeps
+        the last good snapshot and marks it possibly out of date."""
         if now < self.next_poll:
             return
         self.next_poll = now + self.interval
         try:
             status, snapshot, etag = self.server.fetch(self.etag, now)
-        except ConnectionError:
+        except Exception:                                     # refused, timed out, reset: a dead timer would never poll again
             self.failed = True
+            return
+        if status == 200 and not valid_snapshot(snapshot):
+            self.failed = True                                # a broken body never replaces the last good copy
             return
         self.failed = False
         if status == 200:
@@ -178,9 +197,11 @@ class FlagClient:
             return (default, 'ERROR')
 ```
 
-The conditional fetch is the standard HTTP one: RFC 9110 describes `If-None-Match` as the way a client updates a stored response using its entity tags, so that the server can reply `304 Not Modified` when the stored copy still matches. Here the entity tag is the integer version, the lesson's simplification of an opaque tag.
+The conditional fetch is the standard HTTP one: RFC 9110 describes `If-None-Match` as the way a client updates a stored response using its entity tags, so that the server can reply `304 Not Modified` when the stored copy still matches. Here the entity tag is the integer version, the lesson's simplification of an opaque tag (on the wire an entity tag is a quoted string, `"5"`). The simplification breaks with more than one server: `ConfigServer` starts again at version 1 after a restart and two replicas count independently, so a client holding tag 3 from one replica can get a 304 from another whose version 3 is different content, and a lagging relay can send an older 200 that undoes a kill switch. A real design uses a content hash as the tag, or one globally ordered version that clients refuse to go back from.
 
-The client's guarantees follow the OpenFeature specification's rules for a client: evaluation takes a flag key, a required default value and an optional context; abnormal execution (network failure, unhandled error) must return the default and must not throw. The `STALE` reason is the specification's "non-authoritative or possibly out of date"; using it whenever the last poll failed is this lesson's choice. The check shows: before the first fetch the caller's default comes back with reason `ERROR`; an unknown key does the same; three conditional polls send no repeated body; during an outage the last good value is served as `STALE` and a failed client retries once per interval, not once per tick; after recovery the new value is seen and the label clears; and a snapshot whose flag is malformed never raises out of `get`.
+The client's guarantees follow the OpenFeature specification's rules for a client: evaluation takes a flag key, a required default value and an optional context; abnormal execution (network failure, unhandled error) must return the default and must not throw. The `STALE` reason is the specification's "non-authoritative or possibly out of date"; using it whenever the last poll failed is this lesson's choice. `tick` catches every exception, not only a refused connection: a `TimeoutError` is not a `ConnectionError` in Python, and a timer thread killed by one would never poll again while `get` went on calling a stale snapshot current. A 200 reply is also checked with `valid_snapshot` (structure only: a dict of flags, each naming its own key and carrying a default) before it replaces anything, so a truncated or empty body cannot wipe the last good copy, a kill switch included; the rejected body leaves the client `STALE`, and the next good publish is taken as usual.
+
+The check shows: before the first fetch the caller's default comes back with reason `ERROR`; an unknown key does the same; three conditional polls send no repeated body, and after them the client is current (`SPLIT`, not `STALE`); during an outage, a `TimeoutError` or a connection reset, the last good value is served as `STALE` and a failed client retries exactly once per interval, not once per tick; after recovery the new value is seen and the label clears; six kinds of broken 200 body (none, a list, a flag without a default, a flag under the wrong key, a flag that is not a dict, a salt with `:`) are rejected and the old value kept; and a flag that loads but breaks evaluation (a percentage given as a string, which raises `TypeError`) never raises out of `get`.
 
 ---
 
@@ -195,7 +216,7 @@ The kill switch is a published snapshot with `enabled` false. It reaches each se
 
 The check simulates 600 clients with random phases, publishes a kill switch and measures when each returns the `DISABLED` reason; the mean is within 5% of half the interval and no client exceeds one interval (plus the quarter-second simulation step, which is what the assert allows). It assumes no failures: a client in an outage keeps the old snapshot until it can poll, which is the price of "never throw". If a flag must turn off faster than polling allows, the options are a push channel from the service (not modelled here and not sourced) or a second, much shorter poll for a small set of kill switches only. Both add load and failure modes; say so rather than claim the number.
 
-**A bad config.** The fleet applies whatever snapshot it receives. Two defences matter more than speed: validate before publishing (the model has no validator) and publish the config itself in stages, so a bad snapshot meets a fraction of servers first. The nested ramp of section 5 is the same idea for users; staging the snapshot is not modelled.
+**A bad config.** The client rejects a body that is structurally broken, but a well-formed wrong snapshot (a kill switch flipped the wrong way, a rollout set to 100 instead of 10) is applied by the whole fleet within one interval. Two defences matter more than speed: validate meaning before publishing (the model checks only structure, on the client) and publish the config itself in stages, so a bad snapshot meets a fraction of servers first. The nested ramp of section 5 is the same idea for users; staging the snapshot is not modelled.
 
 ---
 
@@ -204,7 +225,9 @@ The check simulates 600 clients with random phases, publishes a kill switch and 
 | Failure | What goes wrong | What the design does |
 |---|---|---|
 | flag service down | no new snapshots | clients keep serving the last good one, labelled `STALE`; new servers need a compiled-in default |
-| snapshot corrupt or flag malformed | an evaluation might raise | `get` catches it and returns the caller's default with reason `ERROR` |
+| snapshot body corrupt or truncated | would replace the last good copy, kill switches included | `valid_snapshot` rejects it; the client keeps the last good snapshot, labelled `STALE` |
+| flag well-formed but breaks evaluation | an evaluation raises | `get` catches any exception and returns the caller's default with reason `ERROR` |
+| poll fails in a way other than a refused connection (timeout, reset) | the timer thread could die and polling stop | `tick` catches every exception and marks the client `STALE` |
 | unknown flag key | typo or flag not yet published | the caller's default and `ERROR` |
 | rollout percent changed downward | users who had the feature lose it | nested buckets make this a clean cut, but it is a visible change for those users |
 | same flag key and same salt on two definitions (or a hash input that omits the key) | the two are one flag: identical sets, perfectly correlated | distinct keys, which `bucket` hashes; fresh salt to re-randomise |
@@ -248,7 +271,7 @@ No flag vendor's or company's engineering material was read for this lesson. The
 
 ## Homework
 
-1. Add a validator to the model: reject a snapshot with a rule that has no conditions, a rollout percent outside 0 to 100, or a flag without a default. Write the checks first.
+1. Extend `valid_snapshot` beyond structure: reject a rule that has no conditions, a rollout percent that is not a number from 0 to 100, or a flag whose `enabled` is not a boolean. Write the checks first.
 2. Add jitter to `FlagClient.next_poll` and measure, by simulation, how it changes the origin's bandwidth burst after a publish and the worst-case delay.
 3. Implement the relay tier from section 3 as a second `ConfigServer` the clients poll, and measure how the mean propagation delay changes when each hop polls every 30 seconds.
 4. Read the OpenFeature client evaluation section on evaluation context and the handling of the targeting key, and extend `evaluate` with an error code for a missing id.
