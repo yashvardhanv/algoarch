@@ -25,7 +25,7 @@ Tags and companies are left empty on purpose: nothing in the lessons says which 
 | ds28 | Recursion Fundamentals: Base Cases, the Recursion Tree, Stack Depth and the Explicit Stack | ★★★★ | 40 min | core | block iii (first) | ds10 |
 | sy45 | Caching Patterns and Consistent Hashing | ★★★★★ | 60 min | core | week 1 (after sy06) | sy01, sy06 |
 | sy46 | Time, Clocks and Ordering | ★★★★ | 60 min | core | week 2 (after sy08) | sy07, sy08 |
-| sy48 | SLOs, SLIs and Error Budgets | ★★★★ | 60 min | core | reliability (first) | sy19, sy18 |
+| sy48 | SLOs, SLIs and Error Budgets | ★★★★★ | 60 min | core | reliability (first) | sy19, sy18 |
 | sy49 | Overload, Load Shedding and Cascading Failures | ★★★★★ | 60 min | core | reliability (after sy48) | sy18, sy48 |
 | sy50 | Incident Response and Blameless Postmortems | ★★★ | 55 min | extended | reliability (after sy49) | sy48, sy49 |
 | sy51 | Scaling Patterns I: Reads, Writes and Contention | ★★★★★ | 70 min | core | scaling (first) | sy07, sy45 |

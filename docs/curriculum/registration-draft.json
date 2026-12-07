@@ -332,7 +332,7 @@
         "n": "48",
         "id": "sy48",
         "title": "SLOs, SLIs and Error Budgets",
-        "stars": 4,
+        "stars": 5,
         "desc": "reliability prompts end with \"how would you know it's working, and when do you page someone?\", and the answer is an SLO with an alert you can defend.",
         "duration": "60 min",
         "tags": [],

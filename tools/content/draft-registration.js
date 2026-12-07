@@ -58,6 +58,8 @@ const PREREQ_FIX = {
 
 // Course titles the lessons use that differ from the title stored in curriculum.json.
 const ALIAS = { 'flash sale and ticket reservation': 'sy42', 'real time collaborative docs and whiteboard': 'sy38' };
+// Rating changes agreed with the owner at the registration review (the lesson headers hold the proposals).
+const STARS_OVERRIDE = { sy48: 5 }; // sy49 is 5 stars and needs sy48, so Crash must include it
 const norm = (s) => s.toLowerCase().replace(/&/g, 'and').replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 
 const existing = curriculum.tracks.flatMap((t) => t.blocks.flatMap((b) => b.lessons));
@@ -121,7 +123,7 @@ for (const p of todo) {
       n: p.id.slice(2),
       id: p.id,
       title: p.title,
-      stars: p.stars,
+      stars: STARS_OVERRIDE[p.id] || p.stars,
       desc: shorten(p.why),
       duration: p.duration,
       tags: [],
