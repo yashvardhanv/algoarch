@@ -457,3 +457,12 @@ test('sy57-sy59 capacity estimates are reproduced by script', { skip: py ? false
   for (const f of CAPACITY_LESSONS_E) assert.match(r.stdout, new RegExp(f.slice(0, 4)));
 });
 // wave3 task2 end
+
+test('ds30 lesson code matches brute-force models', { skip: py ? false : 'python not installed' }, () => {
+  const r = spawnSync(py, [
+    path.join(__dirname, 'lesson_code', 'ds30_check.py'),
+    path.join(__dirname, '..', 'data', 'new_lessons', 'ds30-design-a-data-structure.md'),
+  ], { encoding: 'utf8', timeout: 180000 });
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  assert.match(r.stdout, /ds30 code checks passed/);
+});

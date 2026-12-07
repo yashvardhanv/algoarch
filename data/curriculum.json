@@ -6,7 +6,7 @@
       "shortName": "DSA",
       "badge": "Recognition Core",
       "description": "Built backwards from the usual course: the trained skill is recognition — which technique to reach for in the first 45 seconds of reading the constraints.",
-      "totalLessons": 29,
+      "totalLessons": 30,
       "color": "#10b981",
       "blocks": [
         {
@@ -336,6 +336,24 @@
               ]
             },
             {
+              "n": "30",
+              "id": "ds30",
+              "title": "Design a Data Structure: Min Stack, Frequency Stack, LFU Cache and Iterators",
+              "stars": 4,
+              "desc": "\"design a data structure with these operations, each in O(1)\" is a standing coding-round format, and it is graded on the reasoning you say aloud as much as on the code.",
+              "duration": "75 min",
+              "tags": [],
+              "companies": [],
+              "isNew": true,
+              "newPath": "new_lessons/ds30-design-a-data-structure.md",
+              "level": "core",
+              "prereqs": [
+                "ds07",
+                "ds09",
+                "ds10"
+              ]
+            },
+            {
               "n": "13",
               "id": "ds13",
               "title": "Backtracking",
@@ -625,7 +643,7 @@
       "shortName": "System Design",
       "badge": "Scale & Architecture",
       "description": "Storage internals up through distributed systems, followed by production case studies run directly against the L5/Senior FAANG interview rubric.",
-      "totalLessons": 75,
+      "totalLessons": 77,
       "color": "#6366f1",
       "blocks": [
         {
@@ -768,6 +786,23 @@
               "prereqs": [
                 "sy01",
                 "sy06"
+              ]
+            },
+            {
+              "n": "47",
+              "id": "sy47",
+              "title": "Data Modeling and Schema Design",
+              "stars": 4,
+              "desc": "every system design answer has a data model step, and the follow-ups (\"what is the key?\", \"what happens on delete?\", \"why is that column duplicated?\") are where a loose schema shows.",
+              "duration": "60 min",
+              "tags": [],
+              "companies": [],
+              "isNew": true,
+              "newPath": "new_lessons/sy47-data-modeling-schema-design.md",
+              "level": "core",
+              "prereqs": [
+                "sy02",
+                "sy05"
               ]
             }
           ]
@@ -1160,6 +1195,23 @@
               "prereqs": [
                 "sy51",
                 "sy10"
+              ]
+            },
+            {
+              "n": "53",
+              "id": "sy53",
+              "title": "Workflow Orchestration (Temporal-style Durable Execution)",
+              "stars": 3,
+              "desc": "\"what happens to this process if a server dies halfway through?\" is a standard follow-up to any multi-step design, and a workflow engine is the answer you reach for when the steps take minutes.",
+              "duration": "55 min",
+              "tags": [],
+              "companies": [],
+              "isNew": true,
+              "newPath": "new_lessons/sy53-workflow-orchestration.md",
+              "level": "extended",
+              "prereqs": [
+                "sy10",
+                "sy52"
               ]
             }
           ]
@@ -2159,7 +2211,7 @@
       "shortName": "AI Engineering",
       "badge": "Generative Systems",
       "description": "Every measurement backed by runnable code. Production RAG, autonomous agent loops, context engineering, evals, safety guardrails, and AI interview case studies.",
-      "totalLessons": 32,
+      "totalLessons": 33,
       "color": "#ec4899",
       "blocks": [
         {
@@ -2797,6 +2849,23 @@
                 "Netflix",
                 "Uber"
               ]
+            },
+            {
+              "n": "33",
+              "id": "ai33",
+              "title": "Dataset Engineering: Labels, Agreement and Synthetic Data",
+              "stars": 3,
+              "desc": "a model cannot beat its labels, and nobody can tell how good the labels are unless someone measures them. This lesson gives you the three measurements that come up in interviews: agreement between raters.",
+              "duration": "50 min",
+              "tags": [],
+              "companies": [],
+              "isNew": true,
+              "newPath": "new_lessons/ai33-dataset-engineering.md",
+              "level": "advanced",
+              "prereqs": [
+                "ai26",
+                "ai31"
+              ]
             }
           ]
         },
@@ -2839,7 +2908,7 @@
       "shortName": "Behavioral",
       "badge": "Offer Multiplier",
       "description": "The gate that decides whether you pass and what your passing is worth in INR. STAR-L stories, hard questions, Googleyness, Amazon LPs, and negotiating your offer.",
-      "totalLessons": 12,
+      "totalLessons": 13,
       "color": "#f59e0b",
       "blocks": [
         {
@@ -2910,6 +2979,24 @@
               "companies": [
                 "Google",
                 "Amazon"
+              ]
+            },
+            {
+              "n": "13",
+              "id": "be13",
+              "title": "The Big Three Opening Questions: About You, Your Most Impactful Project, a Conflict",
+              "stars": 4,
+              "desc": "Almost every behavioural round opens with one of these three, and the first five minutes set the tone for the rest.",
+              "duration": "60 min",
+              "tags": [],
+              "companies": [],
+              "isNew": true,
+              "newPath": "new_lessons/be13-big-three-opening-questions.md",
+              "level": "core",
+              "prereqs": [
+                "be01",
+                "be02",
+                "be03"
               ]
             },
             {

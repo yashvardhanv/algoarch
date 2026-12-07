@@ -44,6 +44,13 @@ const PLACE = {
   sy55: { track: 'system-design', block: 'case-studies-2', after: 'sy54', level: 'core' },
   sy56: { track: 'system-design', block: 'case-studies-2', after: 'sy55', level: 'core' },
 };
+Object.assign(PLACE, {
+  ds30: { track: 'dsa', block: 'block iii', after: 'ds28', level: 'core' },
+  ai33: { track: 'ai-engineering', block: 'block v', after: 'ai26', level: 'advanced' },
+  sy47: { track: 'system-design', block: 'week 1', after: 'sy45', level: 'core' },
+  sy53: { track: 'system-design', block: 'scaling', after: 'sy52', level: 'extended' },
+  be13: { track: 'behavioral', block: 'block 2', after: 'be03', level: 'core' },
+});
 for (let n = 57; n <= 69; n++) PLACE['sy' + n] = { track: 'system-design', block: 'case-studies-2', after: 'sy' + (n - 1), level: 'extended' };
 for (let n = 70; n <= 77; n++) PLACE['sy' + n] = { track: 'system-design', block: 'case-studies-3', after: n === 70 ? '' : 'sy' + (n - 1), level: 'extended' };
 
@@ -53,6 +60,7 @@ const PREREQ_FIX = {
   ai29: ['ai28'], ai30: ['ai29'], ai31: ['ai29', 'ai30'], ai28: [],
   sy54: ['sy45', 'sy36'], sy55: ['sy35', 'sy52'], sy56: ['sy39', 'sy27', 'sy51'],
   sy74: ['sy54', 'sy56'], // MinHash is taught in ai31, which is in another track and sorts later; the lesson links to it
+  ai33: ['ai26', 'ai31'], ds30: ['ds07', 'ds09', 'ds10'], be13: ['be01', 'be02', 'be03'],
   be09: ['be07', 'be02'], be10: ['be09', 'be07'], be11: ['be09', 'be10'], be12: ['be09', 'be10', 'be11'],
 };
 
@@ -198,6 +206,7 @@ if (applyIdx >= 0) {
   const copy = JSON.parse(JSON.stringify(curriculum));
   for (const nb of Object.values(NEW_BLOCKS)) {
     const t = copy.tracks.find((x) => x.id === nb.track);
+    if (t.blocks.some((b) => b.k === nb.k)) continue; // already registered
     const at = t.blocks.findIndex((b) => b.k === nb.after);
     if (at < 0) throw new Error('no anchor block ' + nb.after);
     t.blocks.splice(at + 1, 0, { k: nb.k, t: nb.t, lessons: [] });
