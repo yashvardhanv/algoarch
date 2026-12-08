@@ -25,7 +25,11 @@ Checked 2026-12-08 against the live guides of the AI Engineering track (ai00 to 
 | DeepEval | **missing** | not mentioned | tool-specific coverage |
 | Langfuse (tracing and evals tooling) | **missing** | ai16 teaches tracing and OpenTelemetry attribute names from scratch; no tool named | tool-specific coverage |
 
-## Plan: five new lessons
+## Done 2026-12-08: five new lessons (live)
+
+All five are written, reviewed, registered and loaded. The table below lists what each closes. Follow-up still open: one-line pointers from ai09, ai10, ai11, ai13 and ai16 (a live-guide edit, needs approval).
+
+## The lessons
 
 Written under `docs/curriculum/lesson-standard.md` (tested code, sources actually read, no compensation figures), reviewed independently, then registered with the safe loader. Per the owner's rule, **one first, then review, then the rest**.
 
