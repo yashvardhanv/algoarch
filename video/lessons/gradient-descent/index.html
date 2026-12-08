@@ -300,7 +300,8 @@ p <span class="o">-=</span> <span class="n">0.1</span> <span class="o">*</span> 
         $("stepTxt").textContent = "step " + stepShown + " / " + STEPS;
         renderer.render(scene, camera);
       };
-      window.__gdRender(0);
+      // draw the frame the timeline is at (0 in a render, any time when a page seeks before this module has loaded)
+      window.__gdRender(window.__timelines && window.__timelines.main ? window.__timelines.main.time() : 0);
     </script>
   </body>
 </html>

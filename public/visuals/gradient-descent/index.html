@@ -1,0 +1,309 @@
+﻿<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>AlgoArch — Gradient descent (lesson ai28)</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three.module.js", "three/addons/": "./assets/vendor/addons/" } }
+    </script>
+    <style>
+      @font-face { font-family: "Schibsted Grotesk"; src: url("assets/fonts/SchibstedGrotesk-latin.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-latin.woff2") format("woff2"); font-weight: 400 700; font-display: block; }
+
+      /* AlgoArch design tokens (public/style.css) on the dark ground, as in video/intro. */
+      :root {
+        --ground: #0b0f14;
+        --panel: #12171e;
+        --line: #2d333c;
+        --paper: #f5f8fb;
+        --mute: #9fa5ac;
+        --accent: #f77e35;
+        --sgd: #ff6b81;
+        --mom: #f7b955;
+        --adam: #3ddc97;
+        --sans: "Schibsted Grotesk", system-ui, sans-serif;
+        --mono: "JetBrains Mono", ui-monospace, monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: radial-gradient(ellipse at 38% 55%, #141b26 0%, #0b0f14 62%); font-family: var(--sans); color: var(--paper); }
+      canvas#gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      .abs { position: absolute; }
+
+      #title { left: 0; top: 0; width: 1920px; height: 1080px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      #title .eyebrow { font-family: var(--mono); font-size: 28px; letter-spacing: 0.22em; color: var(--accent); text-transform: uppercase; }
+      #title h1 { font-size: 150px; font-weight: 800; letter-spacing: -0.03em; margin-top: 18px; }
+      #title .rule { width: 340px; height: 8px; background: var(--accent); border-radius: 4px; margin: 34px 0 30px; transform-origin: left center; }
+      #title .sub { font-size: 46px; color: var(--mute); }
+
+      #formula { left: 120px; top: 70px; }
+      #formula .eq { font-family: var(--mono); font-size: 46px; font-weight: 600; }
+      #formula .eq b { color: var(--accent); font-weight: 600; }
+      #formula .note { font-size: 30px; color: var(--mute); margin-top: 12px; }
+
+      #card { left: 1130px; top: 130px; width: 700px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+      #card .bar { height: 60px; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 28px; color: var(--mute); }
+      #card .dot { width: 13px; height: 13px; border-radius: 50%; background: #3a424d; }
+      #card .bar span.fn { margin-left: 8px; }
+      #card .step { margin-left: auto; font-variant-numeric: tabular-nums; }
+      .blk { padding: 18px 26px 16px; border-bottom: 1px solid var(--line); position: relative; }
+      .blk:last-child { border-bottom: 0; }
+      .blk .nm { display: flex; align-items: center; gap: 14px; font-size: 34px; font-weight: 700; }
+      .blk .nm i { width: 18px; height: 18px; border-radius: 50%; display: block; }
+      .blk .nm .loss { margin-left: auto; font-family: var(--mono); font-size: 32px; font-weight: 600; font-variant-numeric: tabular-nums; }
+      .blk pre { font-family: var(--mono); font-size: 28px; line-height: 1.55; margin-top: 10px; color: #d8dee6; white-space: pre; }
+      .k { color: #c792ea; } .n { color: #f78c6c; } .c { color: #6b7686; } .o { color: #89ddff; } .f { color: #82aaff; }
+      .blk.sgd { --c: var(--sgd); } .blk.mom { --c: var(--mom); } .blk.adam { --c: var(--adam); }
+      .blk .nm i { background: var(--c); box-shadow: 0 0 18px var(--c); }
+      .blk .nm .loss { color: var(--c); }
+      .blk .hl { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--c); box-shadow: 0 0 22px var(--c); opacity: 0; }
+
+      #caps { left: 120px; bottom: 74px; width: 1000px; height: 120px; }
+      #caps .cap { position: absolute; left: 0; bottom: 0; width: 1000px; font-size: 42px; line-height: 1.25; font-weight: 600; opacity: 0; }
+      #caps .cap em { font-style: normal; color: var(--accent); }
+
+      #outro { left: 0; top: 0; width: 1920px; height: 1080px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: rgba(11,15,20,.96); opacity: 0; }
+      #outro h2 { font-size: 92px; font-weight: 800; letter-spacing: -0.02em; max-width: 1500px; line-height: 1.08; }
+      #outro .row { display: flex; gap: 70px; margin-top: 56px; font-family: var(--mono); font-size: 40px; font-weight: 600; }
+      #outro .row div { text-align: center; } #outro .row small { display: block; font-family: var(--sans); font-size: 28px; color: var(--mute); margin-bottom: 8px; font-weight: 500; }
+      #outro .brand { margin-top: 64px; font-family: var(--mono); font-size: 30px; color: var(--accent); letter-spacing: .08em; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1920" data-height="1080">
+      <canvas id="gl" class="clip" data-start="0" data-duration="30" data-track-index="0" width="1920" height="1080"></canvas>
+
+      <audio id="bed" src="assets/audio/score.m4a" data-start="0" data-duration="30" data-track-index="9" data-volume="0.7"></audio>
+
+      <div id="formula" class="clip abs" data-start="0" data-duration="30" data-track-index="1" style="opacity:0">
+        <div class="eq">f(x, y) = <b>0.5</b> x² + <b>12.5</b> y²</div>
+        <div class="note">curvature 1 along x, 25 along y: a long, narrow valley</div>
+      </div>
+
+      <div id="card" class="clip abs" data-start="0" data-duration="30" data-track-index="2" style="opacity:0">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fn">optimizers.py</span><span class="step" id="stepTxt">step 0 / 100</span></div>
+        <div class="blk sgd" id="bSgd"><span class="hl"></span>
+          <div class="nm"><i></i>SGD<span class="loss" id="lSgd">–</span></div>
+<pre><span class="c"># lr = 0.07</span>
+p <span class="o">-=</span> <span class="n">0.07</span> <span class="o">*</span> g</pre></div>
+        <div class="blk mom" id="bMom"><span class="hl"></span>
+          <div class="nm"><i></i>Momentum<span class="loss" id="lMom">–</span></div>
+<pre>v <span class="o">=</span> <span class="n">0.5</span><span class="o">*</span>v <span class="o">+</span> g
+p <span class="o">-=</span> <span class="n">0.1</span> <span class="o">*</span> v</pre></div>
+        <div class="blk adam" id="bAdam"><span class="hl"></span>
+          <div class="nm"><i></i>Adam<span class="loss" id="lAdam">–</span></div>
+<pre>m <span class="o">=</span> b1<span class="o">*</span>m <span class="o">+</span> (<span class="n">1</span><span class="o">-</span>b1)<span class="o">*</span>g
+s <span class="o">=</span> b2<span class="o">*</span>s <span class="o">+</span> (<span class="n">1</span><span class="o">-</span>b2)<span class="o">*</span>g<span class="o">*</span>g
+p <span class="o">-=</span> <span class="n">0.1</span> <span class="o">*</span> mh <span class="o">/</span> (<span class="f">sqrt</span>(sh) <span class="o">+</span> eps)</pre></div>
+      </div>
+
+      <div id="caps" class="clip abs" data-start="0" data-duration="30" data-track-index="3">
+        <div class="cap" id="c1">SGD: the step size is capped at <em>0.08</em> by the steep direction, so x crawls.</div>
+        <div class="cap" id="c2">Momentum: past gradients build <em>speed</em> along the valley.</div>
+        <div class="cap" id="c3">Adam: a step size <em>per coordinate</em>, scaled by recent gradients.</div>
+      </div>
+
+      <div id="title" class="clip abs" data-start="0" data-duration="30" data-track-index="4">
+        <div class="eyebrow" id="tEy">AlgoArch · AI Engineering</div>
+        <h1 id="tH">Gradient Descent</h1>
+        <div class="rule" id="tR"></div>
+        <div class="sub" id="tS">why training crawls, and three ways out</div>
+      </div>
+
+      <div id="outro" class="clip abs" data-start="0" data-duration="30" data-track-index="5">
+        <h2 id="oH">Same bowl, same 100 steps.<br />The optimizer decides how far you get.</h2>
+        <div class="row" id="oR"><div><small>SGD</small><span id="oS" style="color:var(--sgd)"></span></div><div><small>Momentum</small><span id="oM" style="color:var(--mom)"></span></div><div><small>Adam</small><span id="oA" style="color:var(--adam)"></span></div></div>
+        <div class="brand" id="oB">algoarch · lesson ai28</div>
+      </div>
+    </div>
+
+    <!-- Timeline: classic script, registered synchronously. The 3D scene is a pure function of time, drawn by window.__gdRender. -->
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const state = { t: 0 };
+      tl.to(state, { t: 30, duration: 30, ease: "none", onUpdate: () => window.__gdRender && window.__gdRender(state.t) }, 0);
+
+      // title card 0 to 3.4
+      tl.fromTo("#tEy", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.1);
+      tl.fromTo("#tH", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 1.0, ease: "expo.out" }, 0.25);
+      tl.fromTo("#tR", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "expo.out" }, 0.7);
+      tl.fromTo("#tS", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out" }, 1.0);
+      tl.to("#title", { opacity: 0, duration: 0.7, ease: "power2.in" }, 2.8);
+
+      // formula 3.6 to 8.2
+      tl.fromTo("#formula", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 3.8);
+      tl.to("#formula", { opacity: 0, duration: 0.8, ease: "power2.inOut" }, 7.4);
+
+      // code card appears with the first run, blocks light up in turn
+      tl.fromTo("#card", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.9, ease: "expo.out" }, 6.6);
+      const runs = [["#bSgd", "#c1", 8, 14], ["#bMom", "#c2", 14, 19.5], ["#bAdam", "#c3", 19.5, 25]];
+      runs.forEach(([blk, cap, a, b]) => {
+        tl.fromTo(`${blk} pre, ${blk} .nm`, { opacity: 0.18 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, a - 0.4);
+        tl.to(`${blk} .hl`, { opacity: 1, duration: 0.4 }, a - 0.4);
+        tl.to(`${blk} .hl`, { opacity: 0, duration: 0.5 }, b - 0.2);
+        tl.fromTo(cap, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, a - 0.1);
+        tl.to(cap, { opacity: 0, y: -14, duration: 0.5, ease: "power2.in" }, b - 0.5);
+      });
+      ["#bMom", "#bAdam"].forEach((blk, i) => gsap.set(`${blk} pre, ${blk} .nm`, { opacity: 0.18 }));
+      gsap.set("#bSgd pre, #bSgd .nm", { opacity: 0.18 });
+
+      // outro 27.4 to 30
+      tl.to("#outro", { opacity: 1, duration: 0.8, ease: "power2.out" }, 25.4);
+      tl.fromTo("#oH", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "expo.out" }, 25.7);
+      tl.fromTo("#oR", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 26.2);
+      tl.fromTo("#oB", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 26.7);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+
+    <script type="module">
+      import * as THREE from "three";
+      import { Line2 } from "three/addons/lines/Line2.js";
+      import { LineGeometry } from "three/addons/lines/LineGeometry.js";
+      import { LineMaterial } from "three/addons/lines/LineMaterial.js";
+
+      // ---- the optimizers of lesson ai28, same settings (f = 0.5 x^2 + 12.5 y^2, start (1, 1), 100 steps) ----
+      const STEPS = 100;
+      const loss = (x, y) => 0.5 * x * x + 12.5 * y * y;
+      function sgd(lr) { let x = 1, y = 1; const o = [[x, y]]; for (let i = 0; i < STEPS; i++) { x -= lr * x; y -= lr * 25 * y; o.push([x, y]); } return o; }
+      function momentum(lr, mu) { let x = 1, y = 1, vx = 0, vy = 0; const o = [[x, y]]; for (let i = 0; i < STEPS; i++) { vx = mu * vx + x; vy = mu * vy + 25 * y; x -= lr * vx; y -= lr * vy; o.push([x, y]); } return o; }
+      function adam(lr) { const b1 = 0.9, b2 = 0.999, eps = 1e-8; let p = [1, 1], m = [0, 0], s = [0, 0]; const o = [[1, 1]]; for (let t = 1; t <= STEPS; t++) { const g = [p[0], 25 * p[1]]; for (let i = 0; i < 2; i++) { m[i] = b1 * m[i] + (1 - b1) * g[i]; s[i] = b2 * s[i] + (1 - b2) * g[i] * g[i]; p[i] -= lr * (m[i] / (1 - b1 ** t)) / (Math.sqrt(s[i] / (1 - b2 ** t)) + eps); } o.push([p[0], p[1]]); } return o; }
+      const RUNS = [
+        { path: sgd(0.07), color: 0xff6b81, a: 8, b: 14, appear: 7.4 },
+        { path: momentum(0.1, 0.5), color: 0xf7b955, a: 14, b: 19.5, appear: 13.4 },
+        { path: adam(0.1), color: 0x3ddc97, a: 19.5, b: 25, appear: 18.9 },
+      ];
+
+      const W = 1920, H = 1080;
+      const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: true, preserveDrawingBuffer: true, alpha: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(W, H, false);
+      renderer.setClearColor(0x000000, 0);
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(32, W / H, 0.1, 100);
+      camera.setViewOffset(W, H, 330, -20, W, H); // pushes the bowl left of centre, leaving room for the code card
+
+      const ZK = 0.075;
+      const surf = (x, y) => ZK * loss(x, y);
+      const group = new THREE.Group();
+      scene.add(group);
+
+      // wireframe bowl, coloured by height (indigo valley floor to pale rim)
+      const R = 1.32, N = 24, M = 48;
+      const ramp = [0x3730a3, 0x4338ca, 0x4f46e5, 0x6366f1, 0x818cf8, 0xc7d2fe].map((c) => new THREE.Color(c));
+      const pos = [], col = [];
+      const seg = (x0, y0, x1, y1) => {
+        const f = loss((x0 + x1) / 2, (y0 + y1) / 2);
+        const c = ramp[Math.min(5, Math.floor(Math.sqrt(f / 19) * 6))];
+        pos.push(x0, surf(x0, y0), y0, x1, surf(x1, y1), y1);
+        col.push(c.r, c.g, c.b, c.r, c.g, c.b);
+      };
+      for (let i = 0; i <= N; i++) {
+        const u = -R + (2 * R * i) / N;
+        for (let j = 0; j < M; j++) {
+          const v0 = -R + (2 * R * j) / M, v1 = -R + (2 * R * (j + 1)) / M;
+          seg(v0, u, v1, u); seg(u, v0, u, v1);
+        }
+      }
+      const wireGeo = new THREE.BufferGeometry();
+      wireGeo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+      wireGeo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+      const wireMat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0 });
+      group.add(new THREE.LineSegments(wireGeo, wireMat));
+
+      // floor contours
+      const cMat = new THREE.LineBasicMaterial({ color: 0xa5b4fc, transparent: true, opacity: 0 });
+      for (const c of [0.04, 0.12, 0.28, 0.5, 0.8]) {
+        const ax = Math.sqrt(2 * c), ay = Math.sqrt(c / 12.5), pts = [];
+        for (let k = 0; k < 96; k++) { const a = (k / 96) * Math.PI * 2; pts.push(new THREE.Vector3(ax * Math.cos(a), 0, ay * Math.sin(a))); }
+        group.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), cMat));
+      }
+
+      // glow sprite texture, drawn once
+      const gc = document.createElement("canvas"); gc.width = gc.height = 128;
+      const g2 = gc.getContext("2d"), grad = g2.createRadialGradient(64, 64, 0, 64, 64, 64);
+      grad.addColorStop(0, "rgba(255,255,255,1)"); grad.addColorStop(0.18, "rgba(255,255,255,0.7)"); grad.addColorStop(0.5, "rgba(255,255,255,0.14)"); grad.addColorStop(1, "rgba(255,255,255,0)");
+      g2.fillStyle = grad; g2.fillRect(0, 0, 128, 128);
+      const glowTex = new THREE.CanvasTexture(gc);
+
+      const mats = [];
+      RUNS.forEach((r) => {
+        const geo = new LineGeometry();
+        const arr = new Float32Array((STEPS + 2) * 3);
+        geo.setPositions(arr);
+        const m = new LineMaterial({ color: r.color, linewidth: 5, transparent: true, opacity: 1, depthTest: false });
+        m.resolution.set(W, H);
+        mats.push(m);
+        r.line = new Line2(geo, m);
+        r.line.frustumCulled = false;
+        r.line.renderOrder = 5;
+        group.add(r.line);
+        r.sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: r.color, transparent: true, depthTest: false, blending: THREE.AdditiveBlending }));
+        r.sprite.renderOrder = 6;
+        group.add(r.sprite);
+        r.core = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffffff, transparent: true, depthTest: false }));
+        r.core.renderOrder = 7;
+        group.add(r.core);
+      });
+
+      const clamp01 = (x) => Math.min(1, Math.max(0, x));
+      const ease = (x) => { x = clamp01(x); return x * x * (3 - 2 * x); };
+      const fmt = (v) => v.toExponential(2).replace("e+", "e").replace(/e(-?)0*(\d)/, "e$1$2");
+      const $ = (id) => document.getElementById(id);
+      const finals = RUNS.map((r) => { const p = r.path[STEPS]; return loss(p[0], p[1]); });
+      $("oS").textContent = fmt(finals[0]); $("oM").textContent = fmt(finals[1]); $("oA").textContent = fmt(finals[2]);
+
+      window.__gdRender = function (t) {
+        // camera: a slow sway keeps the valley visible
+        const yaw = 0.42 + 0.34 * Math.sin(t * 0.14);
+        const intro = ease((t - 2.6) / 1.8);
+        const dist = 8.6 - 0.9 * intro;
+        const elev = 0.62;
+        camera.position.set(Math.sin(yaw) * dist * Math.cos(elev), Math.sin(elev) * dist + 0.2, Math.cos(yaw) * dist * Math.cos(elev));
+        camera.lookAt(0, 0.35, 0);
+        wireMat.opacity = ease((t - 2.4) / 1.8);
+        cMat.opacity = 0.35 * wireMat.opacity;
+
+        let stepShown = 0;
+        RUNS.forEach((r, i) => {
+          const st = ease((t - r.a) / (r.b - r.a)) * STEPS;
+          const whole = Math.min(STEPS, Math.floor(st)), frac = st - whole;
+          const pts = [];
+          const SUB = 8, put = (x, y) => pts.push(x, surf(x, y) + 0.012, y);
+          for (let k = 0; k < whole; k++) {
+            const p = r.path[k], q = r.path[k + 1];
+            for (let u = 0; u < SUB; u++) put(p[0] + ((q[0] - p[0]) * u) / SUB, p[1] + ((q[1] - p[1]) * u) / SUB);
+          }
+          put(r.path[whole][0], r.path[whole][1]);
+          let cur = r.path[whole];
+          if (whole < STEPS) {
+            const n = r.path[whole + 1];
+            for (let u = 1; u <= SUB; u++) { const f = (frac * u) / SUB; put(cur[0] + (n[0] - cur[0]) * f, cur[1] + (n[1] - cur[1]) * f); }
+            cur = [cur[0] + (n[0] - cur[0]) * frac, cur[1] + (n[1] - cur[1]) * frac];
+          }
+          if (pts.length < 6) pts.push(pts[0], pts[1], pts[2]);
+          r.line.geometry.setPositions(pts);
+          const a = clamp01((t - r.appear) / 0.6);
+          mats[i].opacity = a;
+          const hx = cur[0], hy = surf(cur[0], cur[1]) + 0.012, hz = cur[1];
+          r.sprite.position.set(hx, hy, hz); r.core.position.set(hx, hy, hz);
+          r.sprite.scale.setScalar(0.5); r.core.scale.setScalar(0.17);
+          r.sprite.material.opacity = a; r.core.material.opacity = a;
+          const l = loss(cur[0], cur[1]);
+          $(["lSgd", "lMom", "lAdam"][i]).textContent = a > 0 ? fmt(l) : "–";
+          if (a > 0) stepShown = Math.max(stepShown, Math.round(st));
+        });
+        $("stepTxt").textContent = "step " + stepShown + " / " + STEPS;
+        renderer.render(scene, camera);
+      };
+      // draw the frame the timeline is at (0 in a render, any time when a page seeks before this module has loaded)
+      window.__gdRender(window.__timelines && window.__timelines.main ? window.__timelines.main.time() : 0);
+    </script>
+  </body>
+</html>
+
+
