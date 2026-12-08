@@ -5,20 +5,25 @@
     "ai29",
     "ai30",
     "ai31",
+    "ai33",
     "be09",
     "be10",
     "be11",
     "be12",
+    "be13",
     "ds26",
     "ds27",
     "ds28",
+    "ds30",
     "sy45",
     "sy46",
+    "sy47",
     "sy48",
     "sy49",
     "sy50",
     "sy51",
     "sy52",
+    "sy53",
     "sy54",
     "sy55",
     "sy56",
@@ -79,20 +84,21 @@
   "entries": [
     {
       "lesson": {
-        "n": "33",
-        "id": "ai33",
-        "title": "Dataset Engineering: Labels, Agreement and Synthetic Data",
-        "stars": 3,
-        "desc": "a model cannot beat its labels, and nobody can tell how good the labels are unless someone measures them. This lesson gives you the three measurements that come up in interviews: agreement between raters.",
-        "duration": "50 min",
+        "n": "32",
+        "id": "ai32",
+        "title": "Reasoning Models and Test-Time Compute",
+        "stars": 4,
+        "desc": "\"when would you use a reasoning model, and what does it cost?\" is a standard follow-up in AI system design rounds, and a good answer has numbers in it.",
+        "duration": "60 min",
         "tags": [],
         "companies": [],
         "isNew": true,
-        "newPath": "new_lessons/ai33-dataset-engineering.md",
+        "newPath": "new_lessons/ai32-reasoning-models.md",
         "level": "advanced",
         "prereqs": [
           "ai26",
-          "ai31"
+          "ai09",
+          "ai08"
         ]
       },
       "track": "ai-engineering",
@@ -102,96 +108,101 @@
     },
     {
       "lesson": {
-        "n": "13",
-        "id": "be13",
-        "title": "The Big Three Opening Questions: About You, Your Most Impactful Project, a Conflict",
+        "n": "34",
+        "id": "ai34",
+        "title": "ReAct, Planning and Reflection",
         "stars": 4,
-        "desc": "Almost every behavioural round opens with one of these three, and the first five minutes set the tone for the rest.",
+        "desc": "\"how does your agent decide what to do next, and how does it recover when it is wrong?\" follows almost every agent design question. ReAct, plan-and-execute and reflection are the three answers you are expected to name.",
         "duration": "60 min",
         "tags": [],
         "companies": [],
         "isNew": true,
-        "newPath": "new_lessons/be13-big-three-opening-questions.md",
-        "level": "core",
+        "newPath": "new_lessons/ai34-react-planning-reflection.md",
+        "level": "advanced",
         "prereqs": [
-          "be01",
-          "be02",
-          "be03"
+          "ai10",
+          "ai11",
+          "ai13"
         ]
       },
-      "track": "behavioral",
-      "block": "block 2",
-      "after": "be03",
+      "track": "ai-engineering",
+      "block": "block ii",
+      "after": "ai13",
       "unresolvedPrereqs": []
     },
     {
       "lesson": {
-        "n": "30",
-        "id": "ds30",
-        "title": "Design a Data Structure: Min Stack, Frequency Stack, LFU Cache and Iterators",
+        "n": "35",
+        "id": "ai35",
+        "title": "Agent Memory: Short-Term, Long-Term and Compaction",
         "stars": 4,
-        "desc": "\"design a data structure with these operations, each in O(1)\" is a standing coding-round format, and it is graded on the reasoning you say aloud as much as on the code.",
-        "duration": "75 min",
-        "tags": [],
-        "companies": [],
-        "isNew": true,
-        "newPath": "new_lessons/ds30-design-a-data-structure.md",
-        "level": "core",
-        "prereqs": [
-          "ds07",
-          "ds09",
-          "ds10"
-        ]
-      },
-      "track": "dsa",
-      "block": "block iii",
-      "after": "ds28",
-      "unresolvedPrereqs": []
-    },
-    {
-      "lesson": {
-        "n": "47",
-        "id": "sy47",
-        "title": "Data Modeling and Schema Design",
-        "stars": 4,
-        "desc": "every system design answer has a data model step, and the follow-ups (\"what is the key?\", \"what happens on delete?\", \"why is that column duplicated?\") are where a loose schema shows.",
+        "desc": "\"how does your agent remember?\" follows any agent design, and the weak answers (\"the history is in the prompt\", \"we use a vector database\") fail at the first follow-up: what gets written, what gets forgotten.",
         "duration": "60 min",
         "tags": [],
         "companies": [],
         "isNew": true,
-        "newPath": "new_lessons/sy47-data-modeling-schema-design.md",
-        "level": "core",
+        "newPath": "new_lessons/ai35-agent-memory.md",
+        "level": "advanced",
         "prereqs": [
-          "sy02",
-          "sy05"
+          "ai07",
+          "ai10",
+          "ai11",
+          "ai34"
         ]
       },
-      "track": "system-design",
-      "block": "week 1",
-      "after": "sy45",
+      "track": "ai-engineering",
+      "block": "block ii",
+      "after": "ai34",
       "unresolvedPrereqs": []
     },
     {
       "lesson": {
-        "n": "53",
-        "id": "sy53",
-        "title": "Workflow Orchestration (Temporal-style Durable Execution)",
+        "n": "36",
+        "id": "ai36",
+        "title": "Agent SDKs in Practice",
         "stars": 3,
-        "desc": "\"what happens to this process if a server dies halfway through?\" is a standard follow-up to any multi-step design, and a workflow engine is the answer you reach for when the steps take minutes.",
-        "duration": "55 min",
+        "desc": "to answer \"would you use a framework for this agent?\" you need to know what each SDK primitive does in the loop you already built by hand.",
+        "duration": "70 min",
         "tags": [],
         "companies": [],
         "isNew": true,
-        "newPath": "new_lessons/sy53-workflow-orchestration.md",
+        "newPath": "new_lessons/ai36-agent-sdks.md",
         "level": "extended",
         "prereqs": [
-          "sy10",
-          "sy52"
+          "ai10",
+          "ai11",
+          "ai13",
+          "ai35"
         ]
       },
-      "track": "system-design",
-      "block": "scaling",
-      "after": "sy52",
+      "track": "ai-engineering",
+      "block": "block ii",
+      "after": "ai35",
+      "unresolvedPrereqs": []
+    },
+    {
+      "lesson": {
+        "n": "37",
+        "id": "ai37",
+        "title": "Evals and Observability Tooling: DeepEval and Langfuse",
+        "stars": 3,
+        "desc": "\"what did you use for evals and tracing?\" is followed by \"and what does that tool decide for you?\". This lesson answers both.",
+        "duration": "60 min",
+        "tags": [],
+        "companies": [],
+        "isNew": true,
+        "newPath": "new_lessons/ai37-evals-observability-tooling.md",
+        "level": "extended",
+        "prereqs": [
+          "ai05",
+          "ai08",
+          "ai16",
+          "ai36"
+        ]
+      },
+      "track": "ai-engineering",
+      "block": "block iii",
+      "after": "ai16",
       "unresolvedPrereqs": []
     }
   ],

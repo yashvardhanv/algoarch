@@ -2,7 +2,7 @@
 
 5 lessons would be added to data/curriculum.json. Nothing here has been written to curriculum.json, pathways.json or the database.
 
-Per track: ai-engineering 1, behavioral 1, dsa 1, system-design 2.
+Per track: ai-engineering 5.
 
 Stars come from each lesson's own "Priority" line (the lesson marks them as proposed). The stars decide the pathways: Crash is 5 stars, Standard is 4 or more, Deep is everything.
 
@@ -12,11 +12,11 @@ Tags and companies are left empty on purpose: nothing in the lessons says which 
 
 | Id | Title | Stars | Time | Level | Block (after) | Prereqs |
 |---|---|---|---|---|---|---|
-| ai33 | Dataset Engineering: Labels, Agreement and Synthetic Data | ★★★ | 50 min | advanced | block v (after ai26) | ai26, ai31 |
-| be13 | The Big Three Opening Questions: About You, Your Most Impactful Project, a Conflict | ★★★★ | 60 min | core | block 2 (after be03) | be01, be02, be03 |
-| ds30 | Design a Data Structure: Min Stack, Frequency Stack, LFU Cache and Iterators | ★★★★ | 75 min | core | block iii (after ds28) | ds07, ds09, ds10 |
-| sy47 | Data Modeling and Schema Design | ★★★★ | 60 min | core | week 1 (after sy45) | sy02, sy05 |
-| sy53 | Workflow Orchestration (Temporal-style Durable Execution) | ★★★ | 55 min | extended | scaling (after sy52) | sy10, sy52 |
+| ai32 | Reasoning Models and Test-Time Compute | ★★★★ | 60 min | advanced | block v (after ai26) | ai26, ai09, ai08 |
+| ai34 | ReAct, Planning and Reflection | ★★★★ | 60 min | advanced | block ii (after ai13) | ai10, ai11, ai13 |
+| ai35 | Agent Memory: Short-Term, Long-Term and Compaction | ★★★★ | 60 min | advanced | block ii (after ai34) | ai07, ai10, ai11, ai34 |
+| ai36 | Agent SDKs in Practice | ★★★ | 70 min | extended | block ii (after ai35) | ai10, ai11, ai13, ai35 |
+| ai37 | Evals and Observability Tooling: DeepEval and Langfuse | ★★★ | 60 min | extended | block iii (after ai16) | ai05, ai08, ai16, ai36 |
 
 ## New blocks
 

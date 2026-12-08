@@ -2211,7 +2211,7 @@
       "shortName": "AI Engineering",
       "badge": "Generative Systems",
       "description": "Every measurement backed by runnable code. Production RAG, autonomous agent loops, context engineering, evals, safety guardrails, and AI interview case studies.",
-      "totalLessons": 33,
+      "totalLessons": 38,
       "color": "#ec4899",
       "blocks": [
         {
@@ -2568,6 +2568,62 @@
                 "Google",
                 "Amazon"
               ]
+            },
+            {
+              "n": "34",
+              "id": "ai34",
+              "title": "ReAct, Planning and Reflection",
+              "stars": 4,
+              "desc": "\"how does your agent decide what to do next, and how does it recover when it is wrong?\" follows almost every agent design question. ReAct, plan-and-execute and reflection are the three answers you are expected to name.",
+              "duration": "60 min",
+              "tags": [],
+              "companies": [],
+              "isNew": true,
+              "newPath": "new_lessons/ai34-react-planning-reflection.md",
+              "level": "advanced",
+              "prereqs": [
+                "ai10",
+                "ai11",
+                "ai13"
+              ]
+            },
+            {
+              "n": "35",
+              "id": "ai35",
+              "title": "Agent Memory: Short-Term, Long-Term and Compaction",
+              "stars": 4,
+              "desc": "\"how does your agent remember?\" follows any agent design, and the weak answers (\"the history is in the prompt\", \"we use a vector database\") fail at the first follow-up: what gets written, what gets forgotten.",
+              "duration": "60 min",
+              "tags": [],
+              "companies": [],
+              "isNew": true,
+              "newPath": "new_lessons/ai35-agent-memory.md",
+              "level": "advanced",
+              "prereqs": [
+                "ai07",
+                "ai10",
+                "ai11",
+                "ai34"
+              ]
+            },
+            {
+              "n": "36",
+              "id": "ai36",
+              "title": "Agent SDKs in Practice",
+              "stars": 3,
+              "desc": "to answer \"would you use a framework for this agent?\" you need to know what each SDK primitive does in the loop you already built by hand.",
+              "duration": "70 min",
+              "tags": [],
+              "companies": [],
+              "isNew": true,
+              "newPath": "new_lessons/ai36-agent-sdks.md",
+              "level": "extended",
+              "prereqs": [
+                "ai10",
+                "ai11",
+                "ai13",
+                "ai35"
+              ]
             }
           ]
         },
@@ -2633,6 +2689,25 @@
               "companies": [
                 "Amazon",
                 "Apple"
+              ]
+            },
+            {
+              "n": "37",
+              "id": "ai37",
+              "title": "Evals and Observability Tooling: DeepEval and Langfuse",
+              "stars": 3,
+              "desc": "\"what did you use for evals and tracing?\" is followed by \"and what does that tool decide for you?\". This lesson answers both.",
+              "duration": "60 min",
+              "tags": [],
+              "companies": [],
+              "isNew": true,
+              "newPath": "new_lessons/ai37-evals-observability-tooling.md",
+              "level": "extended",
+              "prereqs": [
+                "ai05",
+                "ai08",
+                "ai16",
+                "ai36"
               ]
             },
             {
@@ -2848,6 +2923,24 @@
               "companies": [
                 "Netflix",
                 "Uber"
+              ]
+            },
+            {
+              "n": "32",
+              "id": "ai32",
+              "title": "Reasoning Models and Test-Time Compute",
+              "stars": 4,
+              "desc": "\"when would you use a reasoning model, and what does it cost?\" is a standard follow-up in AI system design rounds, and a good answer has numbers in it.",
+              "duration": "60 min",
+              "tags": [],
+              "companies": [],
+              "isNew": true,
+              "newPath": "new_lessons/ai32-reasoning-models.md",
+              "level": "advanced",
+              "prereqs": [
+                "ai26",
+                "ai09",
+                "ai08"
               ]
             },
             {
