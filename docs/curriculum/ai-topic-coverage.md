@@ -27,7 +27,7 @@ Checked 2026-12-08 against the live guides of the AI Engineering track (ai00 to 
 
 ## Done 2026-12-08: five new lessons (live)
 
-All five are written, reviewed, registered and loaded. The table below lists what each closes. Follow-up still open: one-line pointers from ai09, ai10, ai11, ai13 and ai16 (a live-guide edit, needs approval).
+All five are written, reviewed, registered and loaded. The table below lists what each closes. Pointers added on 2026-12-09 (owner approved): a `> **Go further:**` line before the Cheat sheet in the live guides of ai09 (-> Lessons 32, 35), ai10 (-> 34, 36), ai11 (-> 35, 34, 36), ai13 (-> 34, 36) and ai16 (-> 37), through `update-guide.js`'s guarded `updateGuide`, with a backup `data/algoarch.db.bak-pointers-<ts>`. These five guides have no source file in `data/new_lessons`, so the live database is the only copy of that line.
 
 ## The lessons
 
