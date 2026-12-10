@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>Benchmark: a DOM-only lesson scene (30 s)</title>
+<script src="assets/vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Schibsted Grotesk"; src: url("assets/fonts/SchibstedGrotesk-latin.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-latin.woff2") format("woff2"); font-weight: 400 700; font-display: block; }
+:root { --ground:#0b0f14; --panel:#12171e; --line:#2d333c; --paper:#f5f8fb; --mute:#9fa5ac; --accent:#f77e35; --c1:#6366f1; --c2:#3ddc97; --c3:#f7b955; --c4:#ff6b81; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1920px; height:1080px; overflow:hidden; background:var(--ground); }
+#root { position:relative; width:1920px; height:1080px; overflow:hidden; background:radial-gradient(ellipse at 40% 50%, #141b26 0%, #0b0f14 65%); font-family:"Schibsted Grotesk", sans-serif; color:var(--paper); }
+.abs { position:absolute; }
+.scene { left:0; top:0; width:1920px; height:1080px; opacity:0; }
+.title { font-size:84px; font-weight:800; letter-spacing:-0.02em; }
+.eyebrow { font:600 28px "JetBrains Mono", monospace; color:var(--accent); letter-spacing:.18em; text-transform:uppercase; }
+.cell { width:110px; height:110px; border-radius:16px; background:var(--panel); border:2px solid var(--line); display:flex; align-items:center; justify-content:center; font:700 44px "JetBrains Mono", monospace; box-shadow:0 10px 24px rgba(0,0,0,.35); }
+.ptr { width:0; height:0; border-left:22px solid transparent; border-right:22px solid transparent; border-bottom:34px solid var(--c3); }
+.ptrlabel { font:700 28px "JetBrains Mono", monospace; color:var(--c3); }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:20px; box-shadow:0 24px 60px rgba(0,0,0,.45); overflow:hidden; }
+.bar { height:54px; display:flex; align-items:center; padding:0 22px; border-bottom:1px solid var(--line); font:500 26px "JetBrains Mono", monospace; color:var(--mute); }
+pre { font:500 32px/1.55 "JetBrains Mono", monospace; padding:24px 28px; color:#d8dee6; white-space:pre; }
+.k{color:#c792ea}.n{color:#f78c6c}.o{color:#89ddff}.f{color:#82aaff}.c{color:#6b7686}
+.line { opacity:0; }
+.hl { position:absolute; left:0; width:100%; height:50px; background:rgba(247,126,53,.16); border-left:5px solid var(--accent); opacity:0; }
+.pill { font:700 46px "Schibsted Grotesk"; background:rgba(18,23,30,.92); border:1px solid var(--line); padding:10px 22px; border-radius:14px; opacity:0; }
+.rbar { background:linear-gradient(180deg, var(--c2), #1f9d6c); border-radius:12px 12px 0 0; width:120px; transform-origin:bottom; }
+.lab { font:600 30px "JetBrains Mono"; color:var(--mute); }
+.val { font:700 34px "JetBrains Mono"; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1920" data-height="1080">
+
+  <!-- Scene A: chapter card and an array trace (0 to 10 s) -->
+  <section id="A" class="abs scene clip" data-start="0" data-duration="10" data-track-index="1">
+    <div class="abs eyebrow" id="aEy" style="left:120px; top:90px;">Chapter 2 · Sorting</div>
+    <div class="abs title" id="aT" style="left:120px; top:140px;">Bubble pass, one swap at a time</div>
+    <div id="cells"></div>
+    <div id="ptrI" class="abs" style="top:560px;"><div class="ptr"></div><div class="ptrlabel">i</div></div>
+    <div id="ptrJ" class="abs" style="top:560px;"><div class="ptr" style="border-bottom-color:var(--c4)"></div><div class="ptrlabel" style="color:var(--c4)">j</div></div>
+    <div class="abs lab" id="aNote" style="left:120px; top:800px;">swap when left is bigger than right</div>
+  </section>
+
+  <!-- Scene B: code card with typing and line highlight (10 to 20 s) -->
+  <section id="B" class="abs scene clip" data-start="10" data-duration="10" data-track-index="2">
+    <div class="abs eyebrow" style="left:120px; top:90px;">The same idea in code</div>
+    <div class="abs card" style="left:120px; top:190px; width:1100px; height:620px;">
+      <div class="bar">bubble.py</div>
+      <div style="position:relative">
+        <div class="hl" id="hl1" style="top:25px"></div>
+        <pre><span class="line"><span class="k">def</span> <span class="f">bubble</span>(a):</span>
+<span class="line">    <span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="f">len</span>(a)):</span>
+<span class="line">        <span class="k">for</span> j <span class="k">in</span> <span class="f">range</span>(<span class="f">len</span>(a) <span class="o">-</span> <span class="n">1</span> <span class="o">-</span> i):</span>
+<span class="line">            <span class="k">if</span> a[j] <span class="o">&gt;</span> a[j <span class="o">+</span> <span class="n">1</span>]:</span>
+<span class="line">                a[j], a[j <span class="o">+</span> <span class="n">1</span>] <span class="o">=</span> a[j <span class="o">+</span> <span class="n">1</span>], a[j]</span>
+<span class="line">    <span class="k">return</span> a</span></pre>
+      </div>
+    </div>
+    <div class="abs card" style="left:1300px; top:190px; width:500px; height:300px; padding:28px;" id="bCall">
+      <div class="lab">cost</div><div class="val" style="font-size:64px; color:var(--c3)">n × n</div>
+      <div class="lab" style="margin-top:18px">every pair is compared once</div>
+    </div>
+    <div class="abs card" style="left:1300px; top:530px; width:500px; height:280px; padding:28px;" id="bCall2">
+      <div class="lab">stable</div><div class="val" style="font-size:64px; color:var(--c2)">yes</div>
+      <div class="lab" style="margin-top:18px">equal keys keep their order</div>
+    </div>
+  </section>
+
+  <!-- Scene C: growing bar chart and karaoke captions (20 to 30 s) -->
+  <section id="C" class="abs scene clip" data-start="20" data-duration="10" data-track-index="3">
+    <div class="abs eyebrow" style="left:120px; top:90px;">Why it matters</div>
+    <div class="abs title" style="left:120px; top:140px; font-size:64px;">Work grows with the square of the input</div>
+    <div id="bars" class="abs" style="left:160px; top:330px; width:1000px; height:560px;"></div>
+    <div id="caps" class="abs" style="left:160px; top:930px; width:1600px; display:flex; gap:14px;"></div>
+  </section>
+
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+
+// ---- Scene A
+const vals = [7, 3, 9, 1, 8, 2, 6, 4, 10, 5, 12, 11];
+const cellsEl = document.getElementById("cells");
+const X0 = 150, STEP = 140, Y = 400;
+vals.forEach((v, i) => {
+  const d = document.createElement("div");
+  d.className = "cell abs"; d.id = "c" + i; d.textContent = v;
+  d.style.left = (X0 + i * STEP) + "px"; d.style.top = Y + "px";
+  cellsEl.appendChild(d);
+});
+gsap.set(["#ptrI", "#ptrJ"], { left: X0 + 33 });
+tl.fromTo("#A", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0);
+tl.fromTo("#aT", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 0.3);
+tl.fromTo(".cell", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.6)", stagger: 0.06 }, 1.0);
+// simulate a bubble pass: pointer j walks, swaps animate
+const arr = vals.map((v, i) => ({ id: i, v }));
+let t = 2.2;
+for (let j = 0; j < arr.length - 1; j++) {
+  tl.to("#ptrJ", { left: X0 + 33 + j * STEP, duration: 0.18, ease: "power2.inOut" }, t);
+  tl.to("#ptrI", { left: X0 + 33 + (j + 1) * STEP, duration: 0.18, ease: "power2.inOut" }, t);
+  if (arr[j].v > arr[j + 1].v) {
+    const a = arr[j], b = arr[j + 1];
+    tl.to("#c" + a.id, { x: "+=" + STEP, y: -50, duration: 0.2, ease: "power2.out" }, t + 0.2);
+    tl.to("#c" + b.id, { x: "-=" + STEP, y: 50, duration: 0.2, ease: "power2.out" }, t + 0.2);
+    tl.to("#c" + a.id, { y: 0, duration: 0.15 }, t + 0.4);
+    tl.to("#c" + b.id, { y: 0, duration: 0.15 }, t + 0.4);
+    tl.to(["#c" + a.id, "#c" + b.id], { borderColor: "#f77e35", duration: 0.1 }, t + 0.2);
+    tl.to(["#c" + a.id, "#c" + b.id], { borderColor: "#2d333c", duration: 0.3 }, t + 0.55);
+    arr[j] = b; arr[j + 1] = a;
+    t += 0.62;
+  } else { t += 0.34; }
+}
+tl.to("#c" + arr[arr.length - 1].id, { backgroundColor: "#1f6f50", duration: 0.5 }, t);
+tl.fromTo("#aNote", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 6.5);
+tl.to("#A", { opacity: 0, duration: 0.5 }, 9.5);
+
+// ---- Scene B
+tl.fromTo("#B", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 10);
+document.querySelectorAll("#B .line").forEach((el, i) => {
+  tl.fromTo(el, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, 10.8 + i * 0.7);
+});
+[[13.4, 25 + 48 * 3], [15.2, 25 + 48 * 4]].forEach(([at, top]) => {
+  tl.set("#hl1", { top }, at);
+  tl.fromTo("#hl1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at);
+  tl.to("#hl1", { opacity: 0, duration: 0.3 }, at + 1.4);
+});
+tl.fromTo("#bCall", { scale: 0.85, opacity: 0, y: 30 }, { scale: 1, opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.5)" }, 16.0);
+tl.fromTo("#bCall2", { scale: 0.85, opacity: 0, y: 30 }, { scale: 1, opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.5)" }, 17.2);
+tl.to("#B", { opacity: 0, duration: 0.5 }, 19.5);
+
+// ---- Scene C
+tl.fromTo("#C", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 20);
+const barsEl = document.getElementById("bars");
+[10, 100, 1000, 10000].forEach((n, i) => {
+  const h = [30, 90, 250, 520][i];
+  const w = document.createElement("div");
+  w.className = "abs"; w.style.left = (i * 240) + "px"; w.style.bottom = "40px"; w.style.width = "120px"; w.style.height = h + "px";
+  w.innerHTML = '<div class="rbar" id="rb' + i + '" style="height:' + h + 'px"></div>';
+  const lab = document.createElement("div");
+  lab.className = "abs lab"; lab.style.left = (i * 240 - 20) + "px"; lab.style.bottom = "0"; lab.textContent = "n = " + n;
+  const val = document.createElement("div");
+  val.className = "abs val"; val.id = "bv" + i; val.style.left = (i * 240 - 10) + "px"; val.style.bottom = (h + 50) + "px"; val.style.opacity = 0; val.textContent = (n * n).toLocaleString("en-US");
+  barsEl.appendChild(w); barsEl.appendChild(lab); barsEl.appendChild(val);
+  tl.fromTo("#rb" + i, { scaleY: 0 }, { scaleY: 1, duration: 0.9, ease: "power3.out" }, 21.0 + i * 0.8);
+  tl.to("#bv" + i, { opacity: 1, duration: 0.4 }, 21.8 + i * 0.8);
+});
+const words = "Ten times the data costs a hundred times the work".split(" ");
+const capsEl = document.getElementById("caps");
+words.forEach((w, i) => {
+  const p = document.createElement("div"); p.className = "pill"; p.id = "w" + i; p.textContent = w; capsEl.appendChild(p);
+  tl.to(p, { opacity: 1, y: 0, duration: 0.25 }, 22 + i * 0.55);
+  tl.to(p, { backgroundColor: "#f77e35", color: "#0b0f14", duration: 0.15 }, 22 + i * 0.55);
+  tl.to(p, { backgroundColor: "rgba(18,23,30,.92)", color: "#f5f8fb", duration: 0.25 }, 22 + i * 0.55 + 0.5);
+});
+tl.to("#C", { opacity: 0, duration: 0.6 }, 29.3);
+
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

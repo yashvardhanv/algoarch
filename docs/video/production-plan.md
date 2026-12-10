@@ -55,14 +55,17 @@ video/
 
 ## Cost and limits we know
 
-- HyperFrames renders WebGL at about 16 minutes per 30 s of video on this machine. DOM and SVG scenes should be much cheaper, but that is unmeasured. There is no local chunking flag, so the plan is to render per scene and cache.
+Measured 2026-12-11 on this machine (details in `docs/video/benchmark-results.md`):
+- A plain DOM-and-SVG scene renders at about 0.27 s per frame, but only in clips: one 30 s render took 14 minutes, while two 15 s clips joined with ffmpeg took 5 minutes. So **render in clips of 15 s or less and join them** (`--start` and `--end`, then `ffmpeg -f concat -c copy`; the seam is clean).
+- That is about 10 s of machine time per second of video: an 8-minute video is about 80 minutes, and all 158 lessons about 210 hours, so videos are produced unattended in batches and in the order of the animation plan.
+- `--workers` did not change the speed on this 5.9 GB machine. WebGL scenes cost more again (16 minutes for 30 s in one render).
 - Raw frames cost about 25 GB per minute at 1080p30; keep 30 GB or more free.
 - The previous 60 s film in `video/promo` uses a placeholder domain and must be redone without it before any use.
 - YouTube may require disclosing AI-generated voice; check before publishing.
 
 ## Next steps (in order)
 
-1. Benchmark on one real lesson: Kokoro against Chatterbox on a paragraph, `transcribe` against whisperx alignment, and the render time of a DOM-only 30 s scene.
+1. Finish the benchmark: Kokoro against Chatterbox on a paragraph, and `transcribe` against whisperx alignment (render speed is done, see above). Both need model downloads, which the owner approves first.
 2. Build the brand kit once (intro, outro, variables) and the first reusable components.
 3. Pilot video for `ds28` (Recursion Fundamentals), end to end. The owner reviews it before the rest, as with every first lesson.
 4. Cut two reels from the pilot.
