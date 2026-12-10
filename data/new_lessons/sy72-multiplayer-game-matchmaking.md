@@ -344,8 +344,6 @@ The check plays 300 random games in which each move is sometimes preceded by the
 
 **Failover must not cost anyone time.** A naive replay restores the turn clock as of the last move, and the new owner then counts the whole outage against the player on move. The check shows it: with 10 seconds on the clock and X's move at 1.0 s, a new owner replaying at 31.5 s flags O, who lost on time because a server died. `resume(now)` restarts the turn clock at the new owner's time, so the thinking time already spent before the crash is given back (generous by a few seconds at most; periodic clock checkpoints in the log would be the stricter alternative) and nobody is charged for the outage. It also keeps the clocks of different machines apart: a move's charge is always a difference of two times from the same owner, because a `('resume', now)` marker in the log re-bases the clock, and a second failover replays that marker too. The check changes the time base after random resumes (offsets of up to 5 seconds either way) and replays to the same state. This is the Time, Clocks and Ordering lesson applied: use durations on one clock, never absolute times across machines.
 
-Visual (planned): a timeline of one move with the client send time, the server receive time, the lag credit and the clock charge.
-
 ---
 
 ## 8. Scale: Routing, Connections and Spectators

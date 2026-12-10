@@ -92,8 +92,6 @@ It sums the multinomial over every way the `k` votes can fall, so it is exact.
 - **A solver right less than half the time can still be fixed** if its wrong answers scatter (row 2): many ways to be wrong, and they disagree.
 - **With two answers, even `k` is wasted:** at `k = 2` the result is exactly `p`, because a split is a coin flip.
 
-Visual (planned): accuracy against `k` for the four rows, two lines rising and two falling.
-
 ---
 
 ## 5. Samples Share Mistakes

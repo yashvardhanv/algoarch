@@ -58,8 +58,6 @@ What follows from it:
 Scope rules that save the round: no database, no framework, no REST layer unless asked. Keep state in memory behind
 the class, so a later "now persist it" is a new repository class, not a rewrite.
 
-Visual (planned): the three designs side by side, each showing the core class, its strategy objects and the single lock.
-
 ---
 
 ## 4. Parking Lot

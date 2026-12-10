@@ -58,8 +58,6 @@ Larson recommends starting a packet long before you expect to be promoted, the w
 
 ### 3.2 How to iterate on it
 
-Visual (planned): a timeline of the packet loop, from first one-hour draft through peer edit, manager edit and periodic review, with a marker where a manager change resets progress unless the packet is reviewed with the new manager.
-
 His sequence, in short: decide why you want this (many people choose not to; you need a reason or you may land in a job you dislike); temper expectations, because promotions at this level are built over quarters and years; bring your manager in and say that Staff is your goal; write a first version in an hour; reread it two days later; share it with trusted peers, preferably already Staff-plus; share it with your manager and ask specifically for gaps; then review it periodically with your manager, especially after a manager change, which otherwise tends to reset progress.
 
 ### 3.3 A packet entry, illustrative

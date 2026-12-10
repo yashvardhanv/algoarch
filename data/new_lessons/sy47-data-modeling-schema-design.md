@@ -20,8 +20,6 @@ Most interview schemas are a list of boxes with arrows. This lesson is about wha
 - **Some copies are facts, not duplicates.** The price on an order line is the price at the time of the sale; it must not follow the product table. Section 6 shows how to tell the difference.
 - **The key choice is a storage and locality decision,** not only an identity one (section 4).
 
-*Visual (planned): the order schema as boxes, with a delete on the customer, on an order and on a product showing which rows each foreign-key action touches. Not built yet.*
-
 ---
 
 ## 2. Recognition Reflex

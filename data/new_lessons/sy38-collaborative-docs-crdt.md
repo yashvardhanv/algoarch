@@ -80,8 +80,6 @@ Two lessons from the table: **presence, not text, dominates message volume**, so
 off the durable path; and **a naive sequence CRDT stores far more than the text**, which is why real
 libraries compress runs of characters and compact tombstones.
 
-Visual (planned): clients connected over WebSockets to a per-document session server, which appends to an operation log and periodically writes a snapshot.
-
 ---
 
 ## 4. API and Data Model

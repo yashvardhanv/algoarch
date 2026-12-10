@@ -202,8 +202,6 @@ throughput drops almost to zero until leases expire; because leases are 10 secon
 10 seconds after the kill. With a soft kill (leaders told to hand off first), the drop was around 3 to 4 percent.
 **Planned failover should hand off leadership first.**
 
-Visual (planned): a timeline of one transaction: commit request arrives, s = TT.now().latest, Paxos replication and commit wait overlapping, TT.after(s) becomes true, locks released.
-
 ---
 
 ## 8. Failure Modes

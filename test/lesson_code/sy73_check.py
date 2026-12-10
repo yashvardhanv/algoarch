@@ -413,6 +413,6 @@ finally:
 # honest limit: a price that changes at every poll never confirms
 assert run_tracker([100, 100, 90, 95, 85, 92, 88], 2) == [(1, 100)]
 
-need('Visual (planned)', '144.5', '242', '67 percent more', 'about 40 percent cheaper', '17, 8.5, 4.25 and 1.7 hours', 'intervals 24, 1.043 and 0.5 hours', 'fire once (at 99.00)', 'fire twice', 'RFC 9309', 'RFC 9110', '120 random instances', '1,500 random observation sequences', '2,000 random sequences', '300 random indexes', '400 random histories', '20,000 alerts', 'at least 100')
+need('144.5', '242', '67 percent more', 'about 40 percent cheaper', '17, 8.5, 4.25 and 1.7 hours', 'intervals 24, 1.043 and 0.5 hours', 'fire once (at 99.00)', 'fire twice', 'RFC 9309', 'RFC 9110', '120 random instances', '1,500 random observation sequences', '2,000 random sequences', '300 random indexes', '400 random histories', '20,000 alerts', 'at least 100')
 forbid('CamelCamelCamel uses', 'Keepa uses', 'Amazon blocks', 'Google Shopping uses', 'without touching the rest', 're-queues the poll', 'ZRANGEBYSCORE', 'touched only by rises', 'after a first valid price', 'and re-queues')
 print('sy73 code checks passed')

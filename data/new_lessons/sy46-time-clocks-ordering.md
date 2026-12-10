@@ -234,8 +234,6 @@ Reading it:
 | Size | 64 bits | one integer | one integer per node | `(l, c)`, fits 64-bit NTP format per the paper |
 | Close to real time | up to skew | no | no | yes |
 
-Visual (planned): a space-time diagram of three processes with messages, showing Lamport and vector stamps on each event and the concurrent pairs highlighted.
-
 ---
 
 ## 5. Deep Dive 3: Version Vectors in a Store

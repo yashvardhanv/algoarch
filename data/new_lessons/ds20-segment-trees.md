@@ -214,9 +214,6 @@ Different lazy operations need different tags. "Range assign" cannot be an addit
 "has a pending assignment" flag, and an assignment must overwrite an older pending add. Decide what
 composing two tags means before writing code.
 
-Visual (planned): a segment tree over 8 leaves with a query `[2, 6]` highlighting the 4 nodes it
-decomposes into, and a Fenwick tree with the slots visited by `prefix(6)` and `add(2)`.
-
 ---
 
 ## 6. Complexity

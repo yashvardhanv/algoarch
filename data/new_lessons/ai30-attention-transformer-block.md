@@ -8,8 +8,6 @@
 
 A language model has to let each token's representation depend on the tokens around it. Recurrent networks pass information one step at a time; attention lets every position read from every other position directly, in one step. A Transformer layer is attention plus a few small pieces (a feed-forward network, residual connections, layer normalisation) that make a deep stack trainable. This lesson implements one layer in pure Python lists, then tests it against a naive per-query reference and checks that a causal mask leaks nothing from the future.
 
-*Visual (planned): a token-by-token attention heat map for one head, with the causal mask shown as a greyed-out upper triangle, and a slider that changes the key dimension to show the softmax saturating without scaling.*
-
 ---
 
 ## 1. Mental Model

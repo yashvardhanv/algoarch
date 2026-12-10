@@ -198,8 +198,6 @@ What the check establishes with its client loops and injected failures at three 
 
 What the design needs around the ledger: an `uploads` table (upload id, owner, key, size, part count, status, created), expiry for abandoned uploads (S3 does not expire them by itself; Google's session lasts a week), and a completion step that verifies the final object. S3 can validate a full-object checksum on completion and fails the request with a digest error on a mismatch. Google's page says you cannot check intermediate chunks of a resumable upload, only the final object, and recommends supplying an MD5 for it. tus defines a per-request checksum extension.
 
-Visual (planned): a 10-part upload with parts arriving out of order and one retried, beside a byte bar with an offset marker that moves after each acknowledged request.
-
 ---
 
 ## 4. Long-Running Tasks
@@ -378,8 +376,6 @@ At a 40% crash rate, 61 of 1,000 tasks fail permanently (the formula says 64), 5
 
 What to add around it: a visibility-style retry delay so a failing task does not spin, a dead-letter list for `FAILED` tasks that someone looks at, polling with backoff on the client (or a notification when `done`), and, for jobs with many dependent steps, a workflow engine instead of hand-built state (see the Workflow Orchestration lesson). The Distributed Task Scheduler and Message Queue case studies cover leases, visibility timeouts and dead-lettering from the scheduler's and the broker's side; this lesson adds the fencing token and the failure model. Multipart upload also appears in the Object Storage case study and WebSockets in the Chat case study; here they are costed and tested. Retention matters here too: AIP-151's 30-day suggestion is a policy about how long finished records are kept.
 
-Visual (planned): the task lifecycle as a state diagram, with the scenario above as a swimlane of worker A, the reaper and worker B.
-
 ---
 
 ## 5. Real-Time Updates
@@ -518,8 +514,6 @@ def run_stream(seed, keep, events=200):
 - **Increments are not idempotent, and the stream is still correct.** A duplicate (an id at or below the last applied) is ignored, and a gap raises an error instead of being applied. The log's `since` returns only events above the client's id, so duplicates are not sent in the first place; the client check is the second line of defence.
 - **The retention window is a requirement.** With 2 events kept, nearly every reconnect after a burst needs a snapshot; with 50 none did, because the bursts were shorter than the window. Size the log to cover your longest tolerated disconnect, and always have the snapshot path, because a phone that was off for a day will exceed any window.
 - **WebSockets give you none of this.** The sections of RFC 6455 read here define the opening handshake (an HTTP upgrade, so it works on the usual HTTP ports and through proxies), messages made of frames, and ping and pong. They define no event ids, acknowledgements or replay, so a WebSocket application builds the same log, ids and snapshot itself, which is why SSE is the lighter choice when data flows only one way.
-
-Visual (planned): a timeline of event ids with a connection drop, the reconnect carrying `Last-Event-ID`, and the two outcomes: replay from the log, or a snapshot after a gap.
 
 ---
 

@@ -113,8 +113,6 @@ key is the first bottleneck:** the top key alone draws 8,150 views per second, s
 shared counter. **Answering a query is cheap:** 600,000 candidates is a sort, and the top-K list can be materialised
 every minute anyway.
 
-Visual (planned): events into a partitioned log; per-partition aggregators filling one-minute buckets; a merger combining the last 60 buckets into the top-K list that the API serves from a cache.
-
 ---
 
 ## 4. API and Data Model

@@ -20,8 +20,6 @@ Almost no interviewer asks "implement quicksort" any more. They ask "find the k-
 
 Why `n log n` is a floor for comparison sorts: `n` distinct items can be arranged in `n!` orders, each comparison has two outcomes, so you need at least `lg(n!)` comparisons in the worst case, and `lg(n!)` grows like `n log n`. The CPython notes on its sort call `lg(n!)` the information-theoretic limit and report that a random-input run lands within about 1% of it (see Sources).
 
-*Visual (planned): the array as bars, with the merge and partition steps animated and a counter of comparisons against the `lg(n!)` line. Not built yet.*
-
 ---
 
 ## 2. The Recognition Reflex
@@ -67,7 +65,6 @@ def merge_sort(a, key=lambda x: x):
         a, buf = buf, a
         width *= 2
     return a
-
 
 def count_inversions(a):
     """Number of pairs i < j with a[i] > a[j]."""
@@ -195,7 +192,6 @@ def counting_sort_by(items, key, m):
         out[count[key(x)]] = x
         count[key(x)] += 1
     return out
-
 
 def radix_sort(a, base=10):
     """Sort non-negative integers digit by digit, least significant first."""

@@ -116,9 +116,6 @@ slots (99% used). Paging wastes at most one partly filled block per sequence.
 That is paging from operating systems: tokens are bytes, blocks are pages, the block table is the page
 table, and copy-on-write is the same trick `fork()` uses. The vLLM default block size is 16 tokens.
 
-Visual (planned): two sequences' logical blocks pointing through block tables to scattered physical
-blocks, with a shared prompt block showing reference count 2.
-
 The simulation below stores token ids in place of real key and value tensors, so the check can
 confirm that every sequence reads back exactly what it wrote.
 
@@ -143,7 +140,6 @@ class BlockAllocator:
         self.ref[b] -= 1
         if self.ref[b] == 0:
             self.free.append(b)
-
 
 class Sequence:
     """One sequence's view of the KV cache: a block table plus a length."""

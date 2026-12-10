@@ -86,9 +86,6 @@ same argument for `prefix_function` gives `O(m)`.
 `p[5] = 'a'` does not equal `p[2] = 'b'`, so fall back to `pi[1] = 1`; `p[1] = 'a'` matches, `k`
 becomes 2. At index 6, `p[6] = 'b'` equals `p[2] = 'b'`, so `k = 3`.
 
-Visual (planned): the pattern drawn twice, with arrows showing the fall-back from a mismatch to the
-border given by `pi[k-1]`.
-
 ### What else the prefix function gives you
 
 ```python

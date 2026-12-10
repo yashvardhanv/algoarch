@@ -96,8 +96,6 @@ what Dropbox says it used for its block index (section 9). **The expensive part 
 connections mean notification fan-out, not storage, is the first thing to design. **A first sync takes over an hour,**
 which is the case for downloading only what the user opens.
 
-Visual (planned): two devices and a server; a blocklist commit returning "need blocks", the block upload, the second commit, and the other device's long-poll waking to read the new journal row.
-
 ---
 
 ## 4. API and Data Model

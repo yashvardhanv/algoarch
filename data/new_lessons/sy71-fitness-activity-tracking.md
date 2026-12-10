@@ -221,8 +221,6 @@ Two measured facts, both on this lesson's synthetic tracks:
 
 Keep the raw stream for analysis and store the simplified polyline as the summary field; Strava's API reference shows an activity map with both a full `polyline` and a `summary_polyline`.
 
-Visual (planned): a track, the first split point, and the corridor of width eps around the simplified path.
-
 ---
 
 ## 7. Deep Dive 3: Segment Matching

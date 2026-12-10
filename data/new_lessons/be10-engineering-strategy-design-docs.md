@@ -24,8 +24,6 @@ Will Larson's guide on strategy gives the recipe in two sentences: write five de
 | **Strategy** | How do we decide this kind of question here, and why? | Several design docs and the arguments that repeated | Short; no source gives a length, so aim for what a new author reads before writing | People about to write the next design doc |
 | **Vision** | What should the technical shape of the company look like in two or three years? | Several strategies and their contradictions | One to two pages, per Larson | Mostly the people writing strategies |
 
-Visual (planned): a three-rung ladder with five boxes under each rung, showing five design docs feeding one strategy and five strategies feeding one vision, with the audience and length beside each rung.
-
 The audience of a strategy is mostly future authors. That is why its success is quiet, a point §6 returns to.
 
 ---

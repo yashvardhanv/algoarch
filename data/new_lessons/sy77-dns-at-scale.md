@@ -20,8 +20,6 @@ DNS is the largest cache hierarchy most engineers use without designing, and "ho
 - **Negative answers are cached too,** with a lifetime taken from the zone's SOA record, so a typo storm or a missing record is also a cache question.
 - **Resolvers can answer from expired data when upstream is down.** That turns an authoritative outage into a degradation (section 7), at the price of serving old addresses.
 
-*Visual (planned): a row of resolvers each holding one name with a countdown bar, a record change at a chosen instant, and a histogram of how long each one keeps handing out the old address. Not built yet.*
-
 ---
 
 ## 2. Recognition Reflex

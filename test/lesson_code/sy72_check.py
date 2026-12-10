@@ -300,6 +300,6 @@ try:
 except AssertionError:
     pass
 
-need('Failover must not cost anyone time', 'flags O', 'caps of 50 and 500', 'Caching Patterns and Consistent Hashing', 'Distributed Lock Service (Chubby / ZooKeeper)', '1,385 couples with a largest rating gap of 187', 'median wait of 0 seconds and a 95th-percentile wait of 5', '129 of them', 'median wait of 6 seconds and a 95th percentile of 43', 'none was still waiting', '5,478 distinct positions', 'Visual (planned)', '255,168', '131,184', '77,904', '46,080', '1464', '151.4', '0.376', '63.2')
+need('Failover must not cost anyone time', 'flags O', 'caps of 50 and 500', 'Caching Patterns and Consistent Hashing', 'Distributed Lock Service (Chubby / ZooKeeper)', '1,385 couples with a largest rating gap of 187', 'median wait of 0 seconds and a 95th-percentile wait of 5', '129 of them', 'median wait of 6 seconds and a 95th percentile of 43', 'none was still waiting', '5,478 distinct positions', '255,168', '131,184', '77,904', '46,080', '1464', '151.4', '0.376', '63.2')
 forbid('Lichess uses Glicko-2 for', 'chess.com uses', "Glickman's 1995 paper", 'Caching and Consistent Hashing', 'millions of WebSocket', 'millions of spectators')
 print('sy72 code checks passed')

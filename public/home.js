@@ -10,7 +10,9 @@
   const originalSwitchView = window.switchView;
   window.switchView = function (name) {
     if (!document.startViewTransition || reduceMotion()) return originalSwitchView(name);
-    document.startViewTransition(() => originalSwitchView(name));
+    // A newer transition skips the older one; that rejection is expected, so it is swallowed.
+    const vt = document.startViewTransition(() => originalSwitchView(name));
+    if (vt) { vt.finished.catch(() => {}); vt.ready.catch(() => {}); vt.updateCallbackDone.catch(() => {}); }
   };
 
   // -------------------------------------------------------------- floating header

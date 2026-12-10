@@ -262,8 +262,6 @@ The Workbook recommends P6 in most cases and says the cost is many parameters to
 2. **Low targets.** At a 90% SLO a 100% outage spends only 1.4% of the budget in an hour, so a page rule that needs 2% in an hour can never fire; the windows need re-tuning.
 3. **Extreme targets.** See the 25.92-second figure above.
 
-Visual (planned): the six alert rules as detection-time versus error-rate curves, with the budget spent at each point marked.
-
 ---
 
 ## 6. The Error Budget Policy and Choosing Targets

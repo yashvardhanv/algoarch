@@ -208,8 +208,6 @@ Reading the table is the lesson:
 - **Operator actions take longer than the instinct suggests.** Stopping retries 30 seconds into the collapse still needs 643 seconds, because by then the stale backlog is large. Cutting load to 100 QPS works in 131 seconds, but cutting to 140 QPS and restoring at t = 140 never recovers: the cut was too mild and too short, and the restored load re-enters the loop. Both mirror the papers' statement that leaving the metastable state needs a strong corrective push such as dramatically reducing load.
 - **The characteristic metric is queueing delay, not QPS.** The paper notes that queueing delay stays resilient to changes in workload where QPS does not, which is why shedders watch time in queue (the CoDel idea in the Resilience lesson).
 
-Visual (planned): goodput against offered load for the stable, vulnerable and metastable regions, with the 150 and 300 QPS boundaries marked, and a time series of one run per defence.
-
 ---
 
 ## 5. Deep Dive 2: Admission Control That Costs Less Than the Work

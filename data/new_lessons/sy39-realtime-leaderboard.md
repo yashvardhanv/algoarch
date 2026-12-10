@@ -86,8 +86,6 @@ combine them, hash shards to divide the writes and replicas on each shard to div
 eight), or shard by score range, which makes a rank read touch one shard plus cached counts of the shards above it
 (cutting the fan-out) but concentrates writes on the busiest score ranges.
 
-Visual (planned): a game server writing to a durable score log and to the sorted set, with read replicas serving rank and a cache serving the top 100.
-
 ---
 
 ## 4. API and Data Model

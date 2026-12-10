@@ -256,6 +256,6 @@ for k in (1, 2, 3):
     assert s.efforts == clean.efforts and len(s.efforts) == 3 and s.activities[aid]['state'] == 'done'
 
 print('polyline of a 5000-point sine: kept %s percent' % RDP_KEPT)
-need('_p~iF~ps|U_ulLnnqC_mqNvxq`@', '111,194.93', 'Visual (planned)', '2,401 metres', 'within 12 m of 300', '60 random cases', 'more than 50 efforts', 'all 500 points', '7,208 bytes', '4.0 times', 'up to the threshold from every climb', 'a loop', 'about 0.56 m', '64 points and 252 bytes', 'fewer than a quarter')
+need('_p~iF~ps|U_ulLnnqC_mqNvxq`@', '111,194.93', '2,401 metres', 'within 12 m of 300', '60 random cases', 'more than 50 efforts', 'all 500 points', '7,208 bytes', '4.0 times', 'up to the threshold from every climb', 'a loop', 'about 0.56 m', '64 points and 252 bytes', 'fewer than a quarter')
 forbid('Strava uses ', 'Strava stores each', 'Strava runs ', 'Strava matches segments by', 'Strava simplifies')
 print('sy71 code checks passed')

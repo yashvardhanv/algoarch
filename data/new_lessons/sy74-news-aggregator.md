@@ -20,8 +20,6 @@ An aggregator pulls thousands of feeds, finds that forty of them are reporting t
 - **Banding is a probability curve, not a switch.** Pairs above the threshold are found with high probability and pairs near it with moderate probability; a cheap exact check removes the false candidates.
 - **Ranking is freshness times evidence:** the more independent sources report a story, the higher it goes; every hour it ages, it decays.
 
-*Visual (planned): two articles as sets of shingles with the overlap highlighted, the signature below them as columns of minimum values, and the banding S-curve with a slider for bands and rows. Not built yet.*
-
 ---
 
 ## 2. Recognition Reflex

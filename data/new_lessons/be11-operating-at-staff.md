@@ -46,8 +46,6 @@ Larson's opening claim is that low technical quality is usually not a crisis cau
 
 ### 3.2 The staircase
 
-Visual (planned): a staircase of seven steps from hot spots up to a quality program, with a marker showing that real organisations step up and down rather than climb once.
-
 He lists seven approaches in the order to try them: fix hot spots; adopt best practices; prioritise leverage points; align technical vectors; measure quality; create a quality team; run a quality program. He also says real organisations do not climb linearly: you may hot-spot, roll out a practice, set up a review, abolish it and return to hot-spotting. Pick the cheapest tool likely to work.
 
 | Step | Idea | A test for "am I at the right step?" |

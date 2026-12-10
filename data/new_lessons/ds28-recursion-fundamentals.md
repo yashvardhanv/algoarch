@@ -22,8 +22,6 @@ That is induction, written as code. It gives a three-question checklist to ask b
 
 Then there is the picture. Every call is a node, and every call it makes is a child: the **recursion tree**. Its *size* is the running time (work per node times nodes), and its *height* is the stack depth (memory, and the interpreter's limit). Almost every recursion question reduces to "how big is this tree and how tall?".
 
-*Visual (planned): a recursion tree for `fib(5)` with repeated subtrees shaded, then the same tree with cache hits collapsing them. Not built yet.*
-
 ---
 
 ## 2. The Recognition Reflex
@@ -53,7 +51,6 @@ def power(x, n):
     half = power(x, n // 2)                      # TRUST: this is x ** (n // 2)
     return half * half if n % 2 == 0 else half * half * x
 
-
 def hanoi(n, src, dst, via, moves):
     """Append to `moves` the (from, to) steps that carry n discs from src to dst."""
     if n == 0:
@@ -80,7 +77,6 @@ def fib_naive(n, calls):
         return n
     return fib_naive(n - 1, calls) + fib_naive(n - 2, calls)
 
-
 def fib_memo(n, memo, calls):
     calls[0] += 1
     if n < 2:
@@ -89,14 +85,12 @@ def fib_memo(n, memo, calls):
         memo[n] = fib_memo(n - 1, memo, calls) + fib_memo(n - 2, memo, calls)
     return memo[n]
 
-
 def paths_naive(r, c, calls):
     """Ways to walk r steps down and c steps right, one step at a time."""
     calls[0] += 1
     if r == 0 or c == 0:
         return 1
     return paths_naive(r - 1, c, calls) + paths_naive(r, c - 1, calls)
-
 
 def paths_memo(r, c, memo, calls):
     calls[0] += 1
@@ -130,7 +124,6 @@ def sum_to(n):
     """1 + 2 + ... + n, one call per step."""
     return 0 if n == 0 else n + sum_to(n - 1)
 
-
 def sum_to_loop(n):
     total = 0
     for i in range(1, n + 1):
@@ -153,14 +146,12 @@ import operator
 
 OPS = {'+': operator.add, '-': operator.sub, '*': operator.mul}
 
-
 def eval_rec(e):
     """e is an int, or (op, left, right). Recursive reference."""
     if isinstance(e, int):
         return e
     op, left, right = e
     return OPS[op](eval_rec(left), eval_rec(right))
-
 
 def eval_iter(e):
     """The same function with the call stack made explicit. Depth is limited only by memory."""
@@ -180,11 +171,9 @@ def eval_iter(e):
             work.append((node[1], False))          # ... so the left child is popped first
     return vals[0]
 
-
 def nested_sum(x):
     """Sum of all ints in arbitrarily nested lists."""
     return sum(nested_sum(y) if isinstance(y, list) else y for y in x)
-
 
 def nested_sum_stack(x):
     total, stack = 0, [x]
@@ -212,7 +201,6 @@ def subsets_rec(items):
         return [[]]                                # base case: the empty set has one subset, the empty one
     rest = subsets_rec(items[1:])                  # TRUST: all subsets of the tail
     return rest + [[items[0]] + s for s in rest]   # without items[0], then with it
-
 
 def permutations_rec(items):
     """Every ordering of items, in the same order itertools.permutations produces."""

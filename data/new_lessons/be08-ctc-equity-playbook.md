@@ -236,9 +236,6 @@ whether you can afford it**. A candidate with savings and a belief in company B 
 choose B. A candidate who needs predictable cash may reasonably value B's equity close to zero until it is
 sellable.
 
-Visual (planned): two stacked bars per offer per year, split into guaranteed, variable and equity,
-with equity shaded by liquidity, showing the year-five drop when only the initial grant is counted.
-
 ---
 
 ## 6. Negotiation Structure and Trade-offs

@@ -20,8 +20,6 @@ The first idea everyone has is right: suggest the people who share the most frie
 - **The graph is sharded by node,** so your friends are on many machines and a two-hop query touches almost all of them.
 - **Most of this is computed offline** into a short list per user; the online path reads a list.
 
-*Visual (planned): a user at the centre, friends on a ring, friends-of-friends beyond, with the count of paths into each candidate shown, and a hub whose spokes swamp the picture until the guard cuts it. Not built yet.*
-
 ---
 
 ## 2. Recognition Reflex

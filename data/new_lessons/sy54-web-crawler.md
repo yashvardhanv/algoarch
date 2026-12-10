@@ -102,8 +102,6 @@ the 19.7% of links that leave the host, and each partition's politeness state is
 Mercator's authors say a billion pages in a month needs about 400 pages every second (386 by exact division); this
 lesson's rate is ten times that. Their 2000 crawl on four machines averaged about 50 million documents a day for 17 days.
 
-Visual (planned): the crawl loop as a ring: frontier, fetcher, content-seen, link extractor, URL filter, duplicate-URL eliminator, back to the frontier, with the partition router on the extractor-to-eliminator edge.
-
 ---
 
 ## 4. API and Data Model

@@ -11,11 +11,11 @@
 
 ## ⚡ Key Highlights & Core Capabilities
 
-- **106+ Sequenced Engineering Chapters**:
-  - **Data Structures & Algorithms (26 Lessons)**: Core pattern recognition, Cyclic Sort, Topological Sort, Monotonic Queues, and Big-O invariants.
-  - **High-Level Distributed Systems (44 Lessons)**: Flash sale 100k QPS ticket reservation, sub-20ms proximity services (Geohash vs H3 vs S2), ultra-low latency exchange matching engines (LMAX Disruptor), and consensus protocols (Raft/Paxos).
-  - **Machine Learning & AI Systems (28 Lessons)**: Two-Tower recommendation funnels, DLRM ranking, context-aware embeddings, Vector ANN indexes (HNSW, ScaNN), and multi-tenant LLM inference gateways.
-  - **Behavioral Altitude (8 Lessons)**: Amazon Leadership Principles, Google L5/L6 scope demonstration, architecture conflict resolution, and trade-off negotiation.
+- **158 Sequenced Engineering Chapters**:
+  - **Data Structures & Algorithms (30 Lessons)**: Core pattern recognition, Cyclic Sort, Topological Sort, Monotonic Queues, and Big-O invariants.
+  - **System Design (77 Lessons)**: Flash sale 100k QPS ticket reservation, sub-20ms proximity services (Geohash vs H3 vs S2), ultra-low latency exchange matching engines (LMAX Disruptor), and consensus protocols (Raft/Paxos).
+  - **AI Engineering (38 Lessons)**: transformers and attention, reasoning models, RAG, ReAct, planning and reflection, agent memory and SDKs, evals and tracing (DeepEval, Langfuse), vector ANN indexes, and multi-tenant LLM inference gateways.
+  - **Behavioral Altitude (13 Lessons)**: Amazon Leadership Principles, Google L5/L6 scope demonstration, architecture conflict resolution, and trade-off negotiation.
 - **Real Google Gemini AI Technical Mentor**:
   - Live in-page contextual technical advisor powered by Google Gemini AI with automatic model fallback chains.
   - Cross-curriculum semantic deep-linking dynamically suggesting related chapters and failure mode diagnostics.
@@ -27,7 +27,8 @@
   - **Dynamic Study Planner (Grind 75 Style)**: Generates prioritized weekly syllabus based on weeks to interview and study hours/week.
   - **FAANG Mock Interview Rubric Scorecard**: 4-dimension hiring committee assessment tool (Signal Detection, Invariants, Code Quality, Senior Communication).
 - **Interactive Visualizations & Live Monaco IDE**:
-  - Monaco code editor for in-browser Python algorithm verification.
+  - Monaco code editor for in-browser Python algorithm verification, and read-only Monaco for the code in every lesson guide (`public/code-monaco.js`).
+  - Lesson animations: Three.js and GSAP scenes that play in the lesson with scrub and speed controls and are also rendered to video (`video/`, `public/lesson-visuals.js`, plan in `docs/curriculum/animation-plan.md`).
   - Interactive browser visualizers for distributed algorithms.
 - **Full Admin CMS & LiteLLM Gateway**:
   - Live lesson editor, markdown preview, token tracking audit logs, and per-user quota controls.
@@ -81,7 +82,7 @@ http://127.0.0.1:5050
 ```
 faang-career-platform/
 ├── data/
-│   ├── curriculum.json        # 106+ sequenced lessons with company tags
+│   ├── curriculum.json        # 158 sequenced lessons (company tags are still empty for the newest 52)
 │   ├── videos.json            # Verified YouTube technical lectures (oEmbed verified)
 │   ├── users.json             # User profiles, streaks, plans, and daily quotas
 │   ├── token_usage.json       # LiteLLM audit logs

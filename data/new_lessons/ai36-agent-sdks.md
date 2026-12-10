@@ -361,8 +361,6 @@ Anthropic's "Building effective agents" advises starting with direct LLM API cal
 
 A defensible answer: **keep the hand-written loop for a small agent; adopt a framework when you need two or more of durable interrupts, handoffs and built-in tracing; then pin the version, convert its limits into your stop reasons, and keep tools as plain functions so the decorator is the only SDK-specific line.**
 
-Visual (planned): the ai10 loop drawn once, with each SDK primitive pinned where it acts.
-
 ---
 
 ## 8. Pitfalls Checklist

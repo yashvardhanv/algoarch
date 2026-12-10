@@ -173,6 +173,6 @@ assert simulate_exposure(cap=None, seed=7) == res_u                          # d
 print('exposure top-10-percent share: uncapped %.0f percent, capped %.0f percent' % (100 * res_u['top10_share'], 100 * res_c['top10_share']))
 EXPO = (round(100 * res_u['top10_share']), round(100 * res_c['top10_share']))
 assert round(100 * fp, 2) == 1.16 and round(100 * fp1, 1) == 9.7 and EXPO == (60, 29) and res_u['max_per_round'] == 599
-need('2.75 percent measured', 'all 599 other viewers', '6.5 KiB', 'of 15 days remember between 30 and 45 days', 'at most the exhaustion time', '60 percent of impressions', '29 percent and the maximum is 30', '1.16 percent', '9.7 percent', '60,000 impressions', '855 KiB', '128 KiB', 'Visual (planned)', 'Two clients', '4 of 6', '6 of 6')
+need('2.75 percent measured', 'all 599 other viewers', '6.5 KiB', 'of 15 days remember between 30 and 45 days', 'at most the exhaustion time', '60 percent of impressions', '29 percent and the maximum is 30', '1.16 percent', '9.7 percent', '60,000 impressions', '855 KiB', '128 KiB', 'Two clients', '4 of 6', '6 of 6')
 forbid('Tinder uses', 'Tinder stores', 'Tinder runs', '(every other viewer)', 'geosharded recommendations posts', 'long compared with the time to exhaust')
 print('sy70 code checks passed')

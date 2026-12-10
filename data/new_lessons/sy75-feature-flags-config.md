@@ -20,8 +20,6 @@ A feature flag is a function from a request to a value, decided by configuration
 - **The time to turn something off is the time to distribute a snapshot,** which is set by the polling interval, not by how fast the operator clicks.
 - **The service's load is polls, not evaluations:** thousands per second against millions.
 
-*Visual (planned): users as dots in a 100 x 100 grid, a slider that grows the rollout from 0 to 100% with the dots lighting up and never going out, and a second flag in another colour with an independent split. Not built yet.*
-
 ---
 
 ## 2. Recognition Reflex

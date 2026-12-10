@@ -23,8 +23,6 @@ Four habits cover nearly every bug:
 
 Two facts about indices are worth having cold. Cells on the same diagonal share `r - c`; cells on the same anti-diagonal share `r + c`. And a flat index `r * C + c` converts a cell to one integer and back with `divmod(i, C)`, which is how a grid becomes a graph node id or a hashmap key without tuples.
 
-*Visual (planned): a grid with the four-neighbour and eight-neighbour stars, a rotation drawn as transpose-then-reverse, and the four shrinking boundaries of a spiral. Not built yet.*
-
 ---
 
 ## 2. The Recognition Reflex

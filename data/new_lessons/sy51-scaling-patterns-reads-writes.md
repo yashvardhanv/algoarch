@@ -137,8 +137,6 @@ Reading the table is the lesson:
 
 Facebook's memcache paper (NSDI 2013, read in part) solves the same problem for a cache fed from replicated databases. A web server that writes first sets a *remote marker* for the key in its own region, writes to the master region's database, and deletes the key locally. A later read finds no cached value, sees the marker, and goes to the master region instead of the possibly lagging local replica. The paper says directly that this trades extra latency on that miss for a smaller chance of reading stale data, and that a concurrent modification of the same key can delete a marker another operation still needs. It is the pin policy applied per key, with the marker's presence as the window.
 
-Visual (planned): a timeline with three replicas applying a write at different times, and a read for each policy landing on a replica that has or has not applied it.
-
 ---
 
 ## 4. Writes: Batching, Queues and Splitting
@@ -278,8 +276,6 @@ def max_item_rate(unit_limit, units_per_op):
 ```
 
 This models the arithmetic of a store where you place keys yourself. DynamoDB places and splits partitions itself, so do not read the table above as a prediction of its behaviour.
-
-Visual (planned): a bar chart of load per partition for the five rows, with the 1,000 line, and the hot key's pieces coloured.
 
 ---
 

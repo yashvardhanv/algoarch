@@ -84,8 +84,6 @@ The shard size sits inside Elastic's guidance (aim for 10 GB to 50 GB per shard 
 below 200 million documents). The CPU line is the one to say aloud: **fan-out multiplies the cost of
 every query by the number of shards**, which is why a per-tenant product should route by tenant.
 
-Visual (planned): a coordinator node fanning a query out to 15 shard copies and merging 15 small top-10 lists into one.
-
 ---
 
 ## 4. API and Data Model

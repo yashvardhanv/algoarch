@@ -8,8 +8,6 @@
 
 A neural network is a long composition of simple functions, and training means nudging its parameters to make one number, the loss, smaller. To do that you need the derivative of the loss with respect to every parameter, and you need it cheaply. Reverse-mode automatic differentiation gives you all of them for about the price of a small multiple of one forward pass. Gradient descent and its variants then decide what to do with them. Interviewers for ML-engineering roles ask for the idea behind both and sometimes for the code; this lesson builds a working engine of about forty lines and tests it against the numerical definition of a derivative.
 
-*Visual (planned): a gradient-descent scene on the bowl in section 5, with three balls (SGD, momentum, Adam) rolling at once and the loss plotted underneath.*
-
 ---
 
 ## 1. Mental Model
