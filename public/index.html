@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AlgoArch: FAANG interview prep for ₹50 LPA offers</title>
+  <title>AlgoArch: FAANG-level interview prep with a mentor that reads along</title>
   <meta name="description" content="A structured curriculum for senior software engineering interviews: data structures, system design, AI engineering and offer negotiation, with an AI mentor that reads each chapter.">
   
   <!-- Typography: Schibsted Grotesk (text) + JetBrains Mono (code only) -->
@@ -94,7 +94,7 @@
         <span class="hero-tile" style="--x: 54%; --y: 70%; --i: 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"></path><circle cx="17" cy="9" r="2.5"></circle><path d="M17 14c2.8 0 5 2.2 5 5"></path></svg></span>
       </div>
       <div class="hero-section">
-        <h1 class="hero-title">Crack the ₹50 LPA interview loop.</h1>
+        <h1 class="hero-title">Crack the FAANG interview loop.</h1>
         <p class="hero-subtitle"><span id="stat-lessons">106</span> lessons, <span id="stat-videos">202</span> lectures, and a mentor that reads along.</p>
         <div class="hero-actions">
           <button class="btn-action-primary" id="hero-start" type="button">Start the curriculum</button>
@@ -230,7 +230,7 @@
           <div class="feed-header">
             <div>
               <h2 class="feed-title" id="current-track-heading">All lessons</h2>
-              <p class="feed-subtitle" id="current-track-sub">106 sequenced lessons calibrated for the ₹50LPA engineering threshold.</p>
+              <p class="feed-subtitle" id="current-track-sub">Sequenced lessons calibrated for the senior engineering hiring bar.</p>
             </div>
             <div class="feed-actions">
               <button class="btn-pg-ghost btn-creator-widget" id="btn-trigger-planner" title="Generate customized study roadmap">
@@ -279,8 +279,8 @@
     <section id="view-calculator" class="app-view">
       <div class="calc-container">
         <div class="calc-header">
-          <h2>50 LPA–80 LPA CTC & Equity Simulator</h2>
-          <p>Deconstruct base salary, variable bonus, sign-on bonus, and RSU vesting schedules to evaluate real cashflow.</p>
+          <h2>Offer and Equity Simulator</h2>
+          <p>Break an offer into base salary, bonus, sign-on bonus and equity vesting to see the real cash flow. All amounts are in thousands of your own currency; the 30% deduction is an assumption, so replace it with your own tax rate.</p>
         </div>
 
         <div class="calc-card-grid">
@@ -288,10 +288,10 @@
             <h3>Offer Parameters</h3>
 
             <div class="input-field">
-              <label>Fixed Base Salary (₹ Lakhs / Year)</label>
+              <label>Fixed base salary (thousands per year)</label>
               <div class="range-val-wrapper">
-                <input type="range" id="input-base" min="15" max="60" value="32" step="1">
-                <span class="range-display" id="disp-base">₹32 L</span>
+                <input type="range" id="input-base" min="30" max="400" value="120" step="5">
+                <span class="range-display" id="disp-base">120k</span>
               </div>
             </div>
 
@@ -304,18 +304,18 @@
             </div>
 
             <div class="input-field">
-              <label>First Year Signing Bonus (₹ Lakhs)</label>
+              <label>First-year signing bonus (thousands)</label>
               <div class="range-val-wrapper">
-                <input type="range" id="input-jb" min="0" max="20" value="6" step="1">
-                <span class="range-display" id="disp-jb">₹6 L</span>
+                <input type="range" id="input-jb" min="0" max="100" value="20" step="1">
+                <span class="range-display" id="disp-jb">20k</span>
               </div>
             </div>
 
             <div class="input-field">
-              <label>Total 4-Year Grant ($ USD)</label>
+              <label>Total 4-year equity grant (thousands)</label>
               <div class="range-val-wrapper">
-                <input type="range" id="input-rsu" min="10000" max="150000" value="60000" step="5000">
-                <span class="range-display" id="disp-rsu">$60,000</span>
+                <input type="range" id="input-rsu" min="20" max="600" value="200" step="10">
+                <span class="range-display" id="disp-rsu">200k</span>
               </div>
             </div>
 
@@ -334,26 +334,26 @@
 
             <div class="headline-metric">
               <span class="metric-label">Year 1 Total Realized Value (Pre-Tax)</span>
-              <span class="metric-val" id="res-year1-total">₹55.2 Lakhs</span>
+              <span class="metric-val" id="res-year1-total">212.5k</span>
               <small class="metric-note">Base + Bonus + Sign-on + Year 1 RSUs</small>
             </div>
 
             <div class="breakdown-table">
               <div class="table-row">
-                <span>Monthly Post-Tax In-Hand (~30% Tax + EPF):</span>
-                <strong id="res-monthly-cash">₹1.87 L / mo</strong>
+                <span>Monthly in-hand (after an assumed 30% deductions):</span>
+                <strong id="res-monthly-cash">7.0k / mo</strong>
               </div>
               <div class="table-row">
-                <span>Year 1 Liquid RSUs (@ ₹85 / USD):</span>
-                <strong id="res-year1-rsu">₹12.75 L</strong>
+                <span>Year 1 vested equity:</span>
+                <strong id="res-year1-rsu">50.0k</strong>
               </div>
               <div class="table-row">
                 <span>Target Performance Bonus:</span>
-                <strong id="res-annual-bonus">₹4.80 L</strong>
+                <strong id="res-annual-bonus">18.0k</strong>
               </div>
               <div class="table-row">
                 <span>Total 4-Year Cumulative Value:</span>
-                <strong id="res-four-year-total">₹2.12 Cr</strong>
+                <strong id="res-four-year-total">1.10M</strong>
               </div>
             </div>
 
@@ -792,7 +792,7 @@
           </div>
           <div class="rubric-verdict">
             <div class="verdict-label">Hiring committee recommendation</div>
-            <strong class="verdict-tier" id="rubric-verdict-text">Strong hire (L5, ₹50 to ₹75 LPA)</strong>
+            <strong class="verdict-tier" id="rubric-verdict-text">Strong hire (L5)</strong>
           </div>
         </div>
       </div>

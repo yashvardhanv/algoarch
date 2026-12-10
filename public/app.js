@@ -372,7 +372,7 @@ function renderCurriculumLibrary() {
     }
   } else {
     if (trackHeading) trackHeading.textContent = `All lessons (${state.allLessons.length})`;
-    if (trackSub) trackSub.textContent = `${state.allLessons.length} lessons in order, calibrated for ₹50 LPA interviews.`;
+    if (trackSub) trackSub.textContent = `${state.allLessons.length} lessons in order, calibrated for senior engineering interviews.`;
   }
 
   if (state.activeCompanyFilter && state.activeCompanyFilter !== 'all') {
@@ -645,39 +645,40 @@ function closeVideoModal() {
 }
 
 // --------------------------------------------------------------------------
-// View 5: 50LPA CTC & Equity Simulator
+// View 5: Offer and Equity Simulator (amounts are in thousands of the user's own currency)
 // --------------------------------------------------------------------------
+function formatThousands(v, digits = 1) {
+  return Math.abs(v) >= 1000 ? `${(v / 1000).toFixed(2)}M` : `${v.toFixed(digits)}k`;
+}
+
 function updateCalculatorResults() {
-  const baseLakhs = parseFloat(document.getElementById('input-base')?.value || 32);
+  const base = parseFloat(document.getElementById('input-base')?.value || 120);
   const bonusPct = parseFloat(document.getElementById('input-bonus')?.value || 15);
-  const jbLakhs = parseFloat(document.getElementById('input-jb')?.value || 6);
-  const rsuUsd = parseFloat(document.getElementById('input-rsu')?.value || 60000);
+  const signing = parseFloat(document.getElementById('input-jb')?.value || 20);
+  const grant = parseFloat(document.getElementById('input-rsu')?.value || 200);
   const vestingType = document.getElementById('select-vesting')?.value || 'equal';
 
-  document.getElementById('disp-base').textContent = `₹${baseLakhs} L`;
+  document.getElementById('disp-base').textContent = `${base}k`;
   document.getElementById('disp-bonus').textContent = `${bonusPct}%`;
-  document.getElementById('disp-jb').textContent = `₹${jbLakhs} L`;
-  document.getElementById('disp-rsu').textContent = `$${rsuUsd.toLocaleString()}`;
+  document.getElementById('disp-jb').textContent = `${signing}k`;
+  document.getElementById('disp-rsu').textContent = `${grant}k`;
 
-  const usdToInr = 85;
-  const totalRsuInrLakhs = (rsuUsd * usdToInr) / 100000;
+  let yr1Fraction = 0.25;
+  if (vestingType === 'amazon') yr1Fraction = 0.05;
+  else if (vestingType === 'equal') yr1Fraction = 0.25;
+  else if (vestingType === 'quarterly') yr1Fraction = 0.25;
 
-  let yr1RsuFraction = 0.25;
-  if (vestingType === 'amazon') yr1RsuFraction = 0.05;
-  else if (vestingType === 'equal') yr1RsuFraction = 0.25;
-  else if (vestingType === 'quarterly') yr1RsuFraction = 0.25;
+  const yr1Equity = grant * yr1Fraction;
+  const annualBonus = (base * bonusPct) / 100;
+  const totalYear1 = base + annualBonus + signing + yr1Equity;
+  const monthlyInHand = (base * 0.70) / 12; // assumes 30% deductions; replace with your own rate
+  const fourYearTotal = (base * 4) + (annualBonus * 4) + signing + grant;
 
-  const yr1RsuLakhs = totalRsuInrLakhs * yr1RsuFraction;
-  const annualBonusLakhs = (baseLakhs * bonusPct) / 100;
-  const totalYear1Lakhs = baseLakhs + annualBonusLakhs + jbLakhs + yr1RsuLakhs;
-  const monthlyTakeHomeLakhs = (baseLakhs * 0.70) / 12;
-  const fourYearTotalCrores = ((baseLakhs * 4) + (annualBonusLakhs * 4) + jbLakhs + totalRsuInrLakhs) / 100;
-
-  document.getElementById('res-year1-total').textContent = `₹${totalYear1Lakhs.toFixed(1)} Lakhs`;
-  document.getElementById('res-monthly-cash').textContent = `₹${monthlyTakeHomeLakhs.toFixed(2)} L / month`;
-  document.getElementById('res-year1-rsu').textContent = `₹${yr1RsuLakhs.toFixed(2)} L`;
-  document.getElementById('res-annual-bonus').textContent = `₹${annualBonusLakhs.toFixed(2)} L`;
-  document.getElementById('res-four-year-total').textContent = `₹${fourYearTotalCrores.toFixed(2)} Crores`;
+  document.getElementById('res-year1-total').textContent = formatThousands(totalYear1);
+  document.getElementById('res-monthly-cash').textContent = `${formatThousands(monthlyInHand)} / month`;
+  document.getElementById('res-year1-rsu').textContent = formatThousands(yr1Equity);
+  document.getElementById('res-annual-bonus').textContent = formatThousands(annualBonus);
+  document.getElementById('res-four-year-total').textContent = formatThousands(fourYearTotal);
 }
 
 // --------------------------------------------------------------------------
@@ -1806,7 +1807,7 @@ document.addEventListener('click', async (e) => {
     const blobUrl = URL.createObjectURL(await r.blob());
     const tmp = document.createElement('a');
     tmp.href = blobUrl;
-    tmp.download = isZip ? '50LPA_FAANG_Labs_Source.zip' : (new URL(href, location.href).searchParams.get('file') || 'lab.py');
+    tmp.download = isZip ? 'AlgoArch_Labs_Source.zip' : (new URL(href, location.href).searchParams.get('file') || 'lab.py');
     document.body.appendChild(tmp); tmp.click(); tmp.remove();
     setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
   } catch (err) { console.error('Download failed:', err); }

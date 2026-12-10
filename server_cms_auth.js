@@ -774,9 +774,9 @@ function generateEmailDigest(user, dailyLesson) {
 </head>
 <body>
   <div class="email-card">
-    <div class="badge">🔥 50LPA FAANG Daily Dispatch</div>
+    <div class="badge">🔥 AlgoArch Daily Dispatch</div>
     <h2>Good morning, ${user?.name || 'Engineer'}!</h2>
-    <p>Consistency compounds. You are currently on a <strong>${streak}-day study streak</strong>. Top 1% engineers who crack ₹50 LPA–80 LPA Staff roles complete at least 1 high-yield drill every morning before standup.</p>
+    <p>Consistency compounds. You are currently on a <strong>${streak}-day study streak</strong>. Engineers who land senior and staff roles complete at least 1 high-yield drill every morning before standup.</p>
     
     <div class="streak-box">
       <div>
@@ -791,7 +791,7 @@ function generateEmailDigest(user, dailyLesson) {
     <a href="http://127.0.0.1:5050/#${lessonId}" class="cta-btn">Start Today's Lesson & Drills →</a>
 
     <div class="footer">
-      AlgoArch · Engineering Curriculum & 50LPA Career Platform<br>
+      AlgoArch · Engineering Curriculum & Career Platform<br>
       Automated daily reminder sent at 9:00 AM.
     </div>
   </div>
@@ -810,7 +810,7 @@ async function dispatchDailyEmailToUser(user, dailyLesson) {
   const streak = user.streak || 1;
   const lessonTitle = dailyLesson?.title || 'System Architecture & High-Scale Invariants';
   const htmlContent = generateEmailDigest(user, dailyLesson);
-  const subject = `🔥 Daily 50LPA FAANG Drill: ${lessonTitle} (${streak}-day streak)`;
+  const subject = `🔥 Daily AlgoArch Drill: ${lessonTitle} (${streak}-day streak)`;
 
   // Check if live email gateway is configured via env
   let deliveryMethod = 'DATABASE_DELIVERY_QUEUE';

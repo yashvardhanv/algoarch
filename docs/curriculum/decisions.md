@@ -20,7 +20,7 @@ Defaults used for questions not asked (change any by saying so):
 
 Done in the repo: `be07` and `be08` lesson text and the curriculum titles and descriptions that carried figures. Check with `npm run lint:comp` (lists any imported lesson that still contains a figure).
 Remaining: the original source for `be05` (recruiter and offers) lives outside the repo and still has about 17 figures (9 in its guide, 8 in its page). It needs editing in place.
-Marketing copy (home-page hero, README) still says "₹50 LPA"; that is the product's name and promise, not lesson content, so it was left alone.
+Update 2026-12-10: the owner decided that the site is for readers anywhere, so exact salary figures (LPA, lakh, crore, rupee amounts) were also removed from the home page, title, track subtitles, rubric verdict, emails, filenames and README; the offer calculator now works in thousands of any currency. Subscription prices (INR) are product pricing and were left as they are.
 
 ## Benchmark gate answers (owner, 2026-11-26)
 

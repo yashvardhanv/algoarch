@@ -1,5 +1,5 @@
 // ============================================================================
-// ALGOARCH — 50LPA FAANG Career Guidance & Learning Platform Server
+// ALGOARCH — FAANG Career Guidance & Learning Platform Server
 // Pure Node.js (Zero external dependencies for instant zero-friction boot)
 // ============================================================================
 
@@ -246,7 +246,7 @@ const server = http.createServer(async (req, res) => {
     if (fs.existsSync(ZIP_LABS_FILE)) {
       res.writeHead(200, {
         'Content-Type': 'application/zip',
-        'Content-Disposition': 'attachment; filename="50LPA_FAANG_Labs_Source.zip"',
+        'Content-Disposition': 'attachment; filename="AlgoArch_Labs_Source.zip"',
         'Content-Length': fs.statSync(ZIP_LABS_FILE).size
       });
       fs.createReadStream(ZIP_LABS_FILE).pipe(res);
@@ -651,7 +651,7 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, {
         success: true,
         email: user?.email || 'candidate@faang.io',
-        subject: `🔥 Daily 50LPA Drill: ${randomLesson.title} (${user?.streak || 3}-day streak)`,
+        subject: `🔥 Daily AlgoArch Drill: ${randomLesson.title} (${user?.streak || 3}-day streak)`,
         htmlPreview: dispatchResult.htmlContent,
         logEntry: dispatchResult.logEntry
       });
@@ -849,7 +849,7 @@ setInterval(() => {
 // Start server
 server.listen(PORT, '127.0.0.1', () => {
   console.log(`================================================================`);
-  console.log(`  🚀 ALGOARCH — 50LPA FAANG CAREER GUIDANCE PLATFORM IS LIVE!   `);
+  console.log(`  🚀 ALGOARCH — FAANG CAREER GUIDANCE PLATFORM IS LIVE!   `);
   console.log(`  URL: http://127.0.0.1:${PORT}`);
   console.log(`  Interactive Visuals: ENABLED (Routed in-app)                 `);
   console.log(`  Downloads: ENABLED (/api/download/all-labs.zip)              `);

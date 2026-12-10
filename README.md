@@ -1,11 +1,11 @@
-# AlgoArch — 50LPA FAANG Engineering Career Platform
+# AlgoArch — FAANG Engineering Career Platform
 
 [![Node.js](https://img.shields.io/badge/Node.js-18+-green.svg)](https://nodejs.org/)
 [![Google Gemini](https://img.shields.io/badge/AI-Google%20Gemini-4285F4.svg)](https://ai.google.dev/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Production%20Ready-10b981.svg)]()
 
-> A publication-quality, production-grade engineering career acceleration platform calibrated for the ₹50LPA–₹1.2Cr+ Senior (L5) and Staff (L6) FAANG engineering hiring bar.
+> A publication-quality, production-grade engineering career acceleration platform calibrated for the Senior (L5) and Staff (L6) FAANG engineering hiring bar.
 
 ---
 
