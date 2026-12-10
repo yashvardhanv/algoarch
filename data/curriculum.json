@@ -2969,10 +2969,10 @@
             {
               "n": "27",
               "id": "ai27",
-              "title": "Two-Tower Recommendation System Architecture (Meta / Netflix)",
+              "title": "Two-Tower Recommendation System Architecture",
               "stars": 5,
               "desc": "Industry standard recommender funnel: Candidate retrieval with user/item embedding towers + ScaNN/HNSW ANN vector index -> DLRM / DeepFM Heavy Ranker -> Contextual Bandits diversity.",
-              "duration": "55 min",
+              "duration": "70 min",
               "tags": [
                 "Two-Tower",
                 "Embeddings",
@@ -2989,7 +2989,8 @@
                 "ByteDance"
               ],
               "isNew": true,
-              "newPath": "new_lessons/ai27.md"
+              "newPath": "new_lessons/ai27.md",
+              "level": "extended"
             }
           ]
         }
