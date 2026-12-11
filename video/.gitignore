@@ -4,3 +4,6 @@ node_modules/
 out/
 # regenerable by promo/tools/score.py (the film uses the small .m4a)
 **/assets/audio/*.wav
+
+# local python environment for text-to-speech
+.venv-tts/

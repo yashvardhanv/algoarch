@@ -27,6 +27,23 @@ Test scene: `video/lessons/_bench-dom/index.html`, a 30 s 1920x1080 30 fps DOM-a
 - The intro and outro are rendered once. Every reused component scene can also be rendered once and cached.
 - Start with the highest-value lessons (waves in `docs/curriculum/animation-plan.md`) rather than all 158.
 
-## Not yet measured
+## Narration and timestamps (2026-12-11)
 
-Narration speed (Kokoro and Chatterbox), word-timestamp speed (`transcribe`, whisperx), the cost of heavy shadows and blur, and a second machine or the cloud-render options.
+Test text: a 72-word paragraph about recursion, written in spoken form (`video/out/bench-audio/script.txt`, git-ignored). All commands ran through HyperFrames 0.9.89.
+
+| step | result |
+|---|---|
+| Install | `python -m venv video/.venv-tts` and `pip install kokoro-onnx soundfile` took 47 s (numpy, onnxruntime, phonemizer; no PyTorch). HyperFrames finds that Python through the environment variable `HYPERFRAMES_PYTHON`. |
+| Model | Kokoro-82M `kokoro-v1.0.onnx`, 310 MB, plus `voices-v1.0.bin`, 27 MB, cached in `~/.cache/hyperframes/tts`. |
+| Narration speed | 72 words became 23.3 s (voice af_heart, 21.6 s for am_adam) of speech in 46.6 s total wall time after the first run (70 s including the model download): about 2 times slower than real time, so an 8-minute narration is roughly 17 minutes of machine time. |
+| Speaking rate | 185 words per minute at the default speed 1.0. Teaching narration is usually slower; try `--speed 0.9`. |
+| Timestamps with whisper.cpp | **Failed on this machine.** HyperFrames tried to compile whisper.cpp and the build broke on the space in the Windows user path. Not pursued. |
+| Timestamps with Parakeet | `hyperframes models install parakeet` took 73 s and a 622 MB model. `hyperframes transcribe file.wav --engine parakeet` took 18.7 s for 23.3 s of audio (about 0.8 times real time, so an 8-minute narration is about 6.5 minutes). |
+| Accuracy | 72 of 72 words identical to the script (similarity 1.0), start and end times monotonic, last word ends at 23.2 s. Output is `transcript.json`, a list of `{id, text, start, end}`. |
+
+Voice quality could not be judged by the agent; the owner listens to the two samples (Heart and Adam) and decides.
+Not tested: Chatterbox and whisperx (both need multi-GB PyTorch; only if Kokoro is not good enough), narration of a full 8-minute script, `--speed` values, and the other Kokoro voices (including Hindi, French, Spanish, Japanese, Chinese ones).
+
+## Still to measure
+
+The cost of heavy shadows and blur in scenes, a second machine or the cloud-render options, and the render time of a real lesson video.
