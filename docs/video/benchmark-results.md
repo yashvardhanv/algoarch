@@ -37,12 +37,14 @@ Test text: a 72-word paragraph about recursion, written in spoken form (`video/o
 | Model | Kokoro-82M `kokoro-v1.0.onnx`, 310 MB, plus `voices-v1.0.bin`, 27 MB, cached in `~/.cache/hyperframes/tts`. |
 | Narration speed | 72 words became 23.3 s (voice af_heart, 21.6 s for am_adam) of speech in 46.6 s total wall time after the first run (70 s including the model download): about 2 times slower than real time, so an 8-minute narration is roughly 17 minutes of machine time. |
 | Speaking rate | 185 words per minute at the default speed 1.0. Teaching narration is usually slower; try `--speed 0.9`. |
-| Timestamps with whisper.cpp | **Failed on this machine.** HyperFrames tried to compile whisper.cpp and the build broke on the space in the Windows user path. Not pursued. |
+| Timestamps with whisper.cpp, built by HyperFrames | **Failed**: HyperFrames tried to compile whisper.cpp and the build broke on the space in the Windows user path. |
+| Timestamps with whisper.cpp, prebuilt | **Works.** Download the prebuilt `whisper-bin-x64.zip` from the whisper.cpp v1.9.2 release (7.8 MB), unzip it to `C:\whisper-cpp` (no space in the path), and set `HYPERFRAMES_WHISPER_PATH` to `C:\whisper-cpp\Release\whisper-cli.exe`. Docker is not needed (Docker Desktop is installed but its engine was not running). The `small.en` model is 465 MB. `hyperframes transcribe kokoro-af_heart.wav --engine whisper --model small.en`: 39 s for 23.3 s of audio with the model cached (about 1.7 times real time; 81 s the first time, with the download). |
 | Timestamps with Parakeet | `hyperframes models install parakeet` took 73 s and a 622 MB model. `hyperframes transcribe file.wav --engine parakeet` took 18.7 s for 23.3 s of audio (about 0.8 times real time, so an 8-minute narration is about 6.5 minutes). |
-| Accuracy | 72 of 72 words identical to the script (similarity 1.0), start and end times monotonic, last word ends at 23.2 s. Output is `transcript.json`, a list of `{id, text, start, end}`. |
+| Accuracy | Both engines: 72 of 72 words identical to the script (similarity 1.0), start times monotonic. Their word start times differ from each other by 0.13 s on average and 0.34 s at most (which is more exact was not measured). Output is `transcript.json`, a list of `{id, text, start, end}`. |
+| Verdict | **Parakeet first** (about twice as fast, 622 MB), **whisper.cpp as the fallback** (and the route to other languages and the larger models). |
 
 Voice quality could not be judged by the agent; the owner listens to the two samples (Heart and Adam) and decides.
-Not tested: Chatterbox and whisperx (both need multi-GB PyTorch; only if Kokoro is not good enough), narration of a full 8-minute script, `--speed` values, and the other Kokoro voices (including Hindi, French, Spanish, Japanese, Chinese ones).
+The tools are set up per session with `video/env.ps1` (`. .\video\env.ps1`). Not tested: Chatterbox and whisperx (both need multi-GB PyTorch; only if Kokoro is not good enough), narration of a full 8-minute script, `--speed` values, and the other Kokoro voices (including Hindi, French, Spanish, Japanese, Chinese ones).
 
 ## Still to measure
 
