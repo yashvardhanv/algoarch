@@ -70,7 +70,7 @@ const probe = run('ffprobe', ['-v', 'error', '-select_streams', 'a:0', '-show_en
 const rate = probe[0] || '48000', ch = probe[1] || '2';
 function withSilence(src, name) {
   const f = path.join(out, `${name}-silent.mp4`);
-  if (!fs.existsSync(f)) run('ffmpeg', ['-v', 'error', '-y', '-i', src, '-f', 'lavfi', '-i', `anullsrc=r=${rate}:cl=${ch === '1' ? 'mono' : 'stereo'}`, '-shortest', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', f]);
+  if (!fs.existsSync(f)) run('ffmpeg', ['-v', 'error', '-y', '-i', src, '-f', 'lavfi', '-i', `anullsrc=r=${rate}:cl=${ch === '1' ? 'mono' : 'stereo'}`, '-shortest', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p', '-r', '30', '-video_track_timescale', '90000', '-c:a', 'aac', '-b:a', '192k', f]);   // same timebase as the lesson clips, or the join collapses their frame timestamps
   return f;
 }
 const intro = withSilence(introFile, 'intro'), outro = withSilence(outroFile, 'outro');
@@ -80,6 +80,9 @@ const order = [...hookClips, intro, ...restClips, outro];
 const list = path.join(out, 'join.txt');
 fs.writeFileSync(list, order.map((f) => `file '${f.replace(/\\/g, '/')}'`).join('\n'));
 const final = path.join(out, `${id}${draft ? '-draft' : ''}.mp4`);
-run('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', final]);
+// Re-encode the join: copying the streams left the brand clips with zero frame spacing and a one-frame hiccup at each seam
+// (measured on ds28), so the joined video is encoded once more at constant 30 fps with clean timestamps.
+run('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, '-vf', 'fps=30', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p',
+  '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-af', 'aresample=async=1:first_pts=0', '-movflags', '+faststart', final]);
 const dur = run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', final]).trim();
 log(`done: ${final} (${Number(dur).toFixed(1)} s; expected ${(total + 4 + 6).toFixed(1)} s)`);
