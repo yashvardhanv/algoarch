@@ -56,3 +56,17 @@ F5-TTS, XTTS-v2, Fish S2 Pro/Drama 3, Voxtral, Higgs V3, VibeVoice, IndexTTS, Ph
 
 ## Not verified
 Live TTS Arena V2 table; every CPU speed on the Ryzen 3500U; Chatterbox Nano actual CPU speed and Windows install; Magpie/Ming/Breeze licences; NeuTTS Nano licence text; Pocket TTS weight licence; hosted free tiers.
+
+## Gemini text-to-speech (checked 2026-12-11, owner's question)
+
+Read through a summarising fetcher from the live Google pages (the docs moved from ai.google.dev to aistudio.google.com/docs). Treat details as to be re-checked before relying on them.
+
+- **Models:** `gemini-3.8-flash-tts` and `gemini-3.8-flash-lite-tts` are the current ones (the pages do not label them preview or GA); older ones are labelled preview (`gemini-3.1-flash-tts-preview`, `gemini-2.5-flash-preview-tts`, `gemini-2.5-pro-preview-tts`).
+- **Voices:** 30 prebuilt voices plus a library of "hundreds" more, custom voice design, over 100 languages including Hindi. Style is set in plain language (for example "cheerful and friendly") and with inline tags such as a short pause. Up to 2 speakers per request.
+- **Output:** WAV, 24 kHz, mono, 16-bit. No per-request length limit is stated for the 3.8 models (older figures: about 16k output tokens, around 11 minutes); chunk by scene anyway.
+- **Free tier:** TTS is listed as free of charge for the Flash, Flash-Lite and some preview models, but no free rate limits are published. **Free-tier content is used to improve Google's products** (human reviewers may read it); paid keys are not.
+- **Price per 1M tokens (text in / audio out):** 3.8 Flash $0.50 / $9 until 31 Dec 2026, then $1 / $18; 3.8 Flash-Lite $0.50 / $6, then $1 / $12. With about 25 audio tokens per second (unconfirmed for 3.8) an 8-minute video costs roughly $0.07 to $0.22, so all 158 videos about $11 to $38.
+- **Terms:** Google claims no ownership of the output; business use is allowed; no watermark or disclosure requirement is stated in the API terms. YouTube's own disclosure rules for synthetic voice were not checked.
+- **Calling it:** `POST https://generativelanguage.googleapis.com/v1beta/interactions` with header `x-goog-api-key`, or the Python SDK `client.interactions.create(...)`, a different route from the older `generateContent`. An AI Studio key should work; TTS access on a given key is not verified.
+- **Cloud Text-to-Speech** (Chirp 3 HD, Studio voices): 5,000 bytes per request, 4M free characters a month for standard voices; Chirp 3 HD price and free allowance are conflicting or unverified.
+- **Not verified:** GA status, 3.8 limits and token rate, free rate limits, Cloud TTS prices, YouTube disclosure policy.
