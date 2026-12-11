@@ -17,7 +17,7 @@
   Kit.SAFE = { x: 100, y: 150, w: 1720, h: 730 };
   Kit.LINE_H = 49.6; // height of one line in a code card (32 px font, line-height 1.55)
 
-  function css(e, o) { for (var k in o) { var v = o[k]; if (typeof v === 'number' && PX[k]) v += 'px'; e.style[k] = v; } }
+  function css(e, o) { for (var k in o) { var v = o[k]; if (typeof v === 'number' && PX[k] && !(k === 'lineHeight' && v < 10)) v += 'px'; e.style[k] = v; } }   // a lineHeight below 10 is unitless (1.25)
   /** create a div inside parent: Kit.el(parent, 'card pad abs', '<b>html</b>', {left: 100, top: 200}) */
   Kit.el = function (parent, cls, html, style) {
     var e = document.createElement('div');
@@ -132,7 +132,7 @@
     lesson.scenes.forEach(function (sc, idx) {
       var el = document.getElementById('scene-' + sc.id);
       var t0 = sc.start, dur = sc.duration;
-      var sw = words.filter(function (w) { return w.start >= t0 - 0.02 && w.start < t0 + dur; });
+      var sw = words.filter(function (w) { return w.scene ? w.scene === sc.id : (w.start >= t0 - 0.02 && w.start < t0 + dur); });
       var nw = sw.map(function (w) { return norm(w.text); });
       function find(phrase, n) {
         var p = String(phrase).split(/\s+/).map(norm).filter(Boolean), hit = -1, seen = 0;
@@ -151,7 +151,7 @@
       tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'power1.out' }, t0);
       tl.to(el, { opacity: 0, duration: 0.35, ease: 'power1.in' }, t0 + dur - 0.35);
       if (!sc.nochapter) {
-        var ch = Kit.el(el, 'eyebrow', 'Chapter ' + sc.chapter + ' · ' + sc.title, { position: 'absolute', left: 100, top: 62, fontSize: 26 });
+        var ch = Kit.el(el, 'eyebrow', 'Chapter ' + sc.chapter + ' · ' + sc.title, { position: 'absolute', left: 100, top: 62, fontSize: 28 });
         Kit.show(tl, ch, t0 + 0.3, { y: 12, d: 0.5 });
         tl.to(ch, { opacity: 0, duration: 0.5 }, t0 + 4.3);
       }

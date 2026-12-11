@@ -1,0 +1,9 @@
+{
+  "name": "lesson-ds28",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "npx --yes hyperframes@0.9.89 check",
+    "render": "npx --yes hyperframes@0.9.89 render"
+  }
+}

@@ -12,7 +12,7 @@ node video\tools\build-lesson.js ds28                          # writes lessons\
 cd video\lessons\ds28; npx hyperframes@0.9.89 snapshot --at 5,30,60    # look at stills before rendering
 ```
 
-Render in clips of 15 s or less and join them (long single renders slow down on this machine): `video/tools/render-lesson.ps1`.
+Render in clips of 15 s or less and join them (long single renders slow down on this machine): `node video/tools/render-lesson.js ds28` (add `--draft` to preview).
 
 ## Writing a scene
 
