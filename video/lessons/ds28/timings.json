@@ -1,0 +1,68 @@
+{
+ "lesson": "ds28",
+ "voice": "af_bella",
+ "speed": 0.88,
+ "total": 387.688,
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0.0,
+   "speech": 26.712,
+   "duration": 27.412
+  },
+  {
+   "id": "queue",
+   "start": 27.412,
+   "speech": 31.773,
+   "duration": 32.473
+  },
+  {
+   "id": "questions",
+   "start": 59.885,
+   "speech": 38.643,
+   "duration": 39.343
+  },
+  {
+   "id": "power",
+   "start": 99.228,
+   "speech": 52.835,
+   "duration": 53.535
+  },
+  {
+   "id": "tree",
+   "start": 152.763,
+   "speech": 60.152,
+   "duration": 60.852
+  },
+  {
+   "id": "cache",
+   "start": 213.615,
+   "speech": 29.915,
+   "duration": 30.615
+  },
+  {
+   "id": "stack",
+   "start": 244.229,
+   "speech": 40.349,
+   "duration": 41.049
+  },
+  {
+   "id": "explicit",
+   "start": 285.279,
+   "speech": 40.627,
+   "duration": 41.327
+  },
+  {
+   "id": "enumerate",
+   "start": 326.605,
+   "speech": 39.411,
+   "duration": 40.111
+  },
+  {
+   "id": "recap",
+   "start": 366.716,
+   "speech": 20.272,
+   "duration": 20.972
+  }
+ ]
+}
