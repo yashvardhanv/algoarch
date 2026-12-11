@@ -70,3 +70,12 @@ Read through a summarising fetcher from the live Google pages (the docs moved fr
 - **Calling it:** `POST https://generativelanguage.googleapis.com/v1beta/interactions` with header `x-goog-api-key`, or the Python SDK `client.interactions.create(...)`, a different route from the older `generateContent`. An AI Studio key should work; TTS access on a given key is not verified.
 - **Cloud Text-to-Speech** (Chirp 3 HD, Studio voices): 5,000 bytes per request, 4M free characters a month for standard voices; Chirp 3 HD price and free allowance are conflicting or unverified.
 - **Not verified:** GA status, 3.8 limits and token rate, free rate limits, Cloud TTS prices, YouTube disclosure policy.
+
+### Gemini TTS test result (2026-12-11, owner's own API key from the `GEMINI_API_KEY` user environment variable)
+
+- `POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent` worked on the first try with `generationConfig.responseModalities = ["AUDIO"]` and `speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName`. The older `generateContent` route is therefore accepted by the 3.8 model (the newer `interactions` route was not needed). The style instruction was simply placed before the text.
+- The response audio is **already a complete WAV file** (`audio/wav`, 24 kHz, mono, 16-bit) inside `candidates[0].content.parts[0].inlineData.data` (base64): write the bytes as they are; do not wrap them again.
+- 72 words became about 35 s of speech with the style "calm, warm teacher, natural pace, clear pauses" (about 122 words per minute; the style prompt sets the pace). Generation took about 10 s per sample, roughly 3.5 times faster than real time, against about 2 times slower than real time for Kokoro on this CPU.
+- Tokens: about 875 audio tokens per 35 s, so about **25 audio tokens per second** (confirmed), and 116 text tokens. At the published price an 8-minute video is about 12,000 audio tokens: about $0.11 in 2026 and $0.22 from 2027 (all 158: about $17 to $35).
+- Not known: whether this key is on the free or a paid tier (the response says `serviceTier: standard`); check billing in Google AI Studio. On the free tier the content is used to improve Google's products.
+- Voices tried: Sulafat (warm), Charon (informative), Achird (friendly). The owner judges the quality by listening.
