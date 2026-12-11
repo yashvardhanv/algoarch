@@ -79,3 +79,13 @@ Read through a summarising fetcher from the live Google pages (the docs moved fr
 - Tokens: about 875 audio tokens per 35 s, so about **25 audio tokens per second** (confirmed), and 116 text tokens. At the published price an 8-minute video is about 12,000 audio tokens: about $0.11 in 2026 and $0.22 from 2027 (all 158: about $17 to $35).
 - Not known: whether this key is on the free or a paid tier (the response says `serviceTier: standard`); check billing in Google AI Studio. On the free tier the content is used to improve Google's products.
 - Voices tried: Sulafat (warm), Charon (informative), Achird (friendly). The owner judges the quality by listening.
+
+### Gemini TTS free-tier limits, measured (2026-12-11, owner's key is on the Free Tier)
+
+Read from the 429 error bodies of `gemini-3.8-flash-tts` (quota ids `GenerateRequestsPerMinutePerProjectPerModel-FreeTier` and `GenerateRequestsPerDayPerProjectPerModel-FreeTier`):
+
+- **3 requests per minute** and **10 requests per day**, per project and per model. The daily limit was reached after about 11 requests (3 voice samples and some probes) and the error said to retry in about 3 hours 24 minutes (a rolling reset).
+- Token limits were not reached (the errors only named the request counts). Each request produced up to about 36 s of speech in the tests; the largest single request that works was not tested.
+- Quotas are per model, so other TTS models (`gemini-3.8-flash-lite-tts`, `gemini-3.1-flash-tts-preview`, `gemini-2.5-flash-preview-tts`) have their own counters (not tested).
+- **Consequence:** the free key cannot narrate the lesson videos at scale. At 10 requests a day, even 5 requests per video would be two videos a day at most, and about 1,500 requests are needed for all 158. Options: enable billing on the Google project (about $17 to $35 in total at published prices, and paid content is not used to improve Google products), use Gemini only for short high-impact pieces (hooks, intros, reels), or use Kokoro for the bulk.
+- A quick way to re-check the limits: the page https://aistudio.google.com/docs/rate-limits and the usage page https://ai.dev/rate-limit (sign-in needed).
