@@ -1,0 +1,74 @@
+{
+ "lesson": "ai-overview",
+ "voice": "af_bella",
+ "speed": 0.88,
+ "total": 323.657,
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0.0,
+   "speech": 30.192,
+   "duration": 30.892
+  },
+  {
+   "id": "shape",
+   "start": 30.892,
+   "speech": 23.768,
+   "duration": 24.468
+  },
+  {
+   "id": "ch1",
+   "start": 55.36,
+   "speech": 34.971,
+   "duration": 35.671
+  },
+  {
+   "id": "ch2",
+   "start": 91.031,
+   "speech": 26.883,
+   "duration": 27.583
+  },
+  {
+   "id": "ch3",
+   "start": 118.613,
+   "speech": 30.192,
+   "duration": 30.892
+  },
+  {
+   "id": "ch4",
+   "start": 149.505,
+   "speech": 29.531,
+   "duration": 30.231
+  },
+  {
+   "id": "ch5",
+   "start": 179.736,
+   "speech": 26.48,
+   "duration": 27.18
+  },
+  {
+   "id": "ch6",
+   "start": 206.916,
+   "speech": 29.104,
+   "duration": 29.804
+  },
+  {
+   "id": "ch7",
+   "start": 236.72,
+   "speech": 32.603,
+   "duration": 33.303
+  },
+  {
+   "id": "ch8",
+   "start": 270.023,
+   "speech": 28.208,
+   "duration": 28.908
+  },
+  {
+   "id": "recap",
+   "start": 298.931,
+   "speech": 24.027,
+   "duration": 24.727
+  }
+ ]
+}

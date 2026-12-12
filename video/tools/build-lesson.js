@@ -44,9 +44,9 @@ let chapter = 0;
 const scenes = cfg.scenes.map((s) => {
   const t = timing.scenes.find((x) => x.id === s.id);
   if (!t) throw new Error(`no timing for scene ${s.id}`);
-  const nochapter = s.id === 'hook' || s.id === 'recap';
+  const nochapter = s.nochapter === true || s.id === 'hook' || s.id === 'recap';
   if (!nochapter) chapter += 1;
-  return { id: s.id, title: s.title, start: t.start, duration: t.duration, nochapter, chapter: nochapter ? 0 : chapter };
+  return { id: s.id, title: s.title, start: t.start, duration: t.duration, nochapter, chapter: nochapter ? 0 : chapter, template: s.template, data: s.data };
 });
 const total = timing.total;
 
@@ -94,9 +94,9 @@ if (words.length) {
     else { capWords.push(aligned[i]); i++; }
   }
 }
-const data = { lesson: id, title: cfg.title, total, scenes, words: aligned, capWords };
+const data = { lesson: id, title: cfg.title, total, scenes, words: aligned, capWords, course: cfg.course || [] };
 
-const sceneFiles = scenes.filter((s) => !only || s.id === only).map((s) => path.join('scenes', s.id + '.js')).filter((f) => fs.existsSync(path.join(srcDir, f)));
+const sceneFiles = [...new Set(scenes.filter((s) => !only || s.id === only).map((s) => path.join('scenes', (s.template || s.id) + '.js')))].filter((f) => fs.existsSync(path.join(srcDir, f)));
 if (only) { fs.mkdirSync(path.join(dir, 'scenes'), { recursive: true }); for (const f of sceneFiles) fs.copyFileSync(path.join(srcDir, f), path.join(dir, f)); }
 const logo = '<svg viewBox="0 0 40 40" fill="none" stroke="#f77e35" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M20 4 36 12 20 20 4 12Z"/><path d="M4 20 20 28 36 20"/><path d="M4 28 20 36 36 28"/></svg>';
 

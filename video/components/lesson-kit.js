@@ -152,7 +152,7 @@
         return hit < 0 ? null : { i: hit, len: p.length };
       }
       var ctx = {
-        id: sc.id, el: el, t0: t0, dur: dur, end: t0 + dur, words: sw, W: 1920, H: 1080,
+        id: sc.id, data: sc.data || {}, course: lesson.course || [], el: el, t0: t0, dur: dur, end: t0 + dur, words: sw, W: 1920, H: 1080,
         at: function (phrase, n) { var h = find(phrase, n); if (!h) { console.warn('[kit] phrase not found in scene ' + sc.id + ': ' + phrase); return t0; } return sw[h.i].start; },
         after: function (phrase, n) { var h = find(phrase, n); if (!h) { console.warn('[kit] phrase not found in scene ' + sc.id + ': ' + phrase); return t0 + dur; } return sw[h.i + h.len - 1].end; }
       };
@@ -166,7 +166,8 @@
         tl.to(ch, { opacity: 0, duration: 0.5 }, t0 + 4.3);
       }
       if (idx === lesson.scenes.length - 1) Kit.sfx(t0 + dur - 3.2, 'chime', 0.9);   // closing chime on the last card
-      if (Scenes[sc.id]) Scenes[sc.id](tl, ctx);
+      var fn = Scenes[sc.template || sc.id];
+      if (fn) fn(tl, ctx);
       else console.warn('[kit] no scene function for ' + sc.id);
     });
 
