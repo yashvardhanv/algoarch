@@ -79,10 +79,11 @@ const restClips = files.filter((x) => x.end > hookEnd + 0.01).map((x) => x.f);
 const order = [...hookClips, intro, ...restClips, outro];
 const list = path.join(out, 'join.txt');
 fs.writeFileSync(list, order.map((f) => `file '${f.replace(/\\/g, '/')}'`).join('\n'));
-const final = path.join(out, `${id}${draft ? '-draft' : ''}.mp4`);
+const final = path.join(out, `${id}${draft ? '-draft' : '-base'}.mp4`);   // -base is finished by finish-lesson.js (lead-in, sound cues, loudness)
 // Re-encode the join: copying the streams left the brand clips with zero frame spacing and a one-frame hiccup at each seam
 // (measured on ds28), so the joined video is encoded once more at constant 30 fps with clean timestamps.
 run('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, '-vf', 'fps=30', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p',
   '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-af', 'aresample=async=1:first_pts=0', '-movflags', '+faststart', final]);
 const dur = run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', final]).trim();
-log(`done: ${final} (${Number(dur).toFixed(1)} s; expected ${(total + 4 + 6).toFixed(1)} s)`);
+log(`joined: ${final} (${Number(dur).toFixed(1)} s; expected ${(total + 4 + 6).toFixed(1)} s)`);
+if (!draft) run('node', [path.join(__dirname, 'finish-lesson.js'), id], VIDEO);

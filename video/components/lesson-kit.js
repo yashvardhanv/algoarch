@@ -16,6 +16,11 @@
   Kit.W = 1920; Kit.H = 1080;
   Kit.SAFE = { x: 100, y: 150, w: 1720, h: 730 };
   Kit.LINE_H = 49.6; // height of one line in a code card (32 px font, line-height 1.55)
+  /* ---- sound cues: the animation helpers below record when something appears; tools/finish-lesson.js turns them into quiet
+     sounds (tick, pop, chapter blip, chime) under the narration. Nothing plays in the page; it is only a list of {t, k, v}. ---- */
+  Kit.sfxList = [];
+  /** record a cue at absolute second t; kind: 'tick' | 'pop' | 'chapter' | 'chime'; v is the relative volume (default 1) */
+  Kit.sfx = function (t, kind, v) { if (typeof t === 'number' && isFinite(t)) Kit.sfxList.push({ t: Math.round(t * 1000) / 1000, k: kind, v: v == null ? 1 : v }); };
 
   function css(e, o) { for (var k in o) { var v = o[k]; if (typeof v === 'number' && PX[k] && !(k === 'lineHeight' && v < 10)) v += 'px'; e.style[k] = v; } }   // a lineHeight below 10 is unitless (1.25)
   /** create a div inside parent: Kit.el(parent, 'card pad abs', '<b>html</b>', {left: 100, top: 200}) */
@@ -77,6 +82,7 @@
   /** spring pop in */
   Kit.pop = function (tl, target, t, o) {
     o = o || {};
+    Kit.sfx(t, 'pop', 0.7);
     tl.fromTo(target, { opacity: 0, scale: o.from || 0.6 }, { opacity: 1, scale: 1, duration: o.d || 0.5, ease: 'back.out(1.7)', stagger: o.stagger || 0 }, t);
   };
   Kit.hide = function (tl, target, t, d) { tl.to(target, { opacity: 0, duration: d || 0.4, ease: 'power2.in' }, t); };
@@ -91,6 +97,8 @@
   /** number that counts from a to b: Kit.counter(tl, el, 0, 242785, t, 2.5) */
   Kit.counter = function (tl, el, from, to, t, d, o) {
     o = o || {}; var f = o.fmt || Kit.fmt, obj = { v: from };
+    var nt = Math.max(3, Math.min(16, Math.round((d || 1.5) / 0.17)));   // a tick sound while the number rolls
+    for (var q = 0; q < nt; q++) Kit.sfx(t + (d || 1.5) * q / nt, 'tick', 0.45);
     el.textContent = f(from);
     tl.to(obj, { v: to, duration: d || 1.5, ease: o.ease || 'power2.out', onUpdate: function () { el.textContent = f(obj.v); } }, t);
   };
@@ -112,12 +120,13 @@
       el: card, lines: lines, bar: bar,
       /** highlight line i from t for `hold` seconds */
       hl: function (tl, i, t, hold) {
+        Kit.sfx(t, 'tick', 0.6);
         tl.set(bar, { top: 22 + i * Kit.LINE_H }, t);
         tl.fromTo(bar, { opacity: 0 }, { opacity: 1, duration: 0.25 }, t);
         tl.to(bar, { opacity: 0, duration: 0.3 }, t + (hold || 1.5));
       },
       /** reveal the lines one after another */
-      reveal: function (tl, t, gap) { tl.fromTo(lines, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: 'power2.out', stagger: gap || 0.5 }, t); }
+      reveal: function (tl, t, gap) { for (var q = 0; q < lines.length; q++) Kit.sfx(t + q * (gap || 0.5), 'tick', 0.5); tl.fromTo(lines, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: 'power2.out', stagger: gap || 0.5 }, t); }
     };
   };
 
@@ -153,8 +162,10 @@
       if (!sc.nochapter) {
         var ch = Kit.el(el, 'eyebrow', 'Chapter ' + sc.chapter + ' · ' + sc.title, { position: 'absolute', left: 100, top: 62, fontSize: 28 });
         Kit.show(tl, ch, t0 + 0.3, { y: 12, d: 0.5 });
+        if (idx > 0) Kit.sfx(t0 + 0.3, 'chapter', 0.8);
         tl.to(ch, { opacity: 0, duration: 0.5 }, t0 + 4.3);
       }
+      if (idx === lesson.scenes.length - 1) Kit.sfx(t0 + dur - 3.2, 'chime', 0.9);   // closing chime on the last card
       if (Scenes[sc.id]) Scenes[sc.id](tl, ctx);
       else console.warn('[kit] no scene function for ' + sc.id);
     });
@@ -180,6 +191,9 @@
       });
     });
 
+    // publish the sound cues for tools/finish-lesson.js (read from the page with a headless browser)
+    var sd = document.createElement('script'); sd.type = 'application/json'; sd.id = 'sfx-data'; sd.textContent = JSON.stringify(Kit.sfxList);
+    document.body.appendChild(sd);
     window.__timelines = window.__timelines || {};
     window.__timelines['main'] = tl;
     tl.seek(0);
